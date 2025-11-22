@@ -1,0 +1,21 @@
+# Environment variables
+.env
+*.env
+LeanTech/.env
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+env/
+
+# Database
+*.db
+*.sqlite
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store

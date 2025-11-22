@@ -1,0 +1,619 @@
+{% extends 'base.html' %}
+
+{% block title %} {{ product.product_name }} {% endblock %}
+
+{% block body %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/product.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize variables
+            let currentSlideIndex = 1;
+            const maxSlides = document.getElementsByClassName("slide").length;
+            let slideInterval; // For auto-sliding
+
+            // Expose functions to window object for onclick handlers
+            window.handleNextSlide = function() {
+                updateSlide(currentSlideIndex + 1);
+                resetAutoSlide(); // Reset timer when manually changed
+            };
+
+            window.handlePrevSlide = function() {
+                updateSlide(currentSlideIndex - 1);
+                resetAutoSlide(); // Reset timer when manually changed
+            };
+
+            window.handleThumbnailClick = function(index) {
+                updateSlide(index);
+                resetAutoSlide(); // Reset timer when manually changed
+            };
+
+            function updateSlide(newIndex) {
+                const slides = document.getElementsByClassName("slide");
+                const thumbnails = document.getElementsByClassName("thumbnail");
+
+                // Handle circular navigation
+                if (newIndex > maxSlides) {
+                    currentSlideIndex = 1;
+                } else if (newIndex < 1) {
+                    currentSlideIndex = maxSlides;
+                } else {
+                    currentSlideIndex = newIndex;
+                }
+
+                // Update slides
+                Array.from(slides).forEach((slide, index) => {
+                    slide.classList.remove("active-slide");
+                    if (thumbnails[index]) {
+                        thumbnails[index].classList.remove("active");
+                    }
+                });
+
+                // Show current slide
+                slides[currentSlideIndex - 1].classList.add("active-slide");
+                if (thumbnails[currentSlideIndex - 1]) {
+                    thumbnails[currentSlideIndex - 1].classList.add("active");
+                }
+            }
+
+            // Auto-sliding functions
+            function startAutoSlide() {
+                slideInterval = setInterval(() => {
+                    handleNextSlide();
+                }, 3000); // Change slide every 3 seconds
+            }
+
+            function resetAutoSlide() {
+                clearInterval(slideInterval);
+                startAutoSlide();
+            }
+
+            // Initialize thumbnails
+            const thumbnails = document.getElementsByClassName("thumbnail");
+            Array.from(thumbnails).forEach((thumbnail, index) => {
+                thumbnail.addEventListener('click', () => handleThumbnailClick(index + 1));
+            });
+
+            // Start auto-sliding
+            startAutoSlide();
+
+            // Pause auto-sliding when hovering over the slideshow
+            const slideshow = document.querySelector('.main-image');
+            slideshow.addEventListener('mouseenter', () => clearInterval(slideInterval));
+            slideshow.addEventListener('mouseleave', startAutoSlide);
+        });
+    </script> 
+
+        
+
+<script src="{{ url_for('static', filename='js/star.js') }}"></script>
+<script src="{{ url_for('static', filename='js/add-minus.js') }}"></script>
+<script src="{{ url_for('static', filename='js/tabaddtocart.js') }}" ></script>
+
+
+    <title>Lone Tech</title>
+</head>
+<body>
+    <div class="toast-container">
+        <div id="toast" class="toast">
+            <div class="toast-content">
+                <i class="fas fa-check check"></i>
+                <div class="message">
+                    <span class="text text-1">Success</span>
+                    <span class="text text-2">Item added to cart</span>
+                </div>
+            </div>
+            <i class="fa-solid fa-xmark close"></i>
+            <div class="progress"></div>
+        </div>
+    </div>
+  
+
+    <div class="main-content-container">
+        <!-- Product Card -->
+        <div class="product-card">
+            <div class="image-gallery">
+                <div class="main-image">
+                    {% if product.product_picture is string %}
+                        <img id="slide1" 
+                             src="{{ url_for('static', filename='product_pic/' + product.product_picture) }}" 
+                             alt="Product Picture" 
+                             class="slide active-slide">
+                    {% else %}
+                        {% for image in product.product_picture %}
+                            <img id="slide{{ loop.index }}" 
+                                 src="{{ url_for('static', filename='product_pic/' + image) }}" 
+                                 alt="Product Picture {{ loop.index }}" 
+                                 class="slide {% if loop.first %}active-slide{% endif %}">
+                        {% endfor %}
+                    {% endif %}
+                    <button class="prev" onclick="handlePrevSlide()">&#10094;</button>
+                    <button class="next" onclick="handleNextSlide()">&#10095;</button>
+                </div>
+                <div class="thumbnail-images">
+                    {% if product.product_picture is string %}
+                        <div class="thumbnail active" data-slide="1">
+                            <img src="{{ url_for('static', filename='product_pic/' + product.product_picture) }}" 
+                                 alt="Thumbnail">
+                        </div>
+                    {% else %}
+                        {% for image in product.product_picture %}
+                            <div class="thumbnail {% if loop.first %}active{% endif %}"
+                                 data-slide="{{ loop.index }}">
+                                <img src="{{ url_for('static', filename='product_pic/' + image) }}" 
+                                     alt="Thumbnail">
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="product-details">
+                <h1>{{ product.product_name }}</h1>
+                
+                <div class="price">
+                    {% if product.flash_sale %}
+                    <span class="old-price">₱{{ product.previous_price|format_price }}</span>
+                    <span class="new-price">₱{{ product.current_price|format_price }}</span>
+                    {% else %}
+                    <span class="new-price">₱{{ product.current_price|format_price }}</span>
+                    {% endif %}
+                </div>
+                <p class="description">{{ product.description }}</p>
+                <p class="availability">Availability: <span>{{ product.in_stock }}</span></p>
+                <div class="quantity-add-to-cart">
+                    <div class="quantity">
+                        <button type="button" class="quantity-btn" id="decrease">-</button>
+                        <input type="number" id="quantity-input" value="1" min="1" max="{{ product.in_stock }}">
+                        <button type="button" class="quantity-btn" id="increase">+</button>
+                    </div>
+                    <form action="{{ url_for('views.add_to_cart', product_id=product.id) }}" method="POST" class="add-to-cart-form">
+                        <input type="hidden" name="quantity" id="quantity-input-hidden" value="1">
+                        <input type="hidden" name="next" value="{{ request.url }}">
+                        <button type="submit" class="add-to-cart" title="Add to Cart" {% if product.in_stock <= 0 %}disabled{% endif %}>
+                            <i class="fas fa-cart-plus"></i> {% if product.in_stock > 0 %}Add to Cart{% else %}Out of Stock{% endif %}
+                        </button>
+                    </form>
+                </div>    
+                
+                
+                <div class="product-meta">
+                    <p>Shop: {{ product.shop_name }}</p>
+                    <p>Category: {{ product.category }}</p>
+                    <p>Brand: {{ product.brandname }}</p>
+                </div>
+                <div class="social-share">
+                    <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+
+            
+        </div>
+
+        <div class="right-container">
+            <div class="tags">
+                <h2>Popular Tags</h2>
+                <div class="tag-list">
+                    <a href="#">Mobile</a>
+                    <a href="#">Application</a>
+                    <a href="#">UI</a>
+                    <a href="#">UX</a>
+                    <a href="#">Features</a>
+                    <a href="#">Innovation</a>
+                    <a href="#">Video</a>
+                    <a href="#">IA</a>
+                    <a href="#">Development</a>
+                    <a href="#">Design</a>
+                    <a href="#">Smart Watch</a>
+                    <a href="#">Notebook</a>
+                    <a href="#">Consumer Electronics</a>
+                    <a href="#">Lapbook</a>
+                    <a href="#">Phones</a>
+                    <a href="#">VR</a>
+                    <a href="#">Support</a>
+                    <a href="#">Sound</a>
+                    <a href="#">Tablets</a>
+                    <a href="#">Bluetooth</a>
+                    <a href="#">Wifi</a>
+                    <a href="#">4G</a>
+                    <a href="#">Waterproof</a>
+                    <a href="#">AMOLED</a>
+                </div>
+            </div>
+            <div class="benefits">
+                <ul>
+                    <li><i class="fas fa-shipping-fast"></i> Free shipping for every purchase</li>
+                    <li><i class="fas fa-undo-alt"></i> Return purchased items and get all your money back</li>
+                    <li><i class="fas fa-rocket"></i> We commit to send this product in 2 days</li>
+                    <li><i class="fas fa-star"></i> Buy this product and earn 20 special loyalty points</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="additional-info-section">
+        <div class="tabs">
+            <button class="tab active" data-tab="description">Description</button>
+            <button class="tab" data-tab="comments">Comments</button>
+        </div>
+        
+        <div class="tab-content">
+            <!-- Description Tab Content -->
+            <div class="content active" id="description">
+                <!-- Debug output -->
+                {% if current_user.is_authenticated %}
+                    <div style="display: none;">
+                        Debug - Full Specs Type: {{ product.full_specs.__class__.__name__ }}
+                        Debug - Full Specs Content: {{ product.full_specs }}
+                    </div>
+                {% endif %}
+                
+                <!-- Specifications in table format -->
+                <div class="additional-info">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <th>Brand</th>
+                                <td>{{ product.brandname }}</td>
+                            </tr>
+                            <tr>
+                                <th>Model</th>
+                                <td>{{ product.product_name }}</td>
+                            </tr>
+                            {% if product.full_specs %}
+                                {% if product.full_specs is string %}
+                                    {% for key, value in (product.full_specs|from_json).items() %}
+                                        <tr>
+                                            <th>{{ key | title }}</th>
+                                            <td>{{ value }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    {% for key, value in product.full_specs.items() %}
+                                        <tr>
+                                            <th>{{ key | title }}</th>
+                                            <td>{{ value }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                {% endif %}
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content">
+            <div class="content" id="comments">
+                <div class="product-rating">
+                    <h3>Customer Reviews</h3>
+                    <div class="average-rating">
+                        <div class="rating-stars">
+                            {% for i in range(5) %}
+                                <svg class="star {% if product.avg_rating and i < product.avg_rating|round|int %}filled{% endif %}" viewBox="0 0 24 24">
+                                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                                </svg>
+                            {% endfor %}
+                        </div>
+                        <span class="rating-number">{{ "%.1f"|format(product.avg_rating) }} out of 5</span>
+                        <span class="review-count">({{ product.review_count }} reviews)</span>
+                    </div>
+                </div>
+
+                <!-- Add Rating Filter -->
+                <div class="rating-filter">
+                    <h4>Filter Reviews</h4>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-rating="all">All Reviews</button>
+                        {% for i in range(5, 0, -1) %}
+                        <button class="filter-btn" data-rating="{{ i }}">
+                            {{ i }} 
+                            <svg class="filter-star" viewBox="0 0 24 24">
+                                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                            </svg>
+                        </button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                {% if current_user.is_authenticated %}
+                    <div class="comment-form">
+                        <h4>Write a Review</h4>
+                        <form action="{{ url_for('views.add_comment', product_id=product.id) }}" method="POST" enctype="multipart/form-data">
+                            <div class="rating-input">
+                                <div class="stars">
+                                    {% for i in range(5, 0, -1) %}
+                                        <input type="radio" id="star{{ i }}" name="rating" value="{{ i }}" required>
+                                        <label for="star{{ i }}">
+                                            <svg class="star" viewBox="0 0 24 24">
+                                                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                                            </svg>
+                                        </label>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="review-input-container">
+                                <textarea name="comment_text" required placeholder="Write your review here..."></textarea>
+                                <div class="review-actions">
+                                    <div class="image-upload">
+                                        <label for="review-images">
+                                            <i class="fas fa-camera"></i>
+                                            Add Photos
+                                        </label>
+                                        <input type="file" id="review-images" name="review_images[]" accept="image/*" multiple style="display: none;">
+                                    </div>
+                                    <div class="image-preview" id="image-preview"></div>
+                                </div>
+                            </div>
+                            <button type="submit" class="post-review-btn">Post Review</button>
+                        </form>
+                    </div>
+                {% endif %}
+                
+                <div class="comments-list">
+                    {% if product.comments and product.comments|length > 0 %}
+                        {% for comment in product.comments %}
+                            <div class="comment" data-rating="{{ comment.rating }}">
+                                <div class="comment-row">
+                                    <div class="profile-circle">
+                                        {% if comment.profile_image %}
+                                            <img src="{{ url_for('static', filename='uploads/profile_image/' + comment.profile_image) }}" 
+                                                 alt="Profile" 
+                                                 class="profile-image"
+                                                 onerror="this.style.display='none'; this.parentElement.textContent='{{ comment.customer_name[0]|upper if comment.customer_name else 'U' }}';">
+                                        {% else %}
+                                            {{ comment.customer_name[0]|upper if comment.customer_name else 'U' }}
+                                        {% endif %}
+                                    </div>
+                                    <div class="comment-content">
+                                        <div class="commenter-name">{{ comment.customer_name }}</div>
+                                        <div class="star-rating">
+                                            {% for i in range(5) %}
+                                                <svg class="star {% if i < comment.rating|int %}filled{% endif %}" viewBox="0 0 24 24">
+                                                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                                                </svg>
+                                            {% endfor %}
+                                        </div>
+                                        <div class="comment-text">{{ comment.text }}</div>
+                                        
+                                        {% if comment.images %}
+                                            <div class="product-review-images">
+                                                {% for image in comment.images.split(',') if comment.images %}
+                                                    <div class="product-review-image-box">
+                                                        <img src="{{ url_for('static', filename=image.strip()) }}" 
+                                                             alt="Review image"
+                                                             class="product-review-img">
+                                                    </div>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                        
+                                        <div class="comment-footer">
+                                            <span class="comment-date">{{ comment.created_at.strftime('%B %d, %Y') if comment.created_at else 'Unknown date' }}</span>
+                                            <div class="comment-actions">
+                                                <button class="action-btn"><i class="far fa-thumbs-up"></i> Helpful</button>
+                                                <button class="action-btn"><i class="far fa-flag"></i> Report</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="no-comments">
+                            <p>No reviews yet. Be the first to review this product!</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+
+        <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+            <linearGradient id="starGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+            </linearGradient>
+        </svg>
+
+        <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+            <linearGradient id="starGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+            </linearGradient>
+        </svg>
+
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const comments = document.querySelectorAll('.comment');
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // Remove active class from all buttons
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            // Add active class to clicked button
+            button.classList.add('active');
+
+            const rating = button.dataset.rating;
+
+            // Show/hide comments based on rating
+            comments.forEach(comment => {
+                if (rating === 'all' || comment.dataset.rating === rating) {
+                    comment.style.display = 'block';
+                } else {
+                    comment.style.display = 'none';
+                }
+            });
+        });
+    });
+});
+        </script>
+
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    contents.forEach(c => c.classList.remove('active'));
+
+                    // Add active class to clicked tab and corresponding content
+                    tab.classList.add('active');
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        });
+        </script>
+
+
+        
+        
+    </div>
+    </div>
+
+    <div class="related-products-section">
+        <h2>Related Products</h2>
+        <div class="related-products">
+            {% for related_product in related_products %}
+            <div class="product">
+                <a href="{{ url_for('views.product', product_name=related_product.product_name|replace(' ', '-')) }}" class="product-link">
+                    <div class="product-image">
+                        <img src="{{ url_for('static', filename='product_pic/' + related_product.primary_image) }}" alt="{{ related_product.product_name }}">
+                    </div>
+                    <div class="product-info">
+                        <p>{{ related_product.product_name }}</p>
+                        <p class="price">₱{{ related_product.current_price|format_price }}</p>
+                    </div>
+                </a>
+                <div class="hover-actions">
+                    <form action="{{ url_for('views.add_to_cart', product_id=related_product.id) }}" method="POST">
+                        <input type="hidden" name="quantity" value="1">
+                        <input type="hidden" name="next" value="{{ request.url }}">
+                        <button type="submit" class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </form>
+                    <div class="action-icons">
+                        <i class="fas fa-heart"></i>
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('review-images').addEventListener('change', function(e) {
+    const preview = document.getElementById('image-preview');
+    const files = e.target.files;
+    
+    // Check if we're not exceeding maximum number of images (e.g., 24)
+    if (files.length + preview.children.length > 24) {
+        alert('Maximum 24 images allowed');
+        return;
+    }
+    
+    Array.from(files).forEach(file => {
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const container = document.createElement('div');
+                container.className = 'preview-image-container';
+                
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.className = 'preview-image';
+                
+                const removeBtn = document.createElement('button');
+                removeBtn.className = 'remove-image';
+                removeBtn.innerHTML = '×';
+                removeBtn.onclick = function(evt) {
+                    evt.preventDefault();
+                    container.remove();
+                    
+                    // Update the input files
+                    const dt = new DataTransfer();
+                    const input = document.getElementById('review-images');
+                    const { files } = input;
+                    
+                    for (let i = 0; i < files.length; i++) {
+                        const file = files[i];
+                        if (file !== this.file) {
+                            dt.items.add(file);
+                        }
+                    }
+                    
+                    input.files = dt.files;
+                };
+                
+                container.appendChild(img);
+                container.appendChild(removeBtn);
+                preview.appendChild(container);
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+});
+
+// Optional: Clear preview when form is reset
+document.querySelector('form').addEventListener('reset', function() {
+    document.getElementById('image-preview').innerHTML = '';
+});
+    </script>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const fileInput = document.getElementById('review-images');
+    
+    // Add each file to formData
+    if (fileInput.files.length > 0) {
+        Array.from(fileInput.files).forEach(file => {
+            formData.append('review_images[]', file);
+        });
+    }
+    
+    try {
+        const response = await fetch(this.action, {
+            method: 'POST',
+            body: formData
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            // Refresh the page or update the comments section
+            window.location.reload();
+        } else {
+            alert(result.message || 'Error adding comment');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Error adding comment. Please try again.');
+    }
+});
+    </script>
+    
+</body>
+</html>
+
+{% endblock %}

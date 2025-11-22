@@ -1,0 +1,466 @@
+/* Add CSS variables for both themes */
+:root {
+    /* Dark theme (default) */
+    --bg-primary: #232935;
+    --bg-secondary: #343740;
+    --bg-tertiary: #2F3542;
+    --bg-input: #232935;
+    --text-primary: #fff;
+    --text-secondary: #d1d1d1;
+    --text-muted: #b3b3b3;
+    --border-color: #4F4F4F;
+    --accent-color: #EA1135;
+    --accent-hover: #c50e2d;
+    --button-secondary: #3C4049;
+    --input-border: #676666;
+}
+
+/* Light theme variables */
+html[data-theme="light"] {
+    --bg-primary: #f8f9fa;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f1f3f5;
+    --bg-input: #ffffff;
+    --text-primary: #333333;
+    --text-secondary: #4a4a4a;
+    --text-muted: #666666;
+    --border-color: #dee2e6;
+    --accent-color: #EA1135;
+    --accent-hover: #c50e2d;
+    --button-secondary: #e9ecef;
+    --input-border: #ced4da;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Raleway', sans-serif; /* Apply Raleway font to the body */
+    background-color: var(--bg-primary);
+    scroll-behavior: smooth;
+    
+}
+
+.nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    width: 155%;  /* Match your form width */
+}
+
+
+.nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    width: 155%;  /* Match your form width */
+}
+
+.back-bbtn {
+    padding: 10px 20px;
+    background-color: var(--accent-color);
+    color: var(--text-primary);
+    text-decoration: none;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-bbtn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 90, 95, 0.2);
+}
+
+.back-bbtn i {
+    font-size: 14px;
+}
+
+
+.container {
+    width: 80%; /* Adjusted to match the second image */
+    margin: 0 auto;
+    display: flex;
+    font-family: 'Raleway', sans-serif; /* Apply Raleway font to the body */
+}
+
+.circle {
+    width: 45px;
+    height: 45px;
+    background-color: #fff;
+    border-radius: 50%;
+}
+
+.brand-name {
+    color: var(--text-primary);
+    margin-left: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.2; /* Adjust for spacing between the two lines */
+}
+
+.dropbtn-new {
+    color: var(--text-primary);
+    padding: 10px 16px;
+    font-size: 16px;
+    border: none;
+    background-color: var(--bg-tertiary);
+    cursor: pointer;
+}
+
+.username-highlight {
+  font-size: 18px; /* Slightly larger font for emphasis */
+  font-weight: bold; /* Bolder font weight */
+
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); /* Subtle shadow effect */
+  transition: color 0.3s ease, text-shadow 0.3s ease; /* Smooth transition for hover effects */
+}
+
+.username-highlight span{
+  color: var(--text-primary); 
+}
+
+.username-highlight:hover {
+  color: var(--accent-color); /* Changes color to red on hover */
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5); /* Darker shadow on hover */
+}
+
+.icons {
+    display: flex;
+    align-items: center;
+}
+
+.icons i {
+    color: #EA1135; 
+    margin-left: 20px;
+    font-size: 18px;
+    transition: color 0.3s ease; /* Transition for hover effect */
+}
+
+.icons i:hover {
+    color: #fff; /* Change color on hover */
+}
+
+.nav-links a:hover{
+    color: #EA1135; /* Change color on hover */
+}
+
+  /* Title styling */
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: bold;
+    
+  }
+  .breadcrumb-container {
+    padding: 20px 40px; /* Adjusting padding for space */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-primary); /* White text */
+    max-width: 1200px; /* Limit maximum width */
+    margin: 20px auto; /* Center the container and add space around */
+    width: 100%; /* Ensure there’s space on the sides */
+  }
+
+/* Form Container Styles */
+.form-container {
+    max-width: 400px;
+    padding: var(--spacing-lg);
+    color: var(--text-primary);
+    margin-left: 170px;
+}
+
+/* Form Elements */
+.billing-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* Input Styles */
+.form-control {
+    position: relative;
+    margin-bottom: var(--spacing-md);
+}
+
+label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-secondary);
+    font-size: 0.95em;
+}
+
+input:not([type="checkbox"]), 
+select, 
+textarea {
+    width: 150%;
+    padding: var(--spacing-sm);
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    color: var(--text-primary);
+    transition: var(--transition);
+}
+
+select {
+    width: 155%;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+    padding-right: 40px;
+}
+
+textarea {
+    height: 100px;
+    resize: none;
+}
+
+/* Focus States */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: rgba(234, 17, 53);
+    box-shadow: 0 0 0 2px rgba(255, 90, 95, 0.1);
+}
+
+/* Checkbox Styles */
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary-color);
+    cursor: pointer;
+}
+
+/* Button Styles */
+button {
+    width: 100%;
+    padding: var(--spacing-sm);
+    background-color: var(--primary-color);
+    color: var(--text-primary);
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+/* Returning Customer Section */
+.returning-customer {
+    background-color: var(--bg-secondary);
+    padding: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.returning-customer i {
+    color: var(--primary-color);
+}
+
+.returning-customer a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.returning-customer a:hover {
+    text-decoration: underline;
+    color: var(--primary-hover);
+}
+
+
+/* Order Summary Styles */
+.outer-container {
+    position: absolute;
+    left: 60%;
+    bottom: 1%;
+    top: 30%;
+    width: auto;
+    max-width: 400px;
+    margin-top: -100px;
+}
+
+.outer-container h2 {
+   color: var(--accent-color);
+}
+
+.order-wrapper {
+    background-color: var(--bg-secondary);
+    padding: var(--spacing-xl);
+    width: 100%;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Order Items */
+.order-items p {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-muted);
+}
+
+.item-price {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* Order Summary */
+.order-summary p {
+
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.total-price {
+    color: var(--accent-color);
+    font-size: 1.4em;
+    font-weight: 700;
+}
+
+/* Dividers */
+hr {
+    border: none;
+    height: 1px;
+    background-color: var(--border-color);
+    margin: var(--spacing-lg) 0;
+}
+
+/* Payment Options */
+.payment-options {
+    margin-bottom: var(--spacing-lg);
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.radio-option input[type="radio"] {
+    accent-color: var(--primary-color);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.radio-option label {
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+input[type="radio"]:checked + label {
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+/* Terms Section */
+.terms {
+    margin: var(--spacing-lg) 0;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+}
+
+.terms a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.terms a:hover {
+    text-decoration: underline;
+    color: var(--accent-hover);
+}
+
+/* Place Order Button */
+.place-order-btn {
+    width: 100%;
+    padding: var(--spacing-md);
+    background-color: var(--accent-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 1.2em;
+    font-weight: 600;
+    margin-top: var(--spacing-lg);
+}
+
+.place-order-btn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    background-color: #FF5A5F;
+    box-shadow: 0 4px 12px rgba(255, 90, 95, 0.2);
+}
+
+:root {
+    --primary-color: #E51937;
+    
+    --bg-dark: #1a1e28;
+    --bg-input: #232935;
+    --bg-secondary: #3b3b3b;
+    --border-color: #4F4F4F;
+    --text-primary: #FFFFFF;
+    --text-secondary: #D7D7D7;
+    --text-muted: #B5B5B5;
+    --spacing-xs: 5px;
+    --spacing-sm: 10px;
+    --spacing-md: 15px;
+    --spacing-lg: 20px;
+    --spacing-xl: 30px;
+    --border-radius: 5px;
+    --transition: all 0.3s ease;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+.back-container {
+    max-width: 400px;
+    margin-left: 180px;
+}
+
+.back-btn {
+    background-color: var(--accent-color);
+    color: var(--text-primary);
+    border: none;
+    width: 50%;
+    padding: 5px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 100px;
+    margin-left: 700px;
+}
+
+.back-btn:hover {
+    opacity: 0.9;
+}

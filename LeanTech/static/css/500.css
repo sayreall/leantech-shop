@@ -1,0 +1,150 @@
+/* Add CSS variables for both themes */
+:root {
+    /* Dark theme (default) */
+    --error-bg: #232935;
+    --error-container-bg: rgba(255, 255, 255, 0.05);
+    --error-code-color: #EA1135;
+    --error-text-color: #fff;
+    --error-description-color: #9ba0a7;
+    --error-shadow: rgba(0, 0, 0, 0.2);
+    --error-btn-shadow: rgba(255, 45, 85, 0.3);
+    --error-btn-hover-shadow: rgba(255, 45, 85, 0.4);
+    --error-icon-color: #EA1135;
+}
+
+/* Light theme variables */
+html[data-theme="light"] {
+    --error-bg: #f8f9fa;
+    --error-container-bg: rgba(0, 0, 0, 0.05);
+    --error-code-color: #EA1135;
+    --error-text-color: #333333;
+    --error-description-color: #666666;
+    --error-shadow: rgba(0, 0, 0, 0.1);
+    --error-btn-shadow: rgba(234, 17, 53, 0.2);
+    --error-btn-hover-shadow: rgba(234, 17, 53, 0.3);
+    --error-icon-color: #EA1135;
+}
+
+/* Update existing styles to use variables */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Raleway', sans-serif;
+    background-color: var(--error-bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.error-container {
+    text-align: center;
+    padding: 40px;
+    max-width: 600px;
+    background: var(--error-container-bg);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 15px 35px var(--error-shadow);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.error-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--error-code-color), var(--error-code-color));
+    animation: loading 2s linear infinite;
+}
+
+.error-code {
+    font-size: 120px;
+    font-weight: 700;
+    color: var(--error-code-color);
+    margin: 0;
+    text-shadow: 2px 2px 4px var(--error-shadow);
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+    transition: color 0.3s ease;
+}
+
+.error-message {
+    font-size: 24px;
+    color: var(--error-text-color);
+    margin: 20px 0;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards 0.2s;
+    transition: color 0.3s ease;
+}
+
+.error-description {
+    color: var(--error-description-color);
+    margin-bottom: 30px;
+    font-size: 16px;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards 0.4s;
+    transition: color 0.3s ease;
+}
+
+.return-home {
+    display: inline-block;
+    padding: 15px 30px;
+    background: linear-gradient(45deg, var(--error-code-color), var(--error-code-color));
+    color: #fff;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 15px var(--error-btn-shadow);
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards 0.6s;
+}
+
+.return-home:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px var(--error-btn-hover-shadow);
+}
+
+.return-home i {
+    margin-right: 8px;
+}
+
+/* Server Icon */
+.server-icon {
+    font-size: 48px;
+    color: var(--error-icon-color);
+    margin-bottom: 20px;
+    animation: pulse 2s infinite;
+    transition: color 0.3s ease;
+}
+
+/* Keep existing animations */
+@keyframes loading {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+} 

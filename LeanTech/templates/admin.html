@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{url_for ('static', filename = 'css/admin.css')}}">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script> 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>    <title>LoneTech Admin</title>
+</head>
+<body>
+    <div class="container"> <!-- Main container for the entire design -->
+        <div class="sidebar">
+            <div class="profile">
+                <div class="avatar"></div>
+                <h2 class="username">Welcome<br> Admin!</h2>
+            </div>
+            <nav>
+                <ul class="menu">
+                    <div class="main-header">
+                        <h2>Main Home</h2>
+                    </div>
+                    <li class="active" class="menu-item-with-lines"><a href="#" class="tab-link" data-tab="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="#" class="tab-link" data-tab="statistics"><i class="fas fa-chart-pie"></i> Statistics Report</a></li>
+                    <div class="main-header">
+                        <h2>Products</h2>
+                    </div>
+                    <li><a href="#" class="tab-link" data-tab="by-brands"><i class="fas fa-box"></i> View</a></li>
+                    <li><a href="#" class="tab-link" data-tab="top-selling"><i class="fas fa-star"></i> Top Selling</a></li>
+                    <div class="main-header">
+                        <h2>Online Payment</h2>
+                    </div>
+                    <li><a href="#" class="tab-link" data-tab="paypal"><i class="fab fa-cc-paypal"></i> Paypal</a></li>
+                    <div class="main-header">
+                        <h2>User Management</h2>
+                    </div>
+                    <li><a href="#" class="tab-link" data-tab="user-settings"><i class="fas fa-user"></i> User Settings</a></li>
+                    <li><a href="#" class="tab-link" data-tab="seller"><i class="fas fa-user-tie"></i> Seller</a></li>
+                    <div class="main-header">
+                        <h2>Order History</h2>
+                    </div>
+                    <li><a href="#" class="tab-link" data-tab="order-history"><i class="fas fa-history"></i> Order History</a></li>
+                    <div class="main-header">
+                        <h2>Ma</h2>
+                    </div>
+                    <li><button><i class="fas fa-sign-out-alt"></i> Logout</button></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="main-container">
+            <div class="tab-content" id="dashboard" style="display: block;">
+                <div class="containers">
+                    <div class="dashboard">
+                        <h1>Dashboard</h1>
+            
+                        <!-- Stats Cards -->
+                        <div class="stats-cards">
+                            <div class="card">
+                                <span>0</span>
+                                <h2>Total Products</h2>
+                            </div>
+                            <div class="card">
+                                <span>0</span>
+                                <h2>Pending Payment</h2>
+                            </div>
+                            <div class="card">
+                                <span>0</span>
+                                <h2>Brands</h2>
+                            </div>
+                            <div class="card">
+                                <span>0</span>
+                                <h2>Sellers</h2>
+                            </div>
+                            <div class="card">
+                                <span>0</span>
+                                <h2>Users/Customers</h2>
+                            </div>
+                            <div class="card">
+                                <span>0</span>
+                                <h2>Sold Out Products</h2>
+                            </div>
+                        </div>
+            
+                        <!-- Sales Analytics -->
+                        <div class="sales-analytics">
+                            <h2>Sales Analytics</h2>
+                            <div class="week-switch">Week</div>
+                            <div class="chart-container">
+                                <canvas id="revenueChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>                    
+            </div> 
+
+            <div class="tab-content" id="statistics" style="display: none;">
+                <main class="main-content">
+                    <div class="export-button-container">
+                        <button id="exportStatistics" class="export-btn">
+                            <i class="fas fa-file-pdf"></i> Export to PDF
+                        </button>
+                    </div>
+                    
+                    <!-- Stat Cards Section -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <span class="stat-label">TOTAL REVENUE</span>
+                            </div>
+                            <div class="stat-content">
+                                <h2 class="stat-value">${{ "%.2f"|format(total_revenue) }}</h2>
+                                <div id="revenue-sparkline"></div>
+                                <div class="stat-change {{ 'positive' if revenue_change >= 0 else 'negative' }}">
+                                    <i class="fas fa-arrow-{{ 'up' if revenue_change >= 0 else 'down' }}"></i>
+                                    {{ revenue_change }}% vs yesterday
+                                </div>
+                            </div>
+                        </div>
+            
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">     
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <span class="stat-label">TOTAL COMMISSION</span>
+                            </div>
+                            <div class="stat-content">
+                                <h2 class="stat-value">${{ "%.2f"|format(commission_stats.total) }}</h2>
+                                <div id="orders-sparkline"></div>
+                                <div class="stat-change {{ 'positive' if commission_stats.percent_change >= 0 else 'negative' }}">
+                                    <i class="fas fa-arrow-{{ 'up' if commission_stats.percent_change >= 0 else 'down' }}"></i>
+                                    {{ commission_stats.percent_change }}% vs yesterday
+                                </div>
+                            </div>
+                        </div>
+            
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </div>
+                                <span class="stat-label">TOTAL VISITORS</span>
+                            </div>
+                            <div class="stat-content">
+                                <h2 class="stat-value">{{ visitor_stats.total }}</h2>
+                                <div id="transactions-sparkline"></div>
+                                <div class="stat-change {{ 'positive' if visitor_stats.percent_change >= 0 else 'negative' }}">
+                                    <i class="fas fa-arrow-{{ 'up' if visitor_stats.percent_change >= 0 else 'down' }}"></i>
+                                    {{ visitor_stats.percent_change }}% vs yesterday
+                                </div>
+                            </div>
+                        </div>
+            
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">
+                                    <i class="fas fa-box"></i>
+                                </div>
+                                <span class="stat-label">TOTAL PRODUCTS</span>
+                            </div>
+                            <div class="stat-content">
+                                <h2 class="stat-value">{{ total_products }}</h2>
+                                <div id="products-sparkline"></div>
+                                <div class="stat-change {{ 'positive' if product_change >= 0 else 'negative' }}">
+                                    <i class="fas fa-arrow-{{ 'up' if product_change >= 0 else 'down' }}"></i>
+                                    {{ product_change }}% vs yesterday
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            
+                    <div class="charts-section">
+                        <!-- Sales Analytics Chart -->
+                        <div class="chart-card analytics">
+                            <div class="chart-header">
+                                <h3>Sales Analytics</h3>
+                                <div class="date-range-filters">
+                                    <input type="date" id="start-date" class="date-input">
+                                    <input type="date" id="end-date" class="date-input">
+                                    <button id="apply-date-range" class="date-filter-btn">Apply</button>
+                                </div>
+                                <select class="week-select" id="analytics-timeframe-select">
+                                    <option value="all">All</option>
+                                    <option value="weekly">Week</option>
+                                    <option value="monthly">Month</option>
+                                    <option value="yearly">Year</option>
+                                    <option value="custom">Custom Range</option>
+                                </select>
+                            </div>
+                            <div id="sales-analytics-chart"></div>
+                        </div>
+            
+                        <!-- Sales by Category Chart -->
+                        <div class="chart-card category">
+                            <div class="chart-header">
+                                <h3>Sales by Category</h3>
+                                <select class="week-select" id="timeframe-select">
+                                    <option value="all">All</option>
+                                    <option value="weekly">Week</option>
+                                    <option value="monthly">Month</option>
+                                    <option value="yearly">Year</option>
+                                </select>
+                            </div>
+                            <div class="category-content">
+                                <div id="category-chart"></div>
+                                <div class="category-list">
+                                    <!-- Dynamic category items will be inserted here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            
+                    <div class="top-selling-section">
+                        <div class="table-header">
+                            <div class="header-left">
+                                <h3 class="table-title">Top Selling Products</h3>
+                                <span class="product-count">{{ top_selling_products|length }} products</span>
+                            </div>
+                            <div class="header-actions">
+                                <div class="search-wrapper">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" class="search-input" placeholder="Search products...">
+                                </div>
+                                <div class="dropdown">
+                                    <button class="btn-sort">
+                                        <i class="fas fa-sort-amount-down"></i>
+                                        Sort by
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                    <div class="dropdown-content">
+                                        <a href="#" data-sort="name">Product Name</a>
+                                        <a href="#" data-sort="price">Price</a>
+                                        <a href="#" data-sort="sold">Most Sold</a>
+                                        <a href="#" data-sort="earnings">Highest Earnings</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="enhanced-table">
+                                <thead>
+                                    <tr>
+                                        <th>PRODUCT NAME</th>
+                                        <th>PRICE</th>
+                                        <th>STATUS</th>
+                                        <th>SOLD</th>
+                                        <th>TOTAL EARNINGS</th>
+                                        <th>ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for product in top_selling_products %}
+                                    <tr class="table-row">
+                                        <td>
+                                            <div class="product-wrapper">
+                                                <div class="product-image-wrapper">
+                                                    <img src="{{ url_for('static', filename='product_pic/' + (product.product_picture[0] if is_list(product.product_picture) else product.product_picture)) }}"
+                                                         alt="{{ product.product_name }}" 
+                                                         class="product-image">
+                                                </div>
+                                                <div class="product-info">
+                                                    <span class="product-name">{{ product.product_name }}</span>
+                                                    <span class="product-id">#{{ product.id }}</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="price-wrapper">
+                                                <span class="currency">$</span>
+                                                <span class="amount">{{ "%.2f"|format(product.current_price) }}</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="status-badge {% if product.in_stock > 10 %}in-stock{% elif product.in_stock > 0 %}low-stock{% else %}out-of-stock{% endif %}">
+                                                <i class="fas {% if product.in_stock > 10 %}fa-check-circle{% elif product.in_stock > 0 %}fa-exclamation-circle{% else %}fa-times-circle{% endif %}"></i>
+                                                {% if product.in_stock > 10 %}
+                                                    In Stock
+                                                {% elif product.in_stock > 0 %}
+                                                    Low Stock
+                                                {% else %}
+                                                    Out of Stock
+                                                {% endif %}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="sold-wrapper">
+                                                <span class="sold-amount">{{ product.sold }}</span>
+                                                <span class="sold-unit">pcs</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="earnings-wrapper">
+                                                <span class="currency">$</span>
+                                                <span class="amount">{{ "%.2f"|format(product.current_price * product.sold) }}</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="action-btn view" title="View Details">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="action-btn edit" title="Edit Product">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="action-btn more" title="More Options">
+                                                    <i class="fas fa-ellipsis-v"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                  </main>
+                </div>
+            </div>
+
+            <div class="tab-content" id="by-brands" style="display: none;">
+                <div class="brands-wrapper">
+                    <div class="page-header">
+                        <h1>Products | View</h1>
+                        <div class="header-actions">
+                            <button class="refresh-btn">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Enhanced Filter Section -->
+                    <div class="filter-container">
+                        <div class="filter-group">
+                            <label for="categories">
+                                <i class="fas fa-tags"></i>
+                                Category
+                            </label>
+                            <div class="select-wrapper">
+                                <select id="categories" class="filter-select">
+                                    <option value="all">All Product</option>
+                                    <option value="mobile">Mobile</option>
+                                    <option value="accessories">Accessories</option>
+                                    <option value="tablet">Tablet</option>
+                                    <option value="laptop">Laptop</option>
+                                    <option value="desktop">Desktop</option>
+                                    <option value="desktop-peripherals">Desktop Peripherals</option>
+                                    <option value="smart-home">Smart Home</option>
+                                    <option value="camera">Camera</option>
+                                    <option value="wearable">Wearable Technology</option>
+                                </select>
+                                <i class="fas fa-chevron-down select-arrow"></i>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="product-status">
+                                <i class="fas fa-circle-dot"></i>
+                                Status
+                            </label>
+                            <div class="select-wrapper">
+                                <select id="product-status" class="filter-select">
+                                    <option value="all">All</option>
+                                    <option value="active">Active</option>
+                                    <option value="archived">Archived</option>
+                                </select>
+                                <i class="fas fa-chevron-down select-arrow"></i>
+                            </div>
+                        </div>
+
+                        <div class="filter-group search-group">
+                            <label for="search-products">
+                                <i class="fas fa-search"></i>
+                                Search
+                            </label>
+                            <input type="text" id="search-products" placeholder="Search products..." class="search-input">
+                        </div>
+                    </div>
+
+            
+                    <!-- Table Section -->
+                    <div class="table-container">
+                        <table class="product-details-table" id="product-table">
+                            <thead>
+                                <tr>
+                                    <th>Product ID</th>
+                                    <th>Name</th>
+                                    <th>Shop</th>
+                                    <th>Price</th>
+                                    <th>Category</th>
+                                    <th>Brandname</th>
+                                    <th>Stock</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for product in products %}
+                                <tr>
+                                    <td class="product-id">#{{ product['id'] }}</td>
+                                    <td class="product-name">{{ product['product_name'] }}</td>
+                                    <td class="shop-name">
+                                        <span class="shop-badge">{{ product['shop_name'] }}</span>
+                                    </td>
+                                    <td class="price">${{ product['current_price'] }}</td>
+                                    <td>
+                                        <span class="category-badge">{{ product['category'] }}</span>
+                                    </td>
+                                    <td class="brand-name">{{ product['brandname'] }}</td>
+                                    <td>
+                                        <span class="stock-badge {% if product['in_stock'] > 10 %}high{% elif product['in_stock'] > 0 %}low{% else %}out{% endif %}">
+                                            {{ product['in_stock'] }} units
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge {% if product['archive'] == 0 %}active{% else %}archived{% endif %}">
+                                            {{ 'Active' if product['archive'] == 0 else 'Archived' }}
+                                        </span>
+                                    </td>
+                                    <td class="actions">
+                                        <div class="action-buttons">
+                                            <button class="action-btn view" data-product-id="{{ product['id'] }}" onclick="event.preventDefault(); showProductModal()">
+                                                <i class="fa-solid fa-eye"></i>
+                                            </button>
+                                            <button class="action-btn delete pending_delete" data-id="{{ product['id'] }}">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        
+                        <!-- Add Pagination -->
+                        <div class="pagination-container">
+                            <div class="pagination-info">
+                                <span class="entries-text">Showing</span>
+                                <span class="current-entries">1-10</span>
+                                <span class="entries-text">of</span>
+                                <span class="total-entries">50</span>
+                                <span class="entries-text">entries</span>
+                            </div>
+                            <div class="pagination-controls">
+                                <button class="pagination-btn" disabled>
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <div class="page-numbers">
+                                    <button class="page-num active">1</button>
+                                    <button class="page-num">2</button>
+                                    <button class="page-num">3</button>
+                                    <button class="page-num">4</button>
+                                    <button class="page-num">5</button>
+                                </div>
+                                <button class="pagination-btn">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-content" id="top-selling" style="display: none;">
+                <div class="table-card">
+                    <div class="table-header">
+                        <div class="header-left">
+                            <h3 class="table-title">Top Selling Products</h3>
+                            <span class="product-count">{{ top_selling_products|length }} products</span>
+                        </div>
+                        <div class="header-actions">
+                            <div class="search-wrapper">
+                                <i class="fas fa-search"></i>
+                                <input type="text" class="search-input" placeholder="Search products..." id="top-selling-search">
+                            </div>
+                            <div class="dropdown">
+                                <button class="btn-sort">
+                                    <i class="fas fa-sort-amount-down"></i>
+                                    Sort by
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                                <div class="dropdown-content">
+                                    <a href="#" data-sort="name">Product Name</a>
+                                    <a href="#" data-sort="price">Price</a>
+                                    <a href="#" data-sort="sold">Most Sold</a>
+                                    <a href="#" data-sort="earnings">Highest Earnings</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="sales-table" id="top-selling-table">
+                            <thead>
+                                <tr>
+                                    <th>PRODUCT NAME</th>
+                                    <th>PRICE</th>
+                                    <th>STATUS</th>
+                                    <th>SOLD</th>
+                                    <th>TOTAL EARNINGS</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for product in top_selling_products %}
+                                <tr class="table-row">
+                                    <td>
+                                        <div class="product-wrapper">
+                                            <div class="product-image-wrapper">
+                                                <img src="{{ url_for('static', filename='product_pic/' + (product.product_picture[0] if is_list(product.product_picture) else product.product_picture)) }}"
+                                                     alt="{{ product.product_name }}" 
+                                                     class="product-image">
+                                            </div>
+                                            <div class="product-info">
+                                                <span class="product-name">{{ product.product_name }}</span>
+                                                <span class="product-id">#{{ product.id }}</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="price-wrapper">
+                                            <span class="currency">$</span>
+                                            <span class="amount">{{ "%.2f"|format(product.current_price) }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge {% if product.in_stock > 10 %}in-stock{% elif product.in_stock > 0 %}low-stock{% else %}out-of-stock{% endif %}">
+                                            <i class="fas {% if product.in_stock > 10 %}fa-check-circle{% elif product.in_stock > 0 %}fa-exclamation-circle{% else %}fa-times-circle{% endif %}"></i>
+                                            {% if product.in_stock > 10 %}
+                                                In Stock
+                                            {% elif product.in_stock > 0 %}
+                                                Low Stock
+                                            {% else %}
+                                                Out of Stock
+                                            {% endif %}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="sold-wrapper">
+                                            <span class="sold-amount">{{ product.sold }}</span>
+                                            <span class="sold-unit">pcs</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="earnings-wrapper">
+                                            <span class="currency">$</span>
+                                            <span class="amount">{{ "%.2f"|format(product.current_price * product.sold) }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="action-btn edit" title="Edit Product">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="action-btn more" title="More Options">
+                                                <i class="fas fa-ellipsis-v"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <div class="entries-info">
+                            Showing <span class="current-entries">1-{{ top_selling_products|length }}</span> of 
+                            <span class="total-entries">{{ top_selling_products|length }}</span> entries
+                        </div>
+                        <div class="pagination">
+                            <button class="pagination-btn" disabled>
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <div class="page-numbers">
+                                <button class="page-num active">1</button>
+                                <button class="page-num">2</button>
+                                <button class="page-num">3</button>
+                            </div>
+                            <button class="pagination-btn">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                
+            </div>
+            <div class="tab-content" id="paypal" style="display: none;">
+                <div class="brands-wrappers">
+                    <div class="page-header">
+                        <h1>Transaction History</h1>
+                        <div class="header-actions">
+                            <button class="refresh-btn">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                
+                    <!-- Enhanced Filter Section -->
+                    <div class="filter-container">
+                        <div class="filter-group">
+                            <label for="brand-filter">
+                                <i class="fas fa-building"></i>
+                                Brand
+                            </label>
+                            <div class="select-wrapper">
+                                <select id="brand-filter" class="filter-select">
+                                    <option value="">All Brands</option>
+                                    <option value="samsung">Samsung</option>
+                                    <option value="apple">Apple</option>
+                                    <option value="microsoft">Microsoft</option>
+                                </select>
+                                <i class="fas fa-chevron-down select-arrow"></i>
+                            </div>
+                        </div>
+                
+                        <div class="filter-group">
+                            <label for="status-filter">
+                                <i class="fas fa-circle-dot"></i>
+                                Status
+                            </label>
+                            <div class="select-wrapper">
+                                <select id="status-filter" class="filter-select">
+                                    <option value="">All Status</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="failed">Failed</option>
+                                </select>
+                                <i class="fas fa-chevron-down select-arrow"></i>
+                            </div>
+                        </div>
+                
+                        <div class="filter-group search-group">
+                            <label for="search-transactions">
+                                <i class="fas fa-search"></i>
+                                Search
+                            </label>
+                            <input type="text" id="search-transactions" placeholder="Search transactions..." class="search-input">
+                        </div>
+                    </div>
+                
+                    <!-- Enhanced Table Section -->
+                    <div class="table-containers">
+                        <table class="enhanced-table">
+                            <thead>
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>Product ID</th>
+                                    <th>Price</th>
+                                    <th>Qty</th>
+                                    <th>Total</th>
+                                    <th>Payment Via</th>
+                                    <th>Transaction Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="product-wrapper">
+                                            <div class="product-image-wrapper">
+                                                <img src="path/to/product-image.jpg" alt="Samsung 970 EVO Plus" class="product-image">
+                                            </div>
+                                            <div class="product-info">
+                                                <span class="product-name">Samsung 970 EVO Plus</span>
+                                                <span class="product-id">#4434235</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="price-cell">$1,523</td>
+                                    <td class="quantity-cell">1</td>
+                                    <td class="total-cell">$2,000</td>
+                                    <td>
+                                        <span class="payment-badge paypal">
+                                            <i class="fab fa-paypal"></i> PayPal
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="date-wrapper">
+                                            <span>$100</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="date-wrapper">
+                                            <span class="date">2024-15-13</span>
+                                            <span class="time">14:30 PM</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge completed">
+                                            <i class="fas fa-check-circle"></i> Completed
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn view" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="action-btn edit" title="Edit Transaction">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="action-btn more" title="More Options">
+                                                <i class="fas fa-ellipsis-v"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- Add more rows with similar structure -->
+                            </tbody>
+                        </table>
+                    </div>
+                
+                    <!-- Add Pagination -->
+                    <div class="pagination-container">
+                        <div class="pagination-info">
+                            <span class="entries-text">Showing</span>
+                            <span class="current-entries">1-10</span>
+                            <span class="entries-text">of</span>
+                            <span class="total-entries">50</span>
+                            <span class="entries-text">entries</span>
+                        </div>
+                        <div class="pagination-controls">
+                            <button class="pagination-btn" disabled>
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <div class="page-numbers">
+                                <button class="page-num active">1</button>
+                                <button class="page-num">2</button>
+                                <button class="page-num">3</button>
+                                <button class="page-num">4</button>
+                                <button class="page-num">5</button>
+                            </div>
+                            <button class="pagination-btn">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-content" id="user-settings" style="display: none;">
+                <div class="um-wrapper">
+                    <h1>User Management | Users</h1>
+                
+                    <!-- Filter Section -->
+                    <div class="um-filter-box">
+                        <input type="text" placeholder="Search users by name, email or ID..." class="um-search-input" id="user-search">
+                    </div>
+                
+                    <!-- Table Section -->
+                    <div class="um-table-container">
+                        <table class="um-table" id="user-table">
+                            <thead>
+                                <tr>
+                                    <th>User ID</th>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user in users %}
+                                <tr>
+                                    <td class="um-user-id">#{{ user.id }}</td>
+                                    <td>
+                                        <div class="um-user-info">
+                                            <span class="um-username">{{ user.username }}</span>
+                                        </div>
+                                    </td>
+                                    <td>{{ user.email }}</td>
+                                    <td>
+                                        {% if user.banned == 1 %}
+                                            <span class="um-status um-status--banned">Banned</span>
+                                        {% else %}
+                                            <span class="um-status um-status--active">Active</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="um-actions">
+                                            {% if user.banned == 1 %}
+                                                <form action="{{ url_for('admin.unban_user', user_id=user.id) }}" method="POST" style="display:inline;">
+                                                    <button type="submit" class="um-btn um-btn--unban fas fa-unlock" title="Unban User"></button>
+                                                </form>
+                                            {% else %}
+                                                <form action="{{ url_for('admin.ban_user', user_id=user.id) }}" method="POST" style="display:inline;">
+                                                    <button type="submit" class="um-btn um-btn--ban fas fa-ban" title="Ban User"></button>
+                                                </form>
+                                            {% endif %}
+                                            
+                                            <form action="{{ url_for('admin.delete_user', user_id=user.id) }}" method="POST" style="display:inline;">
+                                                <button type="submit" class="um-btn um-btn--delete fas fa-trash-alt" title="Delete User"></button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="tab-content" id="seller" style="display: none;">
+                <div class="um-wrapper">
+                    <h1>User Management | Seller</h1>
+                    <!-- Filter Section -->
+                    <div class="um-filter-box">
+                        <input type="text" placeholder="Search here..." class="um-search-input" id="sellerSearchInput">
+                    </div>
+            
+                    <!-- Table Section -->
+                    <div class="um-table-container">
+                        <table class="um-table">
+                            <thead>
+                                <tr>
+                                    <th>User ID</th>
+                                    <th>Username</th>
+                                    <th>Shop Name</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                    <th>Address</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for seller in sellers %}
+                                <tr data-seller-id="{{ seller.id }}">
+                                    <td>#{{ seller.customer_id }}</td>
+                                    <td>{{ seller.username }}</td>
+                                    <td>{{ seller.shop_name }}</td>
+                                    <td>{{ seller.email }}</td>
+                                    <td>
+                                        <span class="status-{{ seller.approval_status.lower() }}">
+                                            {{ seller.approval_status }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        {% if seller.address %}
+                                        <button class="view-address-btn" onclick='viewAddress({{ seller.address|tojson|safe }})'>
+                                            View
+                                        </button>
+                                        {% else %}
+                                        <span>No address</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="action-icons">
+                                            {% if seller.approval_status == 'Pending' %}
+                                                <button class="approve-btn" onclick="manageSeller({{ seller.id }}, 'approve')" title="Approve">
+                                                    <i class="fas fa-check"></i>
+                                                </button>
+                                                <button class="reject-btn" onclick="manageSeller({{ seller.id }}, 'reject')" title="Reject">
+                                                    <i class="fas fa-times"></i>
+                                                </button>
+                                            {% endif %}
+                                            
+                                            {% if seller.approval_status == 'Approved' %}
+                                                {% if seller.banned %}
+                                                    <button class="unban-btn" onclick="manageSeller({{ seller.id }}, 'unban')" title="Unban">
+                                                        <i class="fas fa-unlock"></i>
+                                                    </button>
+                                                {% else %}
+                                                    <button class="ban-btn" onclick="manageSeller({{ seller.id }}, 'ban')" title="Ban">
+                                                        <i class="fas fa-ban"></i>
+                                                    </button>
+                                                {% endif %}
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="order-history" style="display: none;">
+                <div class="um-wrapper">
+                    <h1>Order History</h1>
+                    <!-- Filter Section -->
+                    <div class="um-filter-box">
+                        <input type="text" placeholder="Search orders..." class="um-search-input" id="order-search">
+                    </div>
+
+                    <!-- Table Section -->
+                    <div class="um-table-container">
+                        <table class="um-table" id="order-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Shop</th>
+                                    <th>Product</th>
+                                    <th>Customer</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Payment Method</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in orders %}
+                                <tr>
+                                    <td>#{{ order.order_id }}</td>
+                                    <td>{{ order.shop_name }}</td>
+                                    <td>{{ order.product_name }}</td>
+                                    <td>{{ order.customer_name }}</td>
+                                    <td>{{ order.quantity }}</td>
+                                    <td>${{ "%.2f"|format(order.price) }}</td>
+                                    <td>
+                                        <span class="status-badge {{ order.status.lower() }}">
+                                            {{ order.status }}
+                                        </span>
+                                    </td>
+                                    <td>{{ order.payment_method }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="{{ url_for('static', filename='js/admin_chart.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chart.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admintab.js') }}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Common options for all sparklines
+    const sparklineOptions = {
+        chart: {
+            type: 'line',
+            height: 50,
+            sparkline: {
+                enabled: true
+            },
+            animations: {
+                enabled: true,
+                easing: 'linear',
+                speed: 500
+            }
+        },
+        stroke: {
+            curve: 'smooth',
+            width: 2
+        },
+        tooltip: {
+            fixed: {
+                enabled: false
+            },
+            x: {
+                show: false
+            },
+            marker: {
+                show: false
+            }
+        },
+        grid: {
+            show: false
+        },
+        markers: {
+            size: 0
+        }
+    };
+
+    // Revenue Chart (Cyan)
+    new ApexCharts(document.querySelector("#revenue-sparkline"), {
+        ...sparklineOptions,
+        series: [{
+            data: [30, 40, 35, 50, 49, 60, 70, 91, 125]
+        }],
+        stroke: {
+            colors: ['#22d3ee']
+        }
+    }).render();
+
+    // Orders Chart (Cyan)
+    new ApexCharts(document.querySelector("#orders-sparkline"), {
+        ...sparklineOptions,
+        series: [{
+            data: [25, 35, 30, 45, 30, 55, 45, 60, 50]
+        }],
+        stroke: {
+            colors: ['#22d3ee']
+        }
+    }).render();
+
+    // Transactions Chart (Red)
+    new ApexCharts(document.querySelector("#transactions-sparkline"), {
+        ...sparklineOptions,
+        series: [{
+            data: [65, 55, 60, 45, 50, 40, 35, 30, 25]
+        }],
+        stroke: {
+            colors: ['#ef4444']
+        }
+    }).render();
+
+    // Products Chart (Cyan)
+    new ApexCharts(document.querySelector("#products-sparkline"), {
+        ...sparklineOptions,
+        series: [{
+            data: [20, 30, 25, 40, 35, 50, 45, 60, 55]
+        }],
+        stroke: {
+            colors: ['#22d3ee']
+        }
+    }).render();
+});
+</script>
+<script>
+function manageSeller(sellerId, action) {
+    if (!confirm(`Are you sure you want to ${action} this seller?`)) {
+        return;
+    }
+
+    fetch(`/admin/seller/${sellerId}/${action}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        credentials: 'same-origin'  // Add this line
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (data.success) {
+            alert(data.message);
+            window.location.reload(); // Force page reload
+        } else {
+            alert(data.message || 'An error occurred');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while processing your request');
+    });
+}
+</script>
+</body>
+</html>

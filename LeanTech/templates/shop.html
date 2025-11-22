@@ -1,0 +1,294 @@
+{% extends 'base.html' %}
+
+{% block title %} Shop {% endblock %}
+
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shop.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="{{ url_for('static', filename='js/sortprice.js')}}"></script>
+    <script src="{{ url_for('static', filename='js/grid.js')}}"></script>
+    <script src="{{ url_for('static', filename='js/pricevalue.js')}}"></script>
+    <script src="{{ url_for('static', filename='js/productcount.js')}}"></script>
+
+    
+    <title>Lone Tech</title>
+</head>
+<body>   
+    <div class="container">
+        <div class="sidebar-container">
+            <div class="sidebar">
+                <!-- Price Filter -->
+                <div class="price-filter">
+                    <h3>Price Filter</h3>
+                    <input type="range" id="priceRange" min="0" max="800000" value="400000" step="1000">
+                    <div class="price-range">
+                        <span>₱1,000</span>
+                        <span>₱800,000</span>
+                    </div>
+                    <p>Range: <span id="priceValue">₱400,000</span></p>
+                </div>
+                
+        
+                <!-- Categories -->
+                <div class="categoriez">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="{{ url_for('views.shop') }}">All Product</a></li>
+                        <li><a href="{{ url_for('views.shop_by_category', category_name='mobile') }}">Mobile Phones</a></li>
+                        <li><a href="{{ url_for('views.shop_by_category', category_name='accessories') }}">Accessories</a></li>
+                        <li><a href="{{ url_for('views.shop_by_category', category_name='tablet') }}">Tablets</a></li>
+                        <li><a href="{{ url_for('views.shop_by_category', category_name='laptop') }}">Laptops</a></li>
+                        <li><a href="{{ url_for('views.shop_by_category', category_name='desktop') }}">Desktops</a></li>
+                        <li><a href="{{ url_for('views.shop_by_category', category_name='audio-video') }}">Audio & Video</a></li>
+                        <li><a href="{{ url_for('views.shop_by_category', category_name='smart-home') }}">Smart Home</a></li>
+                        <li><a href="{{ url_for('views.shop_by_category', category_name='cameras') }}">Cameras</a></li>
+                        <li><a href="{{ url_for('views.shop_by_category', category_name='wearables') }}">Wearables Technology</a></li>
+                    </ul>
+                </div>
+        
+                <!-- Featured Products -->
+                <div class="featured-products">
+                    <h3>Featured Products</h3>
+                    {% for product in random_products %}
+                    <div class="product">
+                        {% if product.product_picture %}
+                            {% set first_image = product.product_picture.split(',')[0] %}
+                            <img src="{{ url_for('static', filename='product_pic/' + first_image.strip()) }}" alt="{{ product.product_name }}">
+                        {% else %}
+                            <img src="{{ url_for('static', filename='product_pic/default-product.jpg') }}" alt="Default Product Image">
+                        {% endif %}
+                        <div class="product-details">
+                            <a href="{{ url_for('views.product', product_name=product.product_name.replace(' ', '-').lower()) }}">
+                                {{ product.product_name }}
+                            </a>
+                            <span class="price">₱{{ product.current_price|format_price }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+        
+                <!-- Shop by Brand -->
+                <div class="brands">
+                    <h3>Shop by Brand</h3>
+                    <ul>
+                        <li><input type="checkbox">Asus (20)</li>
+                        <li><input type="checkbox">Lenovo (13)</li>
+                        <li><input type="checkbox">Acer (10)</li>
+                        <li><input type="checkbox">Dell (10)</li>
+                        <li><input type="checkbox">HP (12)</li>
+                        <li><input type="checkbox">Apple (24)</li>
+                        <li><input type="checkbox">Fujitsu (5)</li>
+                        <li><input type="checkbox">Toshiba (9)</li>
+                    </ul>
+                </div>
+        
+                <!-- Filter by Color -->
+                <div class="filter-color">
+                    <h3>Filter by Color</h3>
+                    <div class="colors">
+                        <div class="color-circle" style="background-color: #fff;"></div>
+                        <div class="color-circle" style="background-color: #000;"></div>
+                        <div class="color-circle" style="background-color: #ff4b4b;"></div>
+                        <div class="color-circle" style="background-color: #00bfff;"></div>
+                        <div class="color-circle" style="background-color: #8a2be2;"></div>
+                        <div class="color-circle" style="background-color: #ffa500;"></div>
+                    </div>
+                </div>
+        
+                <!-- Filter by Size -->
+                <div class="filter-size">
+                    <h3>Filter by Size</h3>
+                    <div class="sizes">
+                        <button class="size-btn">8GB</button>
+                        <button class="size-btn">16GB</button>
+                        <button class="size-btn">32GB</button>
+                        <button class="size-btn">256GB</button>
+                        <button class="size-btn">512GB</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Product Section -->
+<div class="right-container">
+    <!-- Mobile Phones & Accessories Section -->
+    <div class="product-container active">
+        {% set category_map = {
+            'mobile': 'Mobile Phones & Accessories',
+            'laptops': 'Laptops',
+            'desktops': 'Desktops',
+            'audio-video': 'Audio & Video',
+            'smart-home': 'Smart Home',
+            'cameras': 'Cameras',
+            'wearables': 'Wearables Technology'
+        } %}
+        
+        <h1>{{ category_map[category_name] if category_name in category_map else 'All Products' }}</h1>
+        
+        <div class="header">
+            <div class="header-left">
+                {% if search_query %}
+                    {% if products|length > 0 %}
+                        {{ products|length }} Products found for "{{ search_query }}"
+                    {% else %}
+                        No products found for "{{ search_query }}"
+                    {% endif %}
+                {% else %}
+                    {{ products|length }} Products found
+                {% endif %}
+            </div>
+            <div class="header-right">
+                <label for="sort-select">Sort by:</label>
+                <select id="sort-select">
+                    <option value="Default">Default</option>
+                    <option value="Price: Low to High">Price: Low to High</option>
+                    <option value="Price: High to Low">Price: High to Low</option>
+                </select>
+
+                <span>Show:
+                    <span class="show-options">
+                        <a href="#">12</a>
+                        <a href="#">24</a>
+                        <a href="#">36</a>
+                    </span>
+                </span>
+                <div class="view-options">
+                    <a class="view-grid" id="grid-2x2" title="2x2 View"><i class="fas fa-th-large"></i></a>
+    <a class="view-grid" id="grid-3x3" title="3x3 View"><i class="fas fa-th"></i></a>
+    <a class="view-grid" id="grid-4x4" title="4x4 View"><i class="fas fa-th"></i></a>
+                </div>
+            </div>
+        </div>
+
+        
+
+        <div class="product-grid">
+            {% for product in products %}
+            <div class="product-card" data-product-id="{{ product.id }}">
+                <a href="{{ url_for('views.product', product_name=product.product_name.replace(' ', '-').lower()) }}" style="text-decoration: none;">
+                    <img src="{{ url_for('static', filename='product_pic/' + product.primary_image) }}" 
+                         alt="{{ product.product_name }}"
+                         onerror="this.src='{{ url_for('static', filename='product_pic/default.jpg') }}'">
+                </a>
+                <div class="product-label">{{ 'SALE' if product.flash_sale else '' }}</div>
+                <div class="product-info">
+                    <div class="product-title">{{ product.product_name }}</div>
+                    <div class="product-category">{{ product.category }}</div>
+                    
+                    <!-- Rating display -->
+                    <div class="product-rating">
+                        <div class="stars">
+                            {% set rating = Product.get_rating(product.id) %}
+                            <i class="fas fa-star"></i>
+                            <span class="rating-value">{{ rating }}</span>
+                        </div>
+                    </div>
+
+                    <div class="product-price">
+                        {% if product.flash_sale %}
+                            <span class="original">₱{{ product.previous_price|format_price }}</span>
+                            <span class="discounted">₱{{ product.current_price|format_price }}</span>
+                        {% else %}
+                            <span class="discounted">₱{{ product.current_price|format_price }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="product-actions">
+                    {% if product.in_stock > 0 %}
+                        <form action="{{ url_for('views.add_to_cart', product_id=product.id) }}" method="POST" class="add-to-cart-form">
+                            <input type="hidden" name="quantity" value="1">
+                            <button type="submit" class="add-to-cart" title="Add to Cart">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </form>
+                    {% else %}
+                        <button class="out-of-stock" disabled title="Out of Stock">
+                            <i class="fas fa-ban"></i> Out of Stock
+                        </button>
+                    {% endif %}
+                    
+                    <div class="action-buttons">
+                        <a href="{{ url_for('views.product', product_name=product.product_name.replace(' ', '-').lower()) }}" class="quick-view" title="Quick View">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <form action="{{ url_for('views.add_to_wishlist', product_id=product.id) }}" method="POST" style="display: inline;">
+                            <button type="submit" class="wishlist-btn" title="Add to Wishlist">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Professional Pagination -->
+        <div class="pagination-wrapper">
+            <div class="pagination-info">
+                Showing <span class="highlight">{{ pagination.showing_start }}-{{ pagination.showing_end }}</span> 
+                of <span class="highlight">{{ pagination.total_products }}</span> products
+            </div>
+            <div class="pagination">
+                <!-- Previous button -->
+                <a href="{{ url_for('views.shop', page=pagination.prev_num) }}" 
+                   class="page-link prev {% if not pagination.has_prev %}disabled{% endif %}" 
+                   title="Previous page"
+                   {% if not pagination.has_prev %}tabindex="-1"{% endif %}>
+                    <i class="fas fa-chevron-left"></i>
+                </a>
+
+                <div class="page-numbers">
+                    {% set pages = [] %}
+                    {% if pagination.total_pages <= 5 %}
+                        {% set pages = range(1, pagination.total_pages + 1) %}
+                    {% else %}
+                        {% if pagination.page <= 3 %}
+                            {% set pages = range(1, 6) %}
+                        {% elif pagination.page >= pagination.total_pages - 2 %}
+                            {% set pages = range(pagination.total_pages - 4, pagination.total_pages + 1) %}
+                        {% else %}
+                            {% set pages = range(pagination.page - 2, pagination.page + 3) %}
+                        {% endif %}
+                    {% endif %}
+
+                    {% for num in pages %}
+                        {% if loop.first and num > 1 %}
+                            <a href="{{ url_for('views.shop', page=1) }}" class="page-link">1</a>
+                            {% if num > 2 %}<span class="page-dots">•••</span>{% endif %}
+                        {% endif %}
+
+                        <a href="{{ url_for('views.shop', page=num) }}" 
+                           class="page-link {% if num == pagination.page %}active{% endif %}">
+                            {{ num }}
+                        </a>
+
+                        {% if loop.last and num < pagination.total_pages %}
+                            {% if num < pagination.total_pages - 1 %}<span class="page-dots">•••</span>{% endif %}
+                            <a href="{{ url_for('views.shop', page=pagination.total_pages) }}" class="page-link">
+                                {{ pagination.total_pages }}
+                            </a>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                <!-- Next button -->
+                <a href="{{ url_for('views.shop', page=pagination.next_num) }}" 
+                   class="page-link next {% if not pagination.has_next %}disabled{% endif %}" 
+                   title="Next page"
+                   {% if not pagination.has_next %}tabindex="-1"{% endif %}>
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</body>
+</html>
+{% endblock %}

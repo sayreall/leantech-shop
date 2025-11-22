@@ -1,0 +1,129 @@
+/* Add CSS variables for both themes */
+:root {
+    /* Dark theme (default) */
+    --error-bg: #232935;
+    --error-container-bg: rgba(255, 255, 255, 0.05);
+    --error-code-color: #EA1135;
+    --error-text-color: #fff;
+    --error-description-color: #9ba0a7;
+    --error-shadow: rgba(0, 0, 0, 0.2);
+    --error-btn-shadow: rgba(255, 45, 85, 0.3);
+    --error-btn-hover-shadow: rgba(255, 45, 85, 0.4);
+}
+
+/* Light theme variables */
+html[data-theme="light"] {
+    --error-bg: #f8f9fa;
+    --error-container-bg: rgba(0, 0, 0, 0.05);
+    --error-code-color: #EA1135;
+    --error-text-color: #333333;
+    --error-description-color: #666666;
+    --error-shadow: rgba(0, 0, 0, 0.1);
+    --error-btn-shadow: rgba(234, 17, 53, 0.2);
+    --error-btn-hover-shadow: rgba(234, 17, 53, 0.3);
+}
+
+/* Update existing styles to use CSS variables */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Raleway', sans-serif;
+    background-color: var(--error-bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.error-container {
+    text-align: center;
+    padding: 40px;
+    max-width: 600px;
+    background: var(--error-container-bg);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 15px 35px var(--error-shadow);
+    transition: all 0.3s ease;
+}
+
+.error-code {
+    font-size: 120px;
+    font-weight: 700;
+    color: var(--error-code-color);
+    margin: 0;
+    text-shadow: 2px 2px 4px var(--error-shadow);
+    animation: glitch 1s linear infinite;
+    transition: color 0.3s ease;
+}
+
+.error-message {
+    font-size: 24px;
+    color: var(--error-text-color);
+    margin: 20px 0;
+    opacity: 0.9;
+    transition: color 0.3s ease;
+}
+
+.error-description {
+    color: var(--error-description-color);
+    margin-bottom: 30px;
+    font-size: 16px;
+    line-height: 1.6;
+    transition: color 0.3s ease;
+}
+
+.return-home {
+    display: inline-block;
+    padding: 15px 30px;
+    background: linear-gradient(45deg, #EA1135, #EA1135);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 15px var(--error-btn-shadow);
+}
+
+.return-home:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px var(--error-btn-hover-shadow);
+}
+
+.return-home i {
+    margin-right: 8px;
+}
+
+/* Update glitch animation colors for both themes */
+@keyframes glitch {
+    0% {
+        text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff,
+                     0.025em 0.04em 0 #fffc00;
+    }
+    15% {
+        text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff,
+                     0.025em 0.04em 0 #fffc00;
+    }
+    16% {
+        text-shadow: -0.05em -0.025em 0 #00fffc, 0.025em 0.035em 0 #fc00ff,
+                     -0.05em -0.05em 0 #fffc00;
+    }
+    49% {
+        text-shadow: -0.05em -0.025em 0 #00fffc, 0.025em 0.035em 0 #fc00ff,
+                     -0.05em -0.05em 0 #fffc00;
+    }
+    50% {
+        text-shadow: 0.05em 0.035em 0 #00fffc, 0.03em 0 0 #fc00ff,
+                     0 -0.04em 0 #fffc00;
+    }
+    99% {
+        text-shadow: 0.05em 0.035em 0 #00fffc, 0.03em 0 0 #fc00ff,
+                     0 -0.04em 0 #fffc00;
+    }
+    100% {
+        text-shadow: -0.05em 0 0 #00fffc, -0.025em -0.04em 0 #fc00ff,
+                     -0.04em -0.025em 0 #fffc00;
+    }
+}

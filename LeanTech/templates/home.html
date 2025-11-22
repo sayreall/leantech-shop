@@ -1,0 +1,353 @@
+{% extends 'base.html' %}
+
+{% block title %} Home {% endblock %}
+
+{% block body %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css')}}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="{{ url_for('static', filename='js/slide.js')}}" defer></script>
+<script src="{{ url_for('static', filename='js/changetab.js')}}"></script>
+<script src="{{ url_for('static', filename='js/star.js')}}"></script>
+<script src="{{ url_for('static', filename='js/carousel.js')}}" defer></script>
+<script src="{{ url_for('static', filename='js/add.js')}}"></script>
+<script src="{{ url_for('static', filename='js/messages.js')}}"></script>
+
+
+<script>
+    const currentUser = {
+        id: "{{ current_user.id if current_user.is_authenticated else '' }}",
+        name: "{{ current_user.username if current_user.is_authenticated else '' }}"
+    };
+</script>
+ <!-- Home Section -->
+<div class="home-section">
+    <!-- Grid Section with Image Boxes -->
+    <div class="carousel-wrapper">
+        <div class="slide-container">
+            <div class="slide">
+                <img src="{{ url_for('static', filename='img/slide1.JPG')}}" alt="Slide 1">
+            </div>
+            <div class="slide">
+                <img src="{{ url_for('static', filename='img/slide3.png')}}" alt="Slide 2">
+            </div>
+            <div class="slide">
+                <img src="{{ url_for('static', filename='img/slide4.jpg')}}" alt="Slide 3">
+            </div>
+        </div>
+
+        <button class="nav-button prev-button">&#8249;</button>
+        <button class="nav-button next-button">&#8250;</button>
+
+        <div class="dots-container">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+    
+
+    <!-- Benefits Section -->
+    <div class="benefits-section">
+        <div class="benefit-item">
+            <img src="{{ url_for('static', filename='img/Money Back.png')}}" alt="Money Back">
+            <p>60 days money-back</p>
+            <p class="benefit-description">Lorem ipsum dolor sit amet. Ut perfendis amet cum vero molestias.</p>
+        </div>
+        <div class="benefit-item">
+            <img src="{{ url_for('static', filename='img/Secure.png')}}" alt="Secure Checkout">
+            <p>Secure Checkout</p>
+            <p class="benefit-description">Lorem ipsum dolor sit amet. Ut perfendis amet cum vero molestias.</p>
+        </div>
+        <div class="benefit-item">
+            <img src="{{ url_for('static', filename='img/Friendly support.png')}}" alt="Friendly Support">
+            <p>Friendly Support</p>
+            <p class="benefit-description">Lorem ipsum dolor sit amet. Ut perfendis amet cum vero molestias.</p>
+        </div>
+        <div class="benefit-item">
+            <img src="{{ url_for('static', filename='img/Daily Offer Icon.png')}}" alt="Daily Offers">
+            <p>Daily Offers</p>
+            <p class="benefit-description">Lorem ipsum dolor sit amet. Ut perfendis amet cum vero molestias.</p>
+        </div>
+    </div>  
+  </div>
+  </section>
+  <!--End Of Home Page-->
+  
+  <!--Shop Section-->
+  <section id="best-products">
+      <h2>Find Your Best Product</h2>
+  
+      <!-- Tabs Navigation -->
+      <ul class="tabs">
+          <li onclick="changeTab('sale')">SALE Products</li>
+          <li onclick="changeTab('bestsellers')">Best Sellers</li>
+          <li onclick="changeTab('newitems')">New Items</li>
+          <li onclick="changeTab('popular')">Most Popular</li>
+      </ul>
+  
+      <!-- Sale Products Container -->
+      <div id="sale" class="product-container active">
+          <div class="carousel-container">
+              <div class="product-carousel">
+                  {% for product in sale_products %}
+                  <div class="product-card" data-index="0">
+                      <div class="product-image">
+                          {% if product.product_picture %}
+                              <img src="{{ url_for('static', filename='product_pic/' + product.product_picture) }}" alt="{{ product.product_name }}">
+                          {% else %}
+                              <img src="{{ url_for('static', filename='product_pic/default-product.jpg') }}" alt="{{ product.product_name }}">
+                          {% endif %}
+                          <div class="product-actions">
+                              {% if product.in_stock > 0 %}
+                                  <form action="{{ url_for('views.add_to_cart', product_id=product.id) }}" method="POST" class="add-to-cart-form">
+                                      <input type="hidden" name="quantity" value="1">
+                                      <button type="submit" class="add-to-cart" title="Add to Cart">
+                                           Add to Cart
+                                      </button>
+                                  </form>
+                              {% else %}
+                                  <button class="out-of-stock" disabled title="Out of Stock">
+                                      Out of Stock
+                                  </button>
+                              {% endif %}
+                              
+                              <a href="{{ url_for('views.product', product_name=product.product_name.replace(' ', '-').lower()) }}" style="text-decoration: none;">
+                                  <button class="quick-view" title="Quick View"><i class="fas fa-eye"></i></button>
+                              </a>
+                              <form action="{{ url_for('views.add_to_wishlist', product_id=product.id) }}" method="POST" style="display: inline;">
+                                  <button type="submit" class="wishlist-btn">
+                                      <i class="far fa-heart"></i>
+                                  </button>
+                              </form>
+                          </div>
+                      </div>
+                      <div class="product-info">
+                          <div class="rating">
+                              <span class="star">&#9733;</span>
+                              <span class="star">&#9733;</span>
+                              <span class="star">&#9733;</span>
+                              <span class="star">&#9733;</span>
+                              <span class="star">&#9734;</span>
+                          </div>
+                          <p class="category">{{ product.category }}</p>
+                          <p class="description">{{ product.description }}</p>
+                          <p class="price">₱{{ product.current_price|format_price }}</p>
+                      </div>
+                  </div>
+                  {% endfor %}
+              </div>
+              <button class="prev" onclick="changeSlide('sale',-1)">&#10094;</button>
+              <button class="next" onclick="changeSlide('sale',1)">&#10095;</button>
+          </div>
+      </div>
+  
+      <!-- Best Sellers Container -->
+      <div id="bestsellers" class="product-container">
+          <div class="carousel-container">
+              <div class="product-carousel">
+                  {% for product in bestsellers %}
+                  <div class="product-card" data-index="0">
+                      <div class="product-image">
+                          {% if product.product_picture %}
+                              <img src="{{ url_for('static', filename='product_pic/' + product.product_picture) }}" alt="{{ product.product_name }}">
+                          {% else %}
+                              <img src="{{ url_for('static', filename='product_pic/default-product.jpg') }}" alt="{{ product.product_name }}">
+                          {% endif %}
+                          <div class="product-actions">
+                              {% if product.in_stock > 0 %}
+                                  <form action="{{ url_for('views.add_to_cart', product_id=product.id) }}" method="POST" class="add-to-cart-form">
+                                      <input type="hidden" name="quantity" value="1">
+                                      <button type="submit" class="add-to-cart" title="Add to Cart">
+                                          <i class="fas fa-cart-plus"></i> Add to Cart
+                                      </button>
+                                  </form>
+                              {% else %}
+                                  <button class="out-of-stock" disabled title="Out of Stock">
+                                      <i class="fas fa-ban"></i> Out of Stock
+                                  </button>
+                              {% endif %}
+                              
+                              <a href="{{ url_for('views.product', product_name=product.product_name.replace(' ', '-').lower()) }}" style="text-decoration: none;">
+                                  <button class="quick-view" title="Quick View"><i class="fas fa-eye"></i></button>
+                              </a>
+                              <form action="{{ url_for('views.add_to_wishlist', product_id=product.id) }}" method="POST" style="display: inline;">
+                                  <button type="submit" class="wishlist-btn">
+                                      <i class="far fa-heart"></i>
+                                  </button>
+                              </form>
+                          </div>
+                      </div>
+                      <div class="product-info">
+                          <div class="rating">
+                              <span class="star">&#9733;</span>
+                              <span class="star">&#9733;</span>
+                              <span class="star">&#9733;</span>
+                              <span class="star">&#9733;</span>
+                              <span class="star">&#9734;</span>
+                          </div>
+                          <p class="category">{{ product.category }}</p>
+                          <p class="description">{{ product.description }}</p>
+                          <p class="price">₱{{ product.current_price|format_price }}</p>
+                      </div>
+                  </div>
+                  {% endfor %}
+              </div>
+              <button class="prev" onclick="changeSlide('bestsellers', -1)">&#10094;</button>
+              <button class="next" onclick="changeSlide('bestsellers', 1)">&#10095;</button>
+          </div>
+      </div>
+  
+      <!-- Additional product containers for new items and popular -->
+      <div id="newitems" class="product-container">
+          <div class="carousel-container">
+              <div class="product-carousel">
+                  {% for product in new_items %}
+                  <div class="product-card" data-index="0">
+                      <div class="product-image">
+                          {% if product.product_picture %}
+                              <img src="{{ url_for('static', filename='product_pic/' + product.product_picture) }}" alt="{{ product.product_name }}">
+                          {% else %}
+                              <img src="{{ url_for('static', filename='product_pic/default-product.jpg') }}" alt="{{ product.product_name }}">
+                          {% endif %}
+                          <div class="product-actions">
+                              {% if product.in_stock > 0 %}
+                                  <form action="{{ url_for('views.add_to_cart', product_id=product.id) }}" method="POST" class="add-to-cart-form">
+                                      <input type="hidden" name="quantity" value="1">
+                                      <button type="submit" class="add-to-cart" title="Add to Cart">
+                                          <i class="fas fa-cart-plus"></i> Add to Cart
+                                      </button>
+                                  </form>
+                              {% else %}
+                                  <button class="out-of-stock" disabled title="Out of Stock">
+                                      <i class="fas fa-ban"></i> Out of Stock
+                                  </button>
+                              {% endif %}
+                              
+                              <a href="{{ url_for('views.product', product_name=product.product_name.replace(' ', '-').lower()) }}" style="text-decoration: none;">
+                                  <button class="quick-view" title="Quick View"><i class="fas fa-eye"></i></button>
+                              </a>
+                              <form action="{{ url_for('views.add_to_wishlist', product_id=product.id) }}" method="POST" style="display: inline;">
+                                  <button type="submit" class="wishlist-btn">
+                                      <i class="far fa-heart"></i>
+                                  </button>
+                              </form>
+                          </div>
+                      </div>
+                      <div class="product-info">
+                          <div class="rating">
+                              <span class="star">&#9733;</span>
+                              <span class="star">&#9733;</span>
+                              <span class="star">&#9733;</span>
+                              <span class="star">&#9733;</span>
+                              <span class="star">&#9734;</span>
+                          </div>
+                          <p class="category">{{ product.category }}</p>
+                          <p class="description">{{ product.description }}</p>
+                          <p class="price">₱{{ product.current_price|format_price }}</p>
+                      </div>
+                  </div>
+                  {% endfor %}
+              </div>
+              <button class="prev" onclick="changeSlide('newitems',-1)">&#10094;</button>
+              <button class="next" onclick="changeSlide('newitems',1)">&#10095;</button>
+          </div>
+      </div>
+  
+      <div id="popular" class="product-container">
+          <div class="carousel-container">
+              <div class="product-carousel">
+                  {% for product in popular_items %}
+                  <div class="product-card" data-index="0">
+                      <div class="product-image">
+                          {% if product.product_picture %}
+                              <img src="{{ url_for('static', filename='product_pic/' + product.product_picture) }}" alt="{{ product.product_name }}">
+                          {% else %}
+                              <img src="{{ url_for('static', filename='product_pic/default-product.jpg') }}" alt="{{ product.product_name }}">
+                          {% endif %}
+                          <div class="product-actions">
+                              {% if product.in_stock > 0 %}
+                                  <form action="{{ url_for('views.add_to_cart', product_id=product.id) }}" method="POST" class="add-to-cart-form">
+                                      <input type="hidden" name="quantity" value="1">
+                                      <button type="submit" class="add-to-cart" title="Add to Cart">
+                                          <i class="fas fa-cart-plus"></i> Add to Cart
+                                      </button>
+                                  </form>
+                              {% else %}
+                                  <button class="out-of-stock" disabled title="Out of Stock">
+                                      <i class="fas fa-ban"></i> Out of Stock
+                                  </button>
+                              {% endif %}
+                              
+                              <a href="{{ url_for('views.product', product_name=product.product_name.replace(' ', '-').lower()) }}" style="text-decoration: none;">
+                                  <button class="quick-view" title="Quick View"><i class="fas fa-eye"></i></button>
+                              </a>
+                              <form action="{{ url_for('views.add_to_wishlist', product_id=product.id) }}" method="POST" style="display: inline;">
+                                  <button type="submit" class="wishlist-btn">
+                                      <i class="far fa-heart"></i>
+                                  </button>
+                              </form>
+                          </div>
+                      </div>
+                      <div class="product-info">
+                          <div class="rating">
+                              <span class="star">&#9733;</span>
+                              <span class="star">&#9733;</span>
+                              <span class="star">&#9733;</span>
+                              <span class="star">&#9733;</span>
+                              <span class="star">&#9734;</span>
+                          </div>
+                          <p class="category">{{ product.category }}</p>
+                          <p class="description">{{ product.description }}</p>
+                          <p class="price">₱{{ product.current_price|format_price }}</p>
+                      </div>
+                  </div>
+                  {% endfor %}
+              </div>
+              <button class="prev" onclick="changeSlide('popular',-1)">&#10094;</button>
+              <button class="next" onclick="changeSlide('popular',1)">&#10095;</button>
+  
+          </div>
+      </div>
+  
+      <div class="shop-button">
+          <a href="shop">Go to Shop<i class="fas fa-chevron-right"></i></a>
+      </div>
+  </section>
+  
+      
+  <div class="category-grid">
+      <a href="{{ url_for('views.shop_by_category', category_name='mobile') }}" class="category-item">
+        <img src="{{ url_for('static', filename='img/IMG_2972.JPG')}}" alt="Mobile Phones & Accessories">
+        <span>Mobile Phones & Accessories</span>
+      </a>
+      <a href="{{ url_for('views.shop_by_category', category_name='laptops') }}" class="category-item">
+        <img src="{{ url_for('static', filename='img/IMG_2972.JPG')}}" alt="Laptops">
+        <span>Laptops</span>
+      </a>
+      <a href="{{ url_for('views.shop_by_category', category_name='desktops') }}" class="category-item">
+        <img src="{{ url_for('static', filename='img/IMG_2972.JPG')}}" alt="Desktops">
+        <span>Desktops</span>
+      </a>
+      <a href="{{ url_for('views.shop_by_category', category_name='cameras') }}" class="category-item">
+        <img src="{{ url_for('static', filename='img/IMG_2972.JPG')}}" alt="Cameras">
+        <span>Cameras</span>
+      </a>
+      <a href="{{ url_for('views.shop_by_category', category_name='smart-home') }}" class="category-item">
+        <img src="{{ url_for('static', filename='img/IMG_2972.JPG')}}" alt="Smart Home">
+        <span>Smart Home</span>
+      </a>
+    </div>
+
+    
+    
+  
+    <div class="shopping-button">
+        <a href="shop">
+      <button><i class="fas fa-shopping-bag"></i> LET'S GO SHOPPING</button>
+        </a>
+    </div>
+
+{% endblock %}  
+

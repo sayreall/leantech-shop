@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/adminlogin.css') }}">
+</head>
+<body>
+    <div class="login-container">
+        <div class="line-container">
+            <div class="red-line"></div>
+            <div class="avatar">
+                <i class="fas fa-user" style="color: #ff0033;"></i>
+            </div>
+        </div>
+        <h1>Admin Panel</h1>
+        <form>
+            <div class="input-group">
+                <i class="fas fa-user input-icon"></i>
+                <input type="text" placeholder="Username or Email" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock input-icon"></i>
+                <input type="password" id="password" placeholder="Password" required>
+                <i class="far fa-eye-slash toggle-password" id="togglePassword"></i>
+            </div>
+            <div class="remember-me">
+                <input type="checkbox" id="remember">
+                <label for="remember">Remember me?</label>
+            </div>
+            <button type="submit">Sign in</button>
+        </form>
+    </div>
+    <script src="{{ url_for('static', filename='js/adminlogin.js') }}"></script>
+</body>
+</html>

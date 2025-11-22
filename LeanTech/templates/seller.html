@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoneTech Seller</title>
+    <link rel="stylesheet" href="{{url_for ('static', filename = 'css/sellers.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="profile">
+            <div class="avatar"></div>
+            <h2>Welcome<br><span class="username">{{current_user.username}}</span></h2>
+        </div>
+    
+        <ul class="menu">
+            <li>
+                <a href="#" class="tab-link active" data-tab="dashboard">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                    <i></i>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="tab-link" data-tab="products">
+                    <i class="fas fa-box"></i>
+                    <span>Products</span>
+                    <i></i>
+                </a>
+            </li>
+            
+            <!-- Orders Dropdown -->
+            <li class="orders">
+                <a href="#" class="dropdown-toggle">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Orders</span>
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a href="#" class="tab-link" data-tab="pending">
+                            <i class="fas fa-clock"></i>
+                            <span>Pending</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="tab-link" data-tab="to-ship">
+                            <i class="fas fa-shipping-fast"></i>
+                            <span>To Ship</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="tab-link" data-tab="shipped">
+                            <i class="fas fa-truck"></i>
+                            <span>Shipped</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="tab-link" data-tab="completed">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Completed</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+    
+            <!-- Cancellation Dropdown -->
+            <li class="cancellation">
+                <a href="#" class="dropdown-toggle">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                    <span>Cancellation</span>
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a href="#" class="tab-link" data-tab="pending-cancellation">
+                            <i class="fas fa-clock"></i>
+                            <span>Pending</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="tab-link" data-tab="completed-cancellation">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Completed</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+    
+            <li>
+                <a href="#" class="tab-link" data-tab="account-details">
+                    <i class="fas fa-user"></i>
+                    <span>Account Details</span>
+                    <i></i>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="tab-link" data-tab="notification">
+                    <i class="fas fa-bell"></i>
+                    <span>Notification</span>
+                    <i></i>
+                </a>
+            </li>
+        </ul>
+    
+        <a href="#" class="back">
+            <i class="fas fa-power-off"></i>
+            <span>Back</span>
+        </a>
+        <a href="#" class="logout">
+            <i class="fas fa-power-off"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+
+        <!-- Content Area for Tabs -->
+        <div class="content">
+            <div id="dashboard" class="tab-content active">
+                <div class="dashboard-wrapper">
+                    <div class="dashboard-header">
+                        <h2>Dashboard</h2>
+                        <p>Things you need to deal with</p>
+                    </div>
+                    
+                    <!-- Top Metrics Section -->
+                    <div class="metrics-container">
+                            <a href="#" class="metric-box" data-tab="products">
+                                <h4>{{ total_products }}</h4>
+                                <p>Total Products</p>
+                            </a>
+                            <a href="#" class="metric-box" data-tab="pending">
+                                <h4>{{ pending_payments }}</h4>
+                                <p>Pending Payment</p>
+                            </a>
+                            <a href="#" class="metric-box" data-tab="to-ship">
+                                <h4>{{ total_toship }}</h4>
+                                <p>To-Processed Shipment</p>
+                            </a>
+                            <a href="#" class="metric-box" data-tab="shipped">
+                                <h4>{{ total_shipped }}</h4>
+                                <p>Shipped</p>
+                            </a>
+                            <a href="#" class="metric-box" data-tab="pending-cancellation">
+                                <h4>{{ pending_cancellations }}</h4>
+                                <p>Pending Cancellation</p>
+                            </a>
+                            <a href="#" class="metric-box" data-tab="completed">
+                                <h4>{{  total_completed }}</h4>
+                                <p>Completed Orders</p>
+                            </a>
+                    </div>
+                </div>
+                
+                <div class="revenue-section">
+                    <!-- Revenue Header -->
+                    <div class="revenue-header">
+                        <h3>Revenue</h3>
+                        <div class="revenue-info">
+                            <div class="current-week">
+                                <span class="dot current"></span>
+                                <span class="week-text">Current Week</span>
+                                <h4></h4>
+                            </div>
+                            <div class="previous-week">
+                                <span class="dot previous"></span>
+                                <span class="week-text">Previous Week</span>
+                                <h4></h4>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Revenue Chart -->
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="products" class="tab-content" action="/">
+                <div class="dashboard-wrapper">
+                    <div class="product-list-container">
+                        <h2>Products List</h2>
+                        <div class="toolbar">
+                            <div class="category-dropdown">
+                                <a>Categories</a>
+                                <select id="categories">
+                                    <option value="laptop">Laptop</option>
+                                    <option value="phone">Phone</option>
+                                    <option value="tablet">Tablet</option>
+                                </select>
+                            </div>
+                            <div class="search-bar1">
+                                <input type="text" id = "search-products" placeholder="Search here...">
+                            </div>
+                            <a href="#" class="tab-link" data-tab="addproducts">
+                                <button class="fas fa-box"></i> Products <i></i></button>
+                            </a>
+                        </div>
+                        
+                        <table id="table-products">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Product ID</th>
+                                    <th>Price</th>
+                                    <th>Category</th>
+                                    <th>Brandname</th>
+                                    <th>Stock</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Dynamically generate rows from products passed from Flask -->
+                                {% for product in products %}
+                                <tr>
+                                    <td>{{ product['product_name'] }}</td> <!-- Assuming this is the product name -->
+                                    <td>#{{ product['id'] }}</td> <!-- Assuming this is the product ID -->
+                                    <td>₱{{ product['current_price'] }}</td> <!-- Assuming this is the price -->
+                                    <td>{{ product['category'] }}</td> <!-- Assuming this is the quantity -->
+                                    <td>{{ product['brandname'] }}</td> <!-- Assuming this is sales -->
+                                    <td>{{ product['in_stock'] }}</td> <!-- Assuming this is stock -->
+                                    <td>
+                                        <i class="fa-solid fa-eye action-icon view" data-product-id="{{ product['id'] }}" onclick="event.preventDefault(); showProductModal()"></i>
+                                        <i class="fa-solid fa-trash action-icon pending_delete" data-id="{{ product['id'] }}"></i>
+                                    </td>
+                                    
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        
+                        <!-- Pagination Controls -->
+                        {% if products_pagination.total > 0 %}
+                        <div class="pagination-container">
+                            <div class="pagination">
+                                {% if products_pagination.has_prev %}
+                                    <a href="{{ url_for('seller.index', page=products_pagination.prev_num) }}" class="page-link">&laquo; Previous</a>
+                                {% endif %}
+                                
+                                {% for page in products_pagination.iter_pages() %}
+                                    {% if page %}
+                                        {% if page == products_pagination.page %}
+                                            <a href="#" class="page-link active">{{ page }}</a>
+                                        {% else %}
+                                            <a href="{{ url_for('seller.index', page=page) }}" class="page-link">{{ page }}</a>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="ellipsis">...</span>
+                                    {% endif %}
+                                {% endfor %}
+                                
+                                {% if products_pagination.has_next %}
+                                    <a href="{{ url_for('seller.index', page=products_pagination.next_num) }}" class="page-link">Next &raquo;</a>
+                                {% endif %}
+                            </div>
+                            <div class="pagination-info">
+                                Showing {{ products_pagination.current_items|length }} of {{ products_pagination.total }} entries
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div id="productModal" class="modal" data-product-id="">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>Product Details</h2>
+            
+                    <div class="product-grid">
+                        <div class="product-field">
+                            <div class="field-label">Product Name</div>
+                            <div class="field-value" data-field="product_name" contenteditable="false"></div>
+                        </div>
+                        <div class="product-field">
+                            <div class="field-label">Price</div>
+                            <div class="field-value" data-field="current_price" contenteditable="false"></div>
+                        </div>
+                        <div class="product-field">
+                            <div class="field-label">Stocks</div>
+                            <div class="field-value" data-field="in_stock" contenteditable="false"></div>
+                        </div>
+                        <!-- Dynamic specifications will be inserted here -->
+                        <div id="dynamicSpecs"></div>
+                    </div>
+            
+                    <div class="button-container">
+                        <button class="button edit-btn">Edit Details</button>
+                        <button class="button save-btn" style="display:none;">Save Details</button>
+                        <button class="button add-spec-btn" style="display:none;">Add Specification</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="popup-overlay" id="orderPopup">
+                <div class="popup-content">
+                    <span class="close-button" onclick="hideOrderPopup()">&times;</span>
+                    <div class="order-container">
+                        <!-- Left Column -->
+                        <div class="left-column">
+                            <div class="section">
+                                <div class="header">
+                                    <span>All item</span>
+                                    <span>Sort</span>
+                                </div>
+                                <div class="order-item">
+                                    <div class="product-image"></div>
+                                    <div class="product-info">
+                                        <p class="product-name">Product Name</p>
+                                        <p class="product-id">Product ID</p>
+                                    </div>
+                                    <span class="quantity">1</span>
+                                    <span class="price">$1,523</span>
+                                </div>
+                                <div class="order-item">
+                                    <div class="product-image"></div>
+                                    <div class="product-info">
+                                        <p class="product-name">Product Name</p>
+                                        <p class="product-id">Product ID</p>
+                                    </div>
+                                    <span class="quantity">1</span>
+                                    <span class="price">$1,523</span>
+                                </div>
+                            </div>
+                            
+                            <div class="sections">
+                                <h3>Cart Totals</h3>
+                                <div class="total-row">
+                                    <span>Subtotal:</span>
+                                    <span>$4,514</span>
+                                </div>
+                                <div class="total-row">
+                                    <span>Shipping:</span>
+                                    <span>$0</span>
+                                </div>
+                                <div class="total-row">
+                                    <span>Total Price:</span>
+                                    <span>$4,514</span>
+                                </div>
+                            </div>
+                        </div>
+        
+                        <!-- Right Column -->
+                        <div class="right-column">
+                            <div class="section summary">
+                                <h3>Summary</h3>
+                                <p><strong>Order ID:</strong> #12345</p>
+                                <p><strong>Date:</strong> Nov 1 2024</p>
+                                <p><strong>Total:</strong> $4,514</p>
+                            </div>
+        
+                            <div class="section shipping">
+                                <h3>Shipping Address</h3>
+                                <p>3238, Sanfranciso Sabdv. Santo Angel Norte,<br> Santa Cruz, 4000 Laguna</p>
+                            </div>
+        
+                            <div class="section payment">
+                                <h3>Payment Method</h3>
+                                <div class="payment-method">
+                                    <input type="radio" checked>
+                                    <span>Direct bank transfer</span>
+                                </div>
+                                <p class="payment-note">Pay on Delivery (Cash/Card). Cash on delivery (COD) available. Card/Net banking acceptance subject to device availability.</p>
+                                
+                                <h3>Receipt Attachment (For Online Payment)</h3>
+                                <a href="#" class="attachment">Bank receipt.png (image/png, 167 Kb)</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="pending" class="tab-content">
+                <div class="product-list-container">
+                    <h2>Pending List</h2>
+                    <div class="toolbar">
+                        <div class="category-dropdown">
+                            <a>Categories</a> 
+                            <select id="categories">
+                                <option value="laptop">Laptop</option>
+                                <option value="phone">Phone</option>
+                                <option value="tablet">Tablet</option>
+                            </select>
+                        </div>
+                        <div class="search-bar">
+                            <input type="text" id= "search-pending" placeholder="Search here...">
+                        </div>
+                    </div>
+            
+                    <table id="table-pending">
+                        <thead>
+                            <tr>
+                                <th>Product</th> <!-- New column for Product Name -->
+                                <th>Product ID</th>
+                                <th>Price</th>
+                                <th>Qty</th>
+                                <th>Total</th>
+                                <th>Mode Of Payment</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders %}
+                            <tr>
+                                <td>{{ order['product_name'] }}</td> <!-- Display the product name -->
+                                <td>#{{ order['order_id'] }}</td> <!-- Assuming 'order_id' is in the order table -->
+                                <td>₱{{ order['price'] }}</td>
+                                <td>{{ order['quantity'] }}</td>
+                                <td>₱{{ order['total'] }}</td> <!-- Adjust column name if needed -->
+                                <td>{{ order['payment_method'] }}</td> <!-- Adjust column name if needed -->
+                                <td>
+                                    <i class="fa-solid fa-eye action-icon view " onclick="showOrderPopup()"></i>
+                                    <i class="fa-solid fa-check action-icon pending_check"></i>
+                                    <i class="fa-solid fa-xmark action-icon pending_xmark" data-id="{{ order['order_id'] }}"></i>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="8">No pending orders at the moment.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    
+                </div>
+            </div>
+            <div id="to-ship" class="tab-content">
+                <div class="product-list-container">
+                    <h2>Order to Ship</h2>
+                    <div class="toolbar">
+                        <div class="category-dropdown">
+                            <a>Categories</a> 
+                            <select id="categories">
+                                <option value="laptop">Laptop</option>
+                                <option value="phone">Phone</option>
+                                <option value="tablet">Tablet</option>
+                            </select>
+                        </div>
+                        <div class="search-bar">
+                            <input type="text" id="search-to-ship" placeholder="Search here...">
+                        </div>
+                    </div>
+            
+                    <table id="table-to-ship">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Product ID</th>
+                                <th>Price</th>
+                                <th>Qty</th>
+                                <th>Total</th>
+                                <th>Mode Of Payment</th>
+                                <th>View</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in toship %}
+                            <tr>
+                                <td>{{ order['product_name'] }}</td> <!-- Display the product name -->
+                                <td>#{{ order['order_id'] }}</td> <!-- Assuming 'order_id' is in the order table -->
+                                <td>₱{{ order['price'] }}</td>
+                                <td>{{ order['quantity'] }}</td>
+                                <td>₱{{ order['total'] }}</td> <!-- Adjust column name if needed -->
+                                <td>{{ order['payment_method'] }}</td> <!-- Adjust column name if needed -->
+                                <td>
+                                    <i class="fa-solid fa-eye action-icon" onclick= "showOrderPopup()"></i>
+                                </td>
+                                <td>
+                                    <button class="to-ship-button">Mark as Shipped</button>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="8">No pending orders at the moment.</td></tr>
+                            {% endfor %}
+                        </tbody>                        
+                    </table>
+                </div>
+            </div>
+            <div id="shipped" class="tab-content">
+                <div class="product-list-container">
+                    <h2>Shipped Orders</h2>
+                    <div class="toolbar">
+                        <div class="category-dropdown">
+                            <a>Categories</a> 
+                            <select id="categories">
+                                <option value="laptop">Laptop</option>
+                                <option value="phone">Phone</option>
+                                <option value="tablet">Tablet</option>
+                            </select>
+                        </div>
+                        <div class="search-bar">
+                            <input type="text" id= "search-shipped" placeholder="Search here...">
+                        </div>
+                    </div>
+            
+                    <table id="table-shipped">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Product ID</th>
+                                <th>Price</th>
+                                <th>Qty</th>
+                                <th>Total</th>
+                                <th>Mode of Payment</th>
+                                <th>View</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in shipped %}
+                            <tr>
+                                <td>{{ order['product_name'] }}</td> <!-- Display the product name -->
+                                <td>#{{ order['order_id'] }}</td> <!-- Assuming 'order_id' is in the order table -->
+                                <td>${{ order['price'] }}</td>
+                                <td>{{ order['quantity'] }}</td>
+                                <td>${{ order['total'] }}</td> <!-- Adjust column name if needed -->
+                                <td>{{ order['payment_method'] }}</td> <!-- Adjust column name if needed -->
+                                <td>
+                                    <i class="fa-solid fa-eye action-icon" onclick= "showOrderPopup()"></i>
+                                </td>
+
+                                <td>
+                                    <div class="tracking">
+                                        <select class="tracking_dropdown">
+                                            <option value="Picked up by Courier" {% if order['status'] == 'Picked up by Courier' %}selected{% endif %}>Picked up by Courier</option>
+                                            <option value="Arrived at Logistics Hub" {% if order['status'] == 'Arrived at Logistics Hub' %}selected{% endif %}>Arrived at Logistics Hub</option>
+                                            <option value="For Delivery" {% if order['status'] == 'For Delivery' %}selected{% endif %}>For Delivery</option>
+                                        </select>
+                                    </div>
+                                </td>
+                                
+                            </tr>
+                            {% else %}
+                                <tr><td colspan="8">No shipped orders at the moment.</td></tr>
+                            {% endfor %}
+                        </tbody>                        
+                    </table>
+                </div>
+            </div>
+            <div id="completed" class="tab-content">
+                <div class="product-list-container">
+                    <h2>Completed Orders</h2>
+                    <div class="toolbar">
+                        <div class="category-dropdown">
+                            <a>Categories</a> 
+                            <select id="categories">
+                                <option value="laptop">Laptop</option>
+                                <option value="phone">Phone</option>
+                                <option value="tablet">Tablet</option>
+                            </select>
+                        </div>
+                        <div class="search-bar">
+                            <input type="text" id= "search-completed" placeholder="Search here...">
+                        </div>
+                    </div>
+            
+                    <table id="table-completed">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Product ID</th>
+                                <th>Price</th>
+                                <th>Qty</th>
+                                <th>Total</th>
+                                <th>Mode of Payment</th>
+                                <th>View</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                            <tbody>
+                                {% for order in completed %}
+                                <tr>
+                                <td>{{ order['product_name'] }}</td> <!-- Display the product name -->
+                                <td>#{{ order['order_id'] }}</td> <!-- Assuming 'order_id' is in the order table -->
+                                <td>${{ order['price'] }}</td>
+                                <td>{{ order['quantity'] }}</td>
+                                <td>${{ order['total'] }}</td> <!-- Adjust column name if needed -->
+                                <td>{{ order['payment_method'] }}</td> <!-- Adjust column name if needed -->
+
+                                <td>
+                                    <i class="fa-solid fa-eye action-icon" onclick= "showOrderPopup()"></i>
+                                </td>
+
+                                <td>
+                                    <button disabled>Completed</button>
+                                </td>
+
+                                {% else %}
+                                <tr><td colspan="8">No completed orders at the moment.</td></tr>
+                                {% endfor %}
+                            </tr>
+                            <!-- More rows can go here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="pending-cancellation" class="tab-content">
+                <div class="product-list-container">
+                    <h2>Pending Cancellations</h2>
+                    <div class="toolbar">
+                        <div class="search-bar">
+                            <input type="text" id="search-cancellation" placeholder="Search cancellations...">
+                        </div>
+                    </div>
+            
+                    <table id="table-pending-cancellation">   
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer Name</th>
+                                <th>Product Name</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                                <th>Reason</th>
+                                <th>Requested At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if cancellation_pending %}
+                                {% for cancel in cancellation_pending %}
+                                <tr>
+                                    <td>#{{ cancel.order_id }}</td>
+                                    <td>{{ cancel.customer_name }}</td>
+                                    <td>{{ cancel.name }}</td>
+                                    <td>{{ cancel.quantity }}</td>
+                                    <td>₱{{ cancel.price }}</td>
+                                    <td>₱{{ cancel.total }}</td>
+                                    <td>{{ cancel.reason }}</td>
+                                    <td>{{ cancel.created_at }}</td>
+                                    <td class="actions">
+                                        <button class="approve-cancel action-icon" data-id="{{ cancel.cancel_id }}" title="Approve">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                        <button class="decline-cancel action-icon" data-id="{{ cancel.cancel_id }}" title="Decline">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="9" class="no-data">No pending cancellation requests</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+
+                    <!-- Pagination Controls for Pending Cancellations -->
+                    <div class="pagination-container">
+                        <div class="pagination">
+                            {% if pending_cancellations_pagination.has_prev %}
+                                <a href="{{ url_for('seller.seller_dashboard', shop_name=shop_name, pending_cancellations_page=pending_cancellations_pagination.prev_num) }}" class="page-link">&laquo; Previous</a>
+                            {% endif %}
+                            
+                            {% for page in pending_cancellations_pagination.iter_pages() %}
+                                {% if page %}
+                                    {% if page == pending_cancellations_pagination.page %}
+                                        <a href="#" class="page-link active">{{ page }}</a>
+                                    {% else %}
+                                        <a href="{{ url_for('seller.seller_dashboard', shop_name=shop_name, pending_cancellations_page=page) }}" class="page-link">{{ page }}</a>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="ellipsis">...</span>
+                                {% endif %}
+                            {% endfor %}
+                            
+                            {% if pending_cancellations_pagination.has_next %}
+                                <a href="{{ url_for('seller.seller_dashboard', shop_name=shop_name, pending_cancellations_page=pending_cancellations_pagination.next_num) }}" class="page-link">Next &raquo;</a>
+                            {% endif %}
+                        </div>
+                        <div class="pagination-info">
+                            Showing {{ pending_cancellations_pagination.current_items|length }} of {{ pending_cancellations_pagination.total }} entries
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="completed-cancellation" class="tab-content">
+                <div class="product-list-container">
+                    <h2>Cancelled Orders</h2>
+                    <div class="toolbar">
+                        <div class="search-bar">
+                            <input type="text" id="search-order_canceled" placeholder="Search here...">
+                        </div>
+                    </div>
+            
+                    <table id="table-order_canceled">   
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer Name</th>
+                                <th>Product Name</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                                <th>Payment Method</th>
+                                <th>Reason</th>
+                                <th>Cancelled At</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if completed_cancellations %}
+                                {% for cancel in completed_cancellations %}
+                                <tr>
+                                    <td>#{{ cancel.order_id }}</td>
+                                    <td>{{ cancel.customer_name }}</td>
+                                    <td>{{ cancel.name }}</td>
+                                    <td>{{ cancel.quantity }}</td>
+                                    <td>₱{{ cancel.price }}</td>
+                                    <td>₱{{ cancel.total }}</td>
+                                    <td>{{ cancel.payment_id }}</td>
+                                    <td>{{ cancel.reason }}</td>
+                                    <td>{{ cancel.updated_at }}</td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="9" class="no-data">No cancelled orders</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+
+                    <!-- Pagination Controls for Completed Cancellations -->
+                    <div class="pagination-container">
+                        <div class="pagination">
+                            {% if completed_cancellations_pagination.has_prev %}
+                                <a href="{{ url_for('seller.seller_dashboard', shop_name=shop_name, completed_cancellations_page=completed_cancellations_pagination.prev_num) }}" class="page-link">&laquo; Previous</a>
+                            {% endif %}
+                            
+                            {% for page in completed_cancellations_pagination.iter_pages() %}
+                                {% if page %}
+                                    {% if page == completed_cancellations_pagination.page %}
+                                        <a href="#" class="page-link active">{{ page }}</a>
+                                    {% else %}
+                                        <a href="{{ url_for('seller.seller_dashboard', shop_name=shop_name, completed_cancellations_page=page) }}" class="page-link">{{ page }}</a>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="ellipsis">...</span>
+                                {% endif %}
+                            {% endfor %}
+                            
+                            {% if completed_cancellations_pagination.has_next %}
+                                <a href="{{ url_for('seller.seller_dashboard', shop_name=shop_name, completed_cancellations_page=completed_cancellations_pagination.next_num) }}" class="page-link">Next &raquo;</a>
+                            {% endif %}
+                        </div>
+                        <div class="pagination-info">
+                            Showing {{ completed_cancellations_pagination.current_items|length }} of {{ completed_cancellations_pagination.total }} entries
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="account-details" class="tab-content">
+                <div class="form-container">
+                <div class="info-message">
+                    <h1>Account Details</h1>
+                <p>Things you need to deal with</p>
+                </div>
+            
+                    
+                
+                <div class="form-group">
+                    <label for="shop-name">Shop Name</label>
+                    <input type="text" id="shop-name" placeholder="Enter shop name" required>
+                </div>
+            
+                <div class="form-group">
+                    <label for="seller-name">Seller Name</label>
+                    <input type="text" id="seller-name" placeholder="Enter seller name" required>
+                </div>
+            
+                <div class="form-group">
+                    <label for="shop-address">Shop Address</label>
+                    <input type="text" id="shop-address" placeholder="Enter shop address" required>
+                </div>
+            
+                <div class="button-container">
+                    <button class="save-btn">Save Changes</button>
+                    <button class="cancel-btn">Cancel</button>
+                </div>
+            </div>
+            </div>
+
+            <div class="tab-content" id="addproducts">
+                <!-- Back to Product List Button -->
+                <form method="POST" action="{{ url_for('seller.add_product') }}" enctype="multipart/form-data">
+                    <div class="add-product-container">
+                        <div class="form-section">
+                            <!-- Page 1 content -->
+                            <div id="page1" class="active">
+                                <div class="of">
+                                    <h4>1 of 2</h4>
+                                </div>
+                                <h2>Add New Product</h2>
+                        
+                                <div class="form-group">
+                                    <label for="name">Product Name</label>
+                                    <input type="text" id="name" name="name" placeholder="Enter product name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="category">Category</label>
+                                    <select id="category" name="category" required>
+                                        <option disabled selected>Choose Category</option>
+                                        <option value="laptop">Laptop</option>
+                                        <option value="smartphone">Smartphone</option>
+                                        <option value="tablet">Tablet</option>
+                                        <option value="accessories">Accessories</option>
+                                        <option value="desktop">Desktop</option>
+                                        <option value="gaming">Gaming</option>
+                                        <option value="software">Software</option>
+                                    </select>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="Brand">Brand Name</label>
+                                        <input type="text" id="brandname" name="brandname" placeholder="Enter Brand Name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="price">Price</label>
+                                        <input type="text" id="price" name="price" placeholder="Enter product price" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="stocks">Stocks</label>
+                                        <input type="number" id="stocks" name="stocks" placeholder="Enter stocks" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="description">Description</label>
+                                    <textarea id="description" name="description" class="full-width" rows="5" placeholder="Message" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <a href="javascript:void(0);" onclick="showDetails()">Product Details <i class="fas fa-chevron-right"></i></a>
+                                </div>
+                            </div>
+                        
+                            <!-- Hidden Product Details Section (Page 2) -->
+                            <div id="page2" class="hidden">
+                                <div class="of">
+                                    <h4>2 of 2</h4>
+                                </div>
+                                <h2>Product Details</h2>
+                        
+                                <div class = "form-group" id="form-group">
+                                    <input type="text" name="spec_key_0" placeholder="Specification Name: e.g., Brand: Battery:" required>
+                                    <input type="text" name="spec_key_value_0" placeholder="Specification Value: Lenovo, 5000mAh" required>
+                                    <button type="button" onclick="removeSpecField(this)">Remove</button>
+                                </div>
+         
+                                <button type="button" id="add-spec-btn" onclick="addSpecField()">Add Specification</button>
+      
+                                <div class="form-group">
+                                    <a href="javascript:void(0);" onclick="showPage1()">Previous <i class="fas fa-chevron-left"></i></a>
+                                </div>
+                            </div>
+                        </div>                       
+                        <div class="image-section">
+                            <h2>Upload Image</h2>
+                            <div class="upload-container">
+                                <label class="upload-image">
+                                    <input type="file" id="product-image" name="image" accept="image/*" required>
+                                    <div class="image-preview"></div>
+                                </label>
+                                <div class="upload-progress">
+                                    <div class="upload-progress-bar"></div>
+                                </div>
+                                <div class="upload-error"></div>
+                            </div>
+                            <div class="button-group">
+                                <button type="submit" class="button-primary" id="addProductBtn">Add Product</button>
+                                <button type="button" class="button-secondary tab-link" data-tab="products">Back to list</button>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="tab-content" id="notification">
+                <div class="notifications-container">
+                    <div class="notifications-header">
+                        <h1 class="notifications-title">Notifications</h1>
+                        <div class="filter-buttons">
+                            <button class="filter-button active">All</button>
+                            <button class="filter-button unread">Unread ({{ notifications|selectattr('is_read', 'equalto', false)|list|length }})</button>
+                        </div>
+                    </div>
+            
+                    <div class="notifications-list">
+                        
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    
+<script src="{{ url_for('static', filename='js/changetab.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chart.js') }}"></script>
+<script src="{{ url_for('static', filename='js/add-product.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sellerpov.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sellerpov_1.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sub-notifications.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const notificationManager = new NotificationManager(true);
+        notificationManager.startPolling();
+    });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+    const uploadArea = document.querySelector('.upload-image');
+    const fileInput = document.querySelector('#product-image');
+    const imagePreview = document.querySelector('.image-preview');
+    const removeButton = document.querySelector('.remove-image');
+    const uploadProgress = document.querySelector('.upload-progress');
+    const uploadProgressBar = document.querySelector('.upload-progress-bar');
+    const uploadError = document.querySelector('.upload-error');
+    
+    // Handle drag and drop
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        uploadArea.addEventListener(eventName, preventDefaults, false);
+    });
+    
+    function preventDefaults(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    
+    ['dragenter', 'dragover'].forEach(eventName => {
+        uploadArea.addEventListener(eventName, highlight, false);
+    });
+    
+    ['dragleave', 'drop'].forEach(eventName => {
+        uploadArea.addEventListener(eventName, unhighlight, false);
+    });
+    
+    function highlight() {
+        uploadArea.classList.add('drag-over');
+    }
+    
+    function unhighlight() {
+        uploadArea.classList.remove('drag-over');
+    }
+    
+    // Handle file selection
+    uploadArea.addEventListener('drop', handleDrop, false);
+    fileInput.addEventListener('change', handleFile, false);
+    
+    function handleDrop(e) {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        handleFiles(files);
+    }
+    
+    function handleFile(e) {
+        const files = this.files;
+        handleFiles(files);
+    }
+    
+    function handleFiles(files) {
+        if (files.length === 0) return;
+        
+        const file = files[0];
+        if (!file.type.startsWith('image/')) {
+            showError('Please upload an image file');
+            return;
+        }
+    
+        // Show upload progress
+        uploadProgress.classList.add('active');
+        
+        // Simulate upload progress
+        let progress = 0;
+        const interval = setInterval(() => {
+            progress += 5;
+            uploadProgressBar.style.width = `${progress}%`;
+            
+            if (progress >= 100) {
+                clearInterval(interval);
+                setTimeout(() => {
+                    uploadProgress.classList.remove('active');
+                    uploadProgressBar.style.width = '0%';
+                }, 300);
+            }
+        }, 50);
+    
+        // Preview image
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            uploadArea.classList.add('has-image');
+            imagePreview.classList.add('active');
+            imagePreview.innerHTML = `
+                <img src="${e.target.result}" alt="Preview">
+                <span class="remove-image">Remove</span>
+            `;
+    
+            // Add remove functionality
+            const newRemoveButton = imagePreview.querySelector('.remove-image');
+            newRemoveButton.addEventListener('click', removeImage);
+        };
+        reader.readAsDataURL(file);
+    }
+    
+    function removeImage(e) {
+        e.stopPropagation();
+        fileInput.value = '';
+        uploadArea.classList.remove('has-image');
+        imagePreview.classList.remove('active');
+        imagePreview.innerHTML = '';
+        uploadError.classList.remove('active');
+    }
+    
+    function showError(message) {
+        uploadError.textContent = message;
+        uploadError.classList.add('active');
+        setTimeout(() => {
+            uploadError.classList.remove('active');
+        }, 3000);
+    }
+    });
+
+    
+  
+            // Function to handle image preview when uploading
+    function previewImage(event) {
+    const imagePreview = document.querySelector('.image-preview');
+    const uploadImageContainer = document.querySelector('.upload-image');
+    
+    // Show the uploaded image in the preview
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            // Add image element to preview if not already added
+            if (!imagePreview.querySelector('img')) {
+                const img = document.createElement('img');
+                imagePreview.appendChild(img);
+            }
+            imagePreview.querySelector('img').src = e.target.result;
+            imagePreview.classList.add('active');
+            uploadImageContainer.classList.add('has-image');
+        };
+        reader.readAsDataURL(file);
+    }
+    }
+    
+    // Event listener to reset the upload field and preview when adding a product
+    document.querySelector('#addProductBtn').addEventListener('click', function() {
+    const fileInput = document.querySelector('#fileUpload');
+    const imagePreview = document.querySelector('.image-preview');
+    const uploadImageContainer = document.querySelector('.upload-image');
+    
+    // Reset file input and clear the preview
+    fileInput.value = '';  // Clear the file input
+    imagePreview.classList.remove('active');  // Hide the preview
+    uploadImageContainer.classList.remove('has-image');  // Remove image styles
+    
+    // Clear out the image from the preview
+    if (imagePreview.querySelector('img')) {
+        imagePreview.querySelector('img').remove();
+    }
+    });
+
+    function showDetails() {
+        document.getElementById("page1").classList.remove("active");
+        document.getElementById("page1").classList.add("hidden");
+        document.getElementById("page2").classList.remove("hidden");
+        document.getElementById("page2").classList.add("active");
+    }
+    
+    function showPage1() {
+        document.getElementById("page2").classList.remove("active");
+        document.getElementById("page2").classList.add("hidden");
+        document.getElementById("page1").classList.remove("hidden");
+        document.getElementById("page1").classList.add("active");
+    }
+    
+</script>
+
+<script>
+    // Add this to your seller.js or relevant JavaScript file
+function deleteProduct(productId) {
+    if (confirm('Are you sure you want to delete this product?')) {
+        fetch(`/seller-page/archive_product/${productId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Remove the product row from the table
+                const row = document.querySelector(`tr[data-product-id="${productId}"]`);
+                if (row) {
+                    row.remove();
+                }
+                // Show success message
+                alert(data.message);
+                // Optionally reload the page
+                window.location.reload();
+            } else {
+                // Show error message
+                alert(data.message || 'Failed to delete product');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred while deleting the product');
+        });
+    }
+}
+</script>
+</body>
+</html>

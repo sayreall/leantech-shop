@@ -1,0 +1,279 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Raleway', sans-serif;
+  background-color: var(--primary-bg);
+  scroll-behavior: smooth;
+}
+
+/* Page section */
+.about-store {
+  padding: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.content-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.text-content {
+  flex: 1.5;
+}
+
+.text-content nav {
+  margin-bottom: 10px;
+}
+
+.text-content h1 {
+  font-size: 2rem;
+  margin-bottom: 0px;
+  color: var(--text-color);
+}
+
+.text-content strong {
+  color: var(--text-color);
+}
+
+.text-content p {
+  line-height: 1.6;
+  margin-bottom: 15px;
+  color: var(--text-muted);
+}
+
+.highlight {
+  color: var(--accent-color);
+  cursor: pointer;
+}
+
+.highlight2 {
+  color: var(--text-muted);
+}
+
+.image-placeholder {
+  flex: 1;
+  max-width: 400px;
+}
+
+.image-placeholder img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.image-placeholder img:hover {
+  transform: scale(1.05);
+}
+
+/* Customer Feedback Section */
+.customer-feedback {
+  padding: 40px 0;
+  text-align: center;
+}
+
+.feedback-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.feedback-text h2 {
+  color: var(--text-color);
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.feedback-icon img {
+  width: 50px;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.feedback-icon img:hover {
+  transform: rotate(360deg);
+}
+
+/* Reviews Section */
+.reviews-section {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px 20px;
+  flex-wrap: wrap;
+}
+
+.review-card {
+  background-color: var(--secondary-bg);
+  padding: 20px;
+  border-radius: 15px;
+  width: 300px;
+  text-align: center;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.circle-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid var(--primary-bg);
+}
+
+.circle-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Text inside the review card */
+.review-card h3 {
+  margin-top: 60px;
+  font-size: 1.2rem;
+  color: var(--text-color);
+}
+
+.review-card p {
+  font-size: 0.9rem;
+  margin: 10px 0;
+  color: var(--text-muted);
+}
+
+/* Star rating */
+.star-rating {
+  margin-top: 10px;
+}
+
+.star {
+  font-size: 1.5rem;
+  color: #FFD700;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.star.unfilled {
+  color: var(--text-muted);
+}
+
+/* Shopping Banner */
+.shopping-banner {
+  background-color: var(--accent-color);
+  text-align: center;
+  border-radius: 5px;
+  width: 80%;
+  padding: 10px 0;
+  margin: 40px auto;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.shopping-banner:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(234, 17, 53, 0.3);
+}
+
+.shopping-button {
+  background-color: transparent;
+  color: white;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 18px;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.shopping-button i {
+  margin-right: 10px;
+  font-size: 24px;
+  transition: transform 0.3s ease;
+}
+
+.shopping-button:hover i {
+  transform: translateX(-5px);
+}
+
+.shopping-button:focus {
+  outline: none;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  .content-wrapper {
+    flex-direction: column;
+  }
+
+  .image-placeholder {
+    max-width: 100%;
+    margin-top: 20px;
+  }
+
+  .reviews-section {
+    gap: 60px;
+  }
+
+  .review-card {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .shopping-banner {
+    width: 90%;
+  }
+}
+
+/* Light Theme Specific Overrides */
+[data-theme="light"] .review-card {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .star.unfilled {
+  color: #d1d1d1;
+}
+
+[data-theme="light"] .shopping-banner {
+  box-shadow: 0 4px 8px rgba(234, 17, 53, 0.2);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.review-card {
+  animation: fadeIn 0.5s ease-out;
+}
+

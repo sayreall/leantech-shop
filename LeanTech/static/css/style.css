@@ -1,0 +1,2878 @@
+/* Add this near the top of your CSS, after :root */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;  /* Removes default browser outline */
+}
+
+/* If you want to maintain accessibility, add this */
+*:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+:root {
+  /* Dark theme (default) */
+  --primary-bg: #232935;
+  --secondary-bg: #2F3542;
+  --text-color: #fff;
+  --text-muted: #ccc;
+  --accent-color: #EA1135;
+  --hover-bg: rgba(255, 255, 255, 0.05);
+  --border-color: #333;
+  --dropdown-bg: rgba(47, 53, 66, 0.95);
+  --search-bg: #31363F;
+  --sidebar-bg: #1c1c24;
+  --step-dot-bg: #2A2D3E;
+  --step-dot: #424659;
+  --modal-bg: #2a2d3e;
+  --product-bg: #353849;
+  --track-step-bg: #2A2D3E;
+  --tooltip-bg: #333333;
+  --error-shadow: rgba(0, 0, 0, 0.2);
+  --error-container-bg: rgba(255, 255, 255, 0.05);
+  --error-btn-shadow: rgba(234, 17, 53, 0.2);
+  --error-btn-hover-shadow: rgba(234, 17, 53, 0.3);
+  --error-code-color: #EA1135;
+  --error-text-color: #fff;
+  --error-description-color: #9ba0a7;
+  --slider-nav-bg: rgba(0, 0, 0, 0.5);
+  --hover-overlay: rgba(255, 255, 255, 0.1);
+  --thumbnail-border: #444;
+  --star-color: #ffd700;
+  --price-old: #888;
+  --input-bg: #31363F;
+  --toast-bg: #2a2d3e;
+  --toast-text: #fff;
+  --toast-heading: #fff;
+  --progress-bg: rgba(255, 255, 255, 0.1);
+  --success-color: #4CAF50;
+  --button-hover: #c50e2d;
+}
+
+/* Light theme variables */
+html[data-theme="light"] {
+  --primary-bg: #ffffff;
+  --secondary-bg: #f8f9fa;
+  --text-color: #333333;
+  --text-muted: #666666;
+  --accent-color: #EA1135;
+  --hover-bg: rgba(0, 0, 0, 0.05);
+  --border-color: #e0e0e0;
+  --dropdown-bg: rgba(255, 255, 255, 0.95);
+  --search-bg: #f1f3f4;
+  --sidebar-bg: #f1f3f4;
+  --step-dot-bg: #F1F3F4;
+  --step-dot: #CCCCCC;
+  --modal-bg: #f1f3f4;
+  --product-bg: #dedfdf;
+  --track-step-bg: #F1F3F4;
+  --tooltip-bg: #cccccc;
+  --error-shadow: rgba(0, 0, 0, 0.1);
+  --error-container-bg: rgba(0, 0, 0, 0.05);
+  --error-btn-shadow: rgba(234, 17, 53, 0.2);
+  --error-btn-hover-shadow: rgba(234, 17, 53, 0.3);
+  --error-code-color: #EA1135;
+  --error-text-color: #333333;
+  --error-description-color: #666666;
+  --slider-nav-bg: rgba(0, 0, 0, 0.3);
+  --hover-overlay: rgba(0, 0, 0, 0.05);
+  --thumbnail-border: #dee2e6;
+  --star-color: #ffd700;
+  --price-old: #999;
+  --input-bg: #ffffff;
+  --toast-bg: #ffffff;
+  --toast-text: #666666;
+  --toast-heading: #333333;
+  --progress-bg: rgba(0, 0, 0, 0.1);
+  --success-color: #4CAF50;
+  --button-hover: #c50e2d;
+}
+
+/*  Switch Styles */
+.theme-switch-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.theme-switch {
+  display: inline-block;
+  height: 34px;
+  position: relative;
+  width: 60px;
+}
+
+.theme-switch input {
+  display: none;
+}
+
+.slider {
+  background-color: #333;
+  bottom: 0;
+  cursor: pointer;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  background-color: #fff;
+  bottom: 4px;
+  content: "";
+  height: 26px;
+  left: 4px;
+  position: absolute;
+  transition: .4s;
+  width: 26px;
+  border-radius: 50%;
+}
+
+.slider .fa-sun {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  color: #ffd43b;
+  transition: .4s;
+  opacity: 0;
+}
+
+.slider .fa-moon {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  color: #f1c40f;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #EA1135;
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+input:checked + .slider .fa-sun {
+  opacity: 1;
+}
+
+input:checked + .slider .fa-moon {
+  opacity: 0;
+}
+
+/* Update existing elements to use CSS variables */
+body, html {
+  background-color: var(--primary-bg);
+  color: var(--text-color);
+}
+
+.top-bar {
+  background-color: var(--primary-bg);
+  color: var(--text-color);
+}
+
+.main-header {
+  background-color: var(--secondary-bg);
+}
+
+.search-section {
+  background-color: var(--primary-bg);
+}
+
+.search-bar {
+  background-color: var(--search-bg);
+}
+
+.search-bar input[type="text"] {
+  background-color: var(--search-bg);
+  color: var(--text-color);
+}
+
+.dropdown-content {
+  background-color: var(--secondary-bg);
+}
+
+footer {
+  background-color: var(--primary-bg);
+  color: var(--text-muted);
+}
+
+/* Add any other elements that need theme-aware colors */
+
+/* Resetting margin and padding */
+body, html {
+margin: 0;
+padding: 0px;
+font-family: 'Raleway', sans-serif; /* Apply Raleway font to the body */
+background-color: var(--primary-bg);
+scroll-behavior: smooth;
+}
+
+footer {
+background-color: var(--primary-bg);
+padding: 40px 20px;
+color: var(--text-muted);
+}
+
+/* Container for proper alignment and spacing */
+.container {
+width: 77%; /* Adjusted to match the second image */
+margin: 0 auto;
+}
+
+.top-bar {
+background-color: var(--primary-bg);
+padding: 1px 0;
+z-index: 1000;
+position: relative; /* If needed, set position */
+font-size: 14px;
+color: var(--text-color);
+transition: all 0.3s ease-in-out;
+}
+
+.top-bar-content {
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.left-links a{
+color: var(--text-color);
+text-decoration: none;
+transition: color 0.3s ease;
+}
+
+.left-links a {
+margin-right: 15px;
+}
+
+.left-links i {
+margin-left: 0;
+}
+
+
+/* Enhanced Main Header Styling */
+.main-header {
+background-color: var(--secondary-bg);
+position: fixed; /* Changed from sticky to fixed */
+box-sizing: border-box;
+padding: -5px;
+top: 0;
+left: 0;
+right: 0;
+z-index: 100;
+box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+transition: all 0.3s ease-in-out;
+margin-bottom: 20px; /* Add bottom margin */
+}
+
+/* Class for scrolled state */
+.main-header.scrolled {
+background-color: rgba(47, 53, 66, 0.95);
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+backdrop-filter: blur(10px);
+
+}
+
+.main-header-content {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding-bottom: -50px;
+padding-top: 10px;
+padding: 40px 0; /* Increased padding for more space */
+transition: padding 0.3s ease-in-out;
+}
+
+.main-header.scrolled .main-header-content {
+padding: 9px 0;
+}
+
+.logo-section {
+display: flex;
+align-items: center;
+transition: transform 0.3s ease-in-out;
+}
+
+.main-header.scrolled .logo-section {
+transform: scale(0.9);
+}
+
+.logo-image {
+width: 50px;
+height: auto;
+margin-right: -10px;
+}
+
+.brand-name {
+color: var(--text-color);
+margin-left: 15px;
+font-size: 20px;
+font-weight: bold;
+line-height: 1.2;
+transition: all 0.3s ease-in-out;
+}
+
+.main-header.scrolled .brand-name {
+font-size: 18px;
+}
+
+.nav-links {
+display: flex;
+justify-content: center;
+flex: 1;
+margin-right: 300px;
+
+}
+
+.nav-links a {
+color: var(--text-color);
+margin: 0 25px;
+text-decoration: none;
+font-size: 16px;
+position: relative;
+transition: all 0.3s ease-in-out;
+}
+
+.nav-links a::after {
+content: '';
+position: absolute;
+width: 0;
+height: 2px;
+bottom: -5px;
+left: 50%;
+background-color: var(--accent-color);
+transition: all 0.3s ease-in-out;
+transform: translateX(-50%);
+}
+
+.nav-links a:hover::after {
+width: 100%;
+}
+
+
+.main-header.scrolled .nav-links a {
+font-size: 14px;
+}
+
+.auth-links {
+display: flex;
+flex-direction: column;
+justify-content: flex-start;
+color: var(--text-color);
+}
+
+.auth-links a {
+color: var(--text-color);
+text-decoration: none;
+font-size: 16px;
+transition: all 0.3s ease-in-out;
+}
+
+.main-header.scrolled .auth-links a {
+font-size: 14px;
+}
+
+.auth-links span {
+color: #3b3974;
+font-size: 15px;
+}
+
+
+
+/* Enhanced Search Section */
+.search-section {
+position: relative;
+top: 80px;
+background-color: var(--primary-bg);
+transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+padding: 30px;
+z-index: 10;
+display: flex;
+justify-content: center;
+align-items: center;
+font-family: 'Raleway', sans-serif;
+
+}
+
+.search-section.scrolled {
+position: fixed;
+top: 70px;
+left: 0;
+right: 0;
+background-color: var(--primary-bg);
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+padding: 10px 15px;
+backdrop-filter: blur(10px);
+}
+
+/* Dropdowns Styling */
+.dropdowns {
+font-family: 'Raleway', sans-serif;
+display: flex;
+gap: 10px;
+}
+
+.dropdown {
+position: relative;
+display: inline-block;
+}
+
+.dropbtn {
+background-color: var(--primary-bg);
+color: var(--text-color);
+padding: 10px 15px;
+border: none;
+cursor: pointer;
+font-size: 16px;
+font-family: 'Raleway', sans-serif;
+transition: all 0.3s ease-in-out;
+border-radius: 4px;
+position: relative;
+overflow: hidden;
+}
+
+.dropbtn:hover {
+background-color: var(--hover-bg);
+transform: translateY(-2px);
+box-shadow: 0 4px 12px rgba(234, 17, 53, 0.2);
+}
+
+.dropbtn::after {
+content: '';
+position: absolute;
+bottom: 0;
+left: 0;
+width: 100%;
+height: 2px;
+background: linear-gradient(90deg, #ff1f1f, #ff8080);
+transform: scaleX(0);
+transition: transform 0.3s ease-in-out;
+}
+
+.dropbtn:hover::after {
+transform: scaleX(1);
+}
+
+.dropdown-content {
+font-family: 'Raleway', sans-serif;
+display: none;
+position: absolute;
+background-color: var(--dropdown-bg);
+min-width: 200px;
+z-index: 1;
+box-shadow: 0px 8px 16px rgba(234, 17, 53, 0.15);
+border-radius: 4px;
+opacity: 0;
+transform: translateY(10px);
+transition: all 0.3s ease-in-out;
+}
+
+.dropdown:hover .dropdown-content {
+display: block;
+opacity: 1;
+transform: translateY(0);
+}
+
+.submenu .mega-menu {
+display: none;
+position: absolute;
+top: 0;
+left: 100%;
+background-color: var(--dropdown-bg);
+box-shadow: 0px 8px 16px rgba(234, 17, 53, 0.15);
+padding: 20px;
+width: 700px;
+border-radius: 5px;
+opacity: 0;
+transform: translateX(10px);
+transition: all 0.3s ease-in-out;
+}
+
+.submenu:hover .mega-menu {
+display: flex;
+opacity: 1;
+transform: translateX(0);
+}
+
+.mega-column {
+flex: 1;
+padding: 10px;
+transition: transform 0.3s ease;
+}
+
+.mega-column:hover {
+transform: translateY(-5px);
+}
+
+.category-heading {
+font-size: 16px;
+font-weight: bold;
+color: var(--accent-color);
+margin-bottom: 10px;
+position: relative;
+display: inline-block;
+transition: all 0.3s ease;
+}
+
+.category-heading::after {
+content: '';
+position: absolute;
+bottom: -2px;
+left: 0;
+width: 100%;
+height: 2px;
+background: linear-gradient(90deg, #ff1f1f, #ff8080);
+transform: scaleX(0);
+transition: transform 0.3s ease;
+}
+
+.category-heading:hover::after {
+transform: scaleX(1);
+}
+
+.mega-column a {
+display: block;
+padding: 8px 20px;
+font-size: 14px;
+color: var(--text-color);
+text-decoration: none;
+transition: all 0.3s ease;
+border-radius: 4px;
+position: relative;
+overflow: hidden;
+}
+
+.mega-column li {
+list-style: none;
+}
+
+.mega-column a:hover {
+background-color: var(--hover-bg);
+color: var(--accent-color);
+padding-left: 25px;
+}
+
+.mega-column a::before {
+content: '';
+position: absolute;
+left: 0;
+top: 0;
+height: 100%;
+width: 3px;
+background: linear-gradient(to bottom, #ff1f1f, #ff8080);
+transform: scaleY(0);
+transition: transform 0.3s ease;
+}
+
+.mega-column a:hover::before {
+transform: scaleY(1);
+}
+
+.category-heading:hover ~ .mega-column a {
+background-color: rgba(234, 17, 53, 0.05);
+color: #ff1f1f;
+transform: translateX(5px);
+}
+
+.mega-column a.active {
+background-color: rgba(234, 17, 53, 0.3);
+color: white;
+box-shadow: 0 2px 8px rgba(234, 17, 53, 0.2);
+}
+
+.submenu:hover ~ .mega-column a {
+background-color: rgba(234, 17, 53, 0.3);
+color: #fff;
+}
+
+.search-section.scrolled .dropdown .dropbtn {
+padding: 8px 12px;
+font-size: 14px;
+}
+
+.search-bar {
+flex-grow: 1;
+margin: 5px 20px;
+display: flex;
+align-items: center;
+background-color: var(--search-bg);
+border-radius: 10px;
+padding-left: 15px;
+color: var(--accent-color);
+max-width: 800px;
+transition: all 0.3s ease;
+box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.search-bar:focus-within {
+box-shadow: 0 0 0 2px var(--accent-color),
+            inset 0 2px 4px rgba(0, 0, 0, 0.1);
+transform: translateY(-1px);
+}
+
+.search-section.scrolled .search-bar {
+max-width: 700px;
+}
+
+.search-bar input[type="text"] {
+border: none;
+background: none;
+font-family: 'Raleway', sans-serif;
+padding: 14px;
+flex-grow: 1;
+outline: none;
+font-size: 13px;
+background-color: var(--search-bg);
+border-radius: 0 20px 20px 0;
+width: 80%;
+color: var(--text-color);
+transition: background-color 0.3s ease;
+}
+
+.search-section.scrolled .search-bar input[type="text"] {
+padding: 12px;
+}
+
+
+/* Icons */
+.icons {
+display: flex;
+align-items: center;
+gap: 20px;
+position: relative;
+}
+
+.icons a {
+position: relative;
+text-decoration: none;
+display: inline-flex;
+}
+
+.icons i {
+color: var(--accent-color);
+margin-left: 20px;
+font-size: 18px;
+transition: all 0.3s ease-in-out;
+}
+
+.count-badge {
+position: absolute;
+top: -5px;
+right: -10px;
+background-color: var(--accent-color);
+color: white;
+font-size: 10px;  /* Fixed width */
+height: 16px; /* Fixed height to ensure perfect circle */
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 600;
+padding: 0;    /* Remove padding */
+line-height: 1; /* Ensure vertical centering */
+box-shadow: 0 0 0 2px var(--primary-bg); /* Optional: adds outline to separate from background */
+transform: translate(50%, -50%); /* Better positioning */
+}
+
+/* Optional: Hide badge when count is 0 */
+.count-badge:empty,
+.count-badge[data-count="0"] {
+display: none;
+}
+
+
+/* Ensure proper positioning for specific icons */
+.fa-bell,
+.icon-heart,
+.icon-cart {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 24px;  /* Fixed width container */
+height: 24px; /* Fixed height container */
+}
+
+
+.search-section.scrolled .icons i {
+font-size: 16px;
+}
+
+.icons i:hover {
+color: #fff;
+}
+
+/* Hover Effects */
+.nav-links a:hover, .auth-links a:hover, .left-links a:hover {
+color: var(--accent-color);
+}
+
+.right-links a:hover {
+color: var(--accent-color);
+}
+
+.submenu a:hover {
+background-color: #444;
+}
+
+.submenu a {
+font-family: 'Raleway', sans-serif;
+display: block;
+padding: 12px 16px;
+color: white;
+text-decoration: none;
+font-weight: bold;
+transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+/* Mega Menu Styles */
+.submenu .mega-menu {
+display: none;
+position: absolute;
+top: 0;
+left: 100%; /* Aligns mega menu to the right of the submenu */
+background-color: var(--dropdown-bg); /* Background color for the mega menu */
+box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1); /* Shadow for depth */
+padding: 20px;
+width: 700px; /* Set width for the mega menu */
+border-radius: 5px; /* Rounded corners */
+}
+
+.submenu:hover .mega-menu {
+display: flex; /* Show mega menu on hover */
+}
+
+/* Ensure parent container (if needed) has position: relative */
+.auth-links {
+display: flex;
+align-items: center;
+z-index: 101; /* Ensure it's above other surrounding elements */
+}
+
+/* User Dropdown Container */
+.dropdown-new {
+position: relative;
+display: inline-block;
+font-family: 'Raleway', sans-serif;
+z-index: 1005; /* Higher z-index to ensure dropdown stays on top */
+}
+
+/* Dropdown Button */
+.dropbtn-new {
+background-color: transparent; /* Changed to transparent to blend with header */
+color: var(--text-color);
+padding: 12px 20px;
+border: none;
+cursor: pointer;
+font-size: 14px;
+font-family: 'Raleway', sans-serif;
+transition: all 0.3s ease-in-out;
+display: flex;
+align-items: center;
+gap: 8px;
+position: relative;
+}
+
+/* Dropdown Content */
+.dropdown-content-new {
+display: none;
+position: absolute;
+right: 0;
+top: 100%; /* Position it directly below the button */
+background-color: var(--dropdown-bg);
+min-width: 200px;
+border-radius: 4px;
+opacity: 0;
+transform: translateY(10px);
+transition: all 0.3s ease-in-out;
+z-index: 1002; /* Even higher z-index for the dropdown content */
+}
+
+/* Show the dropdown content on hover */
+.dropdown-new:hover .dropdown-content-new {
+display: block;
+opacity: 1;
+transform: translateY(0);
+}
+
+.dropdown-content-new a {
+color: var(--text-color);
+padding: 12px 16px;
+text-decoration: none;
+display: flex;
+align-items: center;
+gap: 10px;
+transition: all 0.3s ease;
+position: relative;
+}
+
+.main-header .username-highlight {
+color: #ffffff; /* Your desired color */
+font-weight: bold; /* Optional */
+font-size: 18px;
+}
+
+
+.username-highlight {
+text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); /* Subtle shadow effect */
+transition: color 0.3s ease, text-shadow 0.3s ease; /* Smooth transition for hover effects */
+}
+
+.username-highlight span{
+color: white; 
+}
+
+.username-highlight:hover {
+color: var(--accent-color); /* Changes color to red on hover */
+text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5); /* Darker shadow on hover */
+}
+
+/* Username Highlight */
+.username-highlight {
+color: var(--accent-color);
+font-weight: 600;
+}
+
+
+
+/* Icon Styling */
+.dropbtn-new i,
+.dropdown-content-new a i {
+color: var(--accent-color);
+font-size: 14px;
+}
+
+/* About Styles */
+
+.containers {
+display: flex;                     /* Use flexbox for layout */
+justify-content: space-between;    /* Space between items */
+flex-wrap: wrap;                  /* Allow wrapping if necessary */
+width: 85%;               /* Max width for container */
+margin: 0 auto;                   /* Center the container */
+}
+
+h2 {
+font-size: 18px;                   /* Heading size */
+color: var(--text-color);                       /* Heading color */
+margin-bottom: 15px;               /* Space below heading */
+font-weight: bold;                 /* Bold text */
+}
+
+ul {
+list-style: none;
+padding: 0;
+}
+
+.products{
+margin-left: 20px;
+}
+
+.products a {
+color: var(--text-color);                   /* Default link color */
+text-decoration: none;         /* Remove underline */
+transition: color 0.3s ease;   /* Smooth color transition */
+}
+
+.products a:hover {
+color: #ff4c4c;                /* Color on hover */
+}
+
+.products ul, .categories ul {
+padding-left: 0;
+}
+
+.products li, .categories li, .comments .comment {
+margin-bottom: 10px;  /* Further reduced margin */
+display: flex;
+align-items: center;
+}
+
+
+.products li img, .comments .comment img {
+width: 50px;   /* Further reduced image size */
+height: 50px;  
+background-color: #aaa;
+border-radius: 5px;
+}
+
+.products, .comments {                /* Ensures both sections take equal space */
+flex: 1;                           /* Allow equal flex growth */
+min-width: 310px;                  /* Minimum width for responsive behavior */
+margin: 0 10px;                   /* Margin for separation */
+}
+
+.product-details {
+margin-left: 8px;  /* Reduced margin */
+}
+
+.price {
+color: #ff4c4c;
+font-weight: bold;
+margin-top: 2px;   /* Reduced margin */
+}
+
+.highlight {
+color: #ff4c4c;
+cursor: pointer;
+}
+.contact{
+margin-left: 20px;
+}
+
+.contact h2 {
+font-size: 20px;                    /* Adjust the heading size */
+margin-bottom: 10px;                /* Space below the heading */
+}
+
+.contact p {
+font-size: 14px;                    /* Adjust the paragraph size */
+line-height: 1.5;                   /* Improve readability with line height */
+margin: 5px 0;                      /* Space above and below paragraphs */
+}
+
+.contact-icon {
+margin-right: 5px;                  /* Space between icon and text */
+}
+
+.contact .social-icons {
+display: flex;
+gap: 10px;  /* Reduced gap between social icons */
+margin-top: 15px;  /* Reduced margin */
+}
+
+.social-icons a img {
+width: 24px;                        /* Adjust icon size */
+height: 24px;                       /* Maintain aspect ratio */
+margin-right: 10px;                 /* Space between icons */
+transition: color 0.3s ease; 
+}
+
+.social-icons a:hover {
+color: #ff4c4c;                /* Color on hover */
+}
+
+
+
+.comments h2 {
+
+  color: var(--text-color);
+  font-size: 20px;
+}
+
+.comment {
+  display: flex;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.comment:last-child {
+border-bottom: none;
+}
+
+.profile-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  overflow: hidden;
+}
+
+.profile-circle .profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.comment-text {
+flex: 1;
+}
+
+.comment-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.comment-header h4 {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 14px;
+}
+
+.product-link {
+text-decoration: none;
+}
+
+.comment-product-img {
+width: 40px;
+height: 40px;
+border-radius: 4px;
+margin-left: 10px;
+}
+
+.comment-time {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.comment-text {
+  color: var(--text-color);
+  font-size: 14px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.review-thumbnail {
+width: 100px;
+height: 100px;
+border-radius: 8px;
+object-fit: cover;
+text-decoration: none;
+}
+
+.comment-image {
+margin-top: 10px;
+}
+
+.categories{
+margin-left: 20px;
+}
+
+.categories h2 {
+font-size: 20px;                  /* Heading size */
+color: var(--text-color);                      /* Heading color */
+margin-bottom: 10px;              /* Space below heading */
+}
+
+.categories ul {
+list-style: none;                 /* Remove default list styling */
+padding: 0;                       /* Remove padding */
+}
+
+.categories li {
+margin-bottom: 10px;              /* Space between items */
+border-bottom: 1px solid #333;
+}
+
+.categories a {
+color: var(--text-color);                      /* Default link color */
+text-decoration: none;            /* Remove underline */
+transition: color 0.3s ease;      /* Smooth transition for color change */
+border-bottom: 2px solid transparent; /* Initial border to keep layout consistent */
+padding-bottom: 2px;             /* Space between text and border */
+}
+.categories a:hover {
+color: #ff4c4c;                   /* Color on hover */
+
+}
+
+.footer-bottom {
+text-align: center;
+border-top: 1px solid #333;
+padding-top: 15px;  /* Reduced padding */
+margin-top: 15px;  /* Reduced margin */
+}
+
+.footer-bottom p {
+color: #888;
+font-size: 12px;  /* Adjusted font size */
+}
+
+.footer-links {
+margin-top: 5px;  /* Reduced margin */
+}
+
+.footer-links a {
+color: var(--text-color);
+text-decoration: none;
+margin: 0 10px;  /* Reduced horizontal margin */
+font-size: 12px;  /* Reduced font size */
+}
+
+.footer-links a:hover {
+text-decoration: underline;
+}
+
+.search-bar form {
+  flex-grow: 1;
+  display: flex;
+}
+
+.search-bar input[type="text"] {
+  border: none;
+  background: none;
+  font-family: 'Raleway', sans-serif;
+  padding: 14px;
+  flex-grow: 1;
+  outline: none;
+  font-size: 13px;
+  background-color: var(--search-bg);
+  border-radius: 0 20px 20px 0;
+  width: 100%;
+  color: var(--text-color);
+  transition: background-color 0.3s ease;
+}
+
+.search-bar input[type="text"]::placeholder {
+  color: #888;
+}
+
+.search-bar input[type="text"]:focus {
+  background-color: #3a3f4a;
+}
+
+/* Flash Messages */
+.flash-messages {
+position: fixed;
+top: 100px; /* Adjusted to be below the header */
+left: 50%;
+transform: translateX(-50%);
+z-index: 1000;
+width: 100%;
+max-width: 500px; /* Control maximum width */
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+.flash-message {
+width: 90%;
+padding: 16px 24px;
+border-radius: 12px;
+margin-bottom: 10px;
+color: white;
+font-size: 15px;
+font-weight: 500;
+text-align: center;
+backdrop-filter: blur(10px);
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+display: flex;
+align-items: center;
+justify-content: center;
+animation: slideDown 0.5s ease-out, fadeOut 5s forwards 0.5s;
+}
+
+.flash-message.success {
+background: linear-gradient(135deg, rgba(40, 167, 69, 0.95), rgba(32, 201, 151, 0.95));
+border-left: 4px solid #28a745;
+}
+
+.flash-message.error {
+background: linear-gradient(135deg, rgba(229, 25, 55, 0.95), rgba(255, 45, 85, 0.95));
+border-left: 4px solid #E51937;
+}
+
+@keyframes slideDown {
+from {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+to {
+  transform: translateY(0);
+  opacity: 1;
+}
+}
+
+@keyframes fadeOut {
+0% { opacity: 1; }
+90% { opacity: 1; }
+100% { 
+  opacity: 0;
+  visibility: hidden;
+}
+}
+
+
+.notification-icon {
+position: relative;
+color: var(--accent-color);
+font-size: 5px;
+text-decoration: none;
+}
+
+.notification-icon .fa-bell {
+color: var(--accent-color);
+}
+
+.notification-dropdown {
+position: absolute;
+background-color: var(--secondary-bg);
+color: var(--text-color);
+border-radius: 12px;
+width: 320px;
+z-index: 1004;
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+padding: 15px;
+top: 60px;
+right: 10px;
+max-height: 450px;
+}
+
+.notification-dropdown.scrolled {
+top: 39px;
+/* Optional: Add styles for when the dropdown is scrolled */
+}
+
+.notification-dropdown h3 {
+margin: 0 0 15px;
+font-size: 18px;
+font-weight: 500;
+background-color: var(--primary-bg);
+}
+
+.notification-item {
+display: flex;
+align-items: center;
+padding: 12px;
+border-radius: 8px;
+transition: background-color 0.2s;
+text-decoration: none;
+color: inherit;
+gap: 12px;
+}
+
+.notification-item:hover {
+background-color: var(--hover-bg);
+}
+
+
+
+.notification-item .icon {
+width: 40px;
+height: 40px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+
+.notification-item .icon i {
+color: #fff;
+font-size: 16px;
+}
+
+/* Delivered notification icon */
+.notification-item.delivered .icon {
+background-color: #1eb96a;
+}
+
+/* In-progress notification icon */
+.notification-item.in-progress .icon {
+background-color: #ff6b2c;
+}
+
+/* Confirmed notification icon */
+.notification-item.confirmed .icon {
+background-color: #2d7cff;
+}
+
+/* Canceled notification icon */
+.notification-item.canceled .icon {
+background-color: #dc3545;
+}
+
+.notification-item .message {
+flex: 1;
+}
+
+.notification-item .message strong {
+display: block;
+color: var(--text-color);
+font-size: 14px;
+font-weight: 400;
+margin-bottom: 4px;
+line-height: 1.4;
+}
+
+.notification-item .message p {
+color: var(--text-muted);
+font-size: 12px;
+margin: 0;
+line-height: 1.4;
+}
+
+.notification-item .message small {
+color: var(--text-muted);
+font-size: 11px;
+display: block;
+margin-top: 4px;
+}
+
+.view-all {
+display: block;
+text-align: center;
+justify-content: center;
+padding: 14px;
+background-color: var(--accent-color);
+color: white;
+width: 290px;
+text-decoration: none;
+border-radius: 8px;
+margin-top: 12px;
+transition: background-color 0.2s;
+font-weight: 500;
+font-size: 14px;
+}
+
+.view-all:hover {
+background-color: #256ce5;
+}
+
+/* Animation for dropdown */
+@keyframes slideIn {
+from {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+to {
+  opacity: 1;
+  transform: translateY(0);
+}
+}
+
+.notification-dropdown[style*="block"] {
+animation: slideIn 0.2s ease-out;
+}
+
+/* Optional: Add smooth hover transition for icons */
+.notification-item .icon {
+transition: transform 0.2s ease;
+}
+
+.notification-item:hover .icon {
+transform: scale(1.05);
+}
+
+/* Add styles for the notifications list container */
+.notifications-list {
+  max-height: 300px; /* Adjust this value as needed */
+  overflow-y: auto;
+  margin: 0 -15px; /* Negative margin to extend to edges */
+  padding: 0 15px; /* Add padding back to content */
+}
+
+/* Customize the scrollbar */
+.notifications-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.notifications-list::-webkit-scrollbar-track {
+  background: var(--primary-bg);
+}
+
+.notifications-list::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+}
+
+.notifications-list::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Ensure the header and view all button stay fixed */
+.notification-dropdown h3 {
+  position: sticky;
+  top: 0;
+  background-color: var(--secondary-bg);
+  padding: 15px 0;
+  margin: -15px 0 15px 0;
+  z-index: 1;
+}
+
+/* Make notification styles more specific */
+.notification-dropdown .notification-item .message strong {
+  display: block;
+  color: var(--text-color);
+  font-size: 14px;  /* Explicitly set size */
+  font-weight: 500;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.notification-dropdown .notification-item .message p {
+  color: var(--text-muted);
+  font-size: 12px;  /* Explicitly set size */
+  margin: 0;
+  line-height: 1.4;
+}
+
+.notification-dropdown .notification-item .message small {
+  color: var(--text-muted);
+  font-size: 11px;  /* Add size for timestamp */
+  display: block;
+  margin-top: 4px;
+}
+
+.notification-item {
+display: flex;
+padding: 10px;
+text-decoration: none;
+color: inherit;
+transition: background-color 0.2s ease;
+}
+
+.notification-item:hover {
+background-color: var(--hover-bg);
+}
+
+.notification-item.unread {
+background-color: rgba(0, 123, 255, 0.05);
+}
+
+.notification-item.unread:hover {
+background-color: rgba(0, 123, 255, 0.1);
+}
+
+/* Notification Icon Styles */
+.notification-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 12px;
+  transition: all 0.3s ease;
+}
+
+.notification-icon i {
+  font-size: 20px;
+  color: #ffffff;
+}
+
+/* Define all notification icon background colors */
+.notification-icon.pending {
+  background-color: #ffc107;
+}
+
+.notification-icon.confirmed {
+  background-color: #2d7cff;
+}
+
+.notification-icon.in-progress {
+  background-color: #ff6b2c;
+}
+
+.notification-icon.delivered {
+  background-color: #1eb96a;
+}
+
+/* Cancellation status icons */
+.notification-icon:has(.fa-ban) {
+  background-color: #ffa500;  /* Orange for pending cancellation */
+}
+
+.notification-icon:has(.fa-times-circle) {
+  background-color: #dc3545;  /* Red for cancelled */
+}
+
+
+/* Bell icon in header */
+#notification-toggle {
+  position: relative;
+  color: #fff;
+  text-decoration: none;
+  margin-right: 20px;
+}
+
+#notification-toggle i {
+  font-size: 20px;
+}
+
+/* Badge for notification count */
+#notification-toggle .count-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: var(--accent-color);
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 12px;
+  min-width: 16px;
+  text-align: center;
+}
+
+/* Notification item container */
+.notification-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+  text-decoration: none;
+  color: inherit;
+  gap: 12px;
+}
+
+.notification-item:hover {
+  background-color: var(--hover-bg);
+}
+
+.notification-item.unread {
+  background-color: rgba(37, 108, 229, 0.1);
+}
+
+/* Notification Icon Styles */
+.notification-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.notification-icon i {
+  font-size: 16px;
+  color: #ffffff;
+}
+
+/* Notification Content Layout */
+.notification-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.notification-content .message {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.notification-content .message strong {
+  font-size: 14px;
+  color: var(--text-color);
+  margin-bottom: 2px;
+}
+
+.notification-content .message p {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.notification-content .message small {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Notification bell icon styling to match heart and cart */
+.notification-toggle {
+  position: relative;
+  display: inline-block;
+  color: var(--accent-color);
+  text-decoration: none;
+  margin-right: 20px;
+}
+
+.notification-toggle i {
+  font-size: 22px; /* Match the size of heart and cart icons */
+  color: var(--accent-color);
+  transition: color 0.3s ease;
+}
+
+.notification-toggle:hover i {
+  color: var(--accent-color); /* Same hover color as other icons */
+}
+
+/* Count badge styling to match other badges */
+.notification-toggle .count-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: var(--accent-color);
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 12px;
+  min-width: 16px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Make sure all icon containers have consistent styling */
+.icon-heart, .icon-cart, .notification-toggle {
+  position: relative;
+  display: inline-block;
+  margin-right: 20px;
+  cursor: pointer;
+}
+
+/* Default icon styling - red color */
+.icon-heart i, .icon-cart i, .notification-toggle i {
+  font-size: 22px;
+  color: var(--accent-color);
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+/* Hover effects */
+.icon-heart:hover i, .icon-cart:hover i, .notification-toggle:hover i {
+  color: #fff; /* Changes to white on hover */
+  transform: scale(1.1); /* Slightly increases size */
+  animation: pulse 1s infinite; /* Adds pulse animation */
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0% {
+      transform: scale(1);
+  }
+  50% {
+      transform: scale(1.1);
+  }
+  100% {
+      transform: scale(1);
+  }
+}
+
+/* Badge styling for all icons */
+.count-badge,
+#notification-toggle .count-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: var(--accent-color);
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 12px;
+  min-width: 16px;
+  text-align: center;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+/* Specific hover effects for each icon type */
+.icon-heart:hover .count-badge,
+.icon-cart:hover .count-badge {
+  transform: scale(1.1);
+  background-color: #fff;
+  color: var(--accent-color);
+}
+
+/* Specific hover effect for notification bell */
+#notification-toggle:hover .count-badge {
+  transform: scale(1.1);
+  background-color: #fff !important;
+  color: var(--accent-color) !important;
+}
+
+/* Add these styles after your existing .notification-icon class */
+.notification-icon.confirmed {
+  background-color: #2d7cff; /* Blue for confirmed */
+}
+
+.notification-icon.in-progress {
+  background-color: #ff6b2c; /* Orange for in-progress */
+}
+
+.notification-icon.delivered {
+  background-color: #1eb96a; /* Green for delivered */
+}
+
+.notification-icon.canceled {
+  background-color: #dc3545; /* Red for canceled */
+}
+
+/* Enhance the base notification icon styles */
+.notification-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 12px;
+  transition: all 0.3s ease;
+}
+
+.notification-icon i {
+  font-size: 16px;
+  color: #ffffff;
+}
+
+/* Add hover effects */
+.notification-item:hover .notification-icon {
+  transform: scale(1.05);
+}
+
+/* Update notification icon styles with adjusted size and positioning */
+.notification-icon.confirmed,
+.notification-icon.in-progress,
+.notification-icon.delivered,
+.notification-icon.canceled {
+  width: 40px;  /* Increased circle size */
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative; /* Added for absolute positioning of icon */
+}
+
+.notification-icon i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-145%, -50%);
+  font-size: 18px; /* Adjusted size */
+  color: #ffffff;
+  line-height: 1; /* Ensures vertical centering */
+}
+
+/* Container positioning */
+.notification-item {
+  display: flex;
+  align-items: center; /* Centers items vertically */
+  padding: 10px 10px 10px 10px; /* Adjusted padding */
+  gap: 0px;
+  min-height: 70px; /* Ensures consistent height */
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+/* Content positioning */
+.notification-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Centers content vertically */
+  min-height: 50px; /* Matches icon height */
+}
+
+/* Message alignment */
+.notification-content .message {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Rest of the styles remain the same */
+
+.notification-icon.pending {
+background-color: #ffc107; 
+}
+
+.notification-icon.confirmed {
+  background-color: #2d7cff;
+}
+
+.notification-icon.in-progress {
+  background-color: #ff6b2c;
+}
+
+.notification-icon.delivered {
+  background-color: #1eb96a;
+}
+
+.notification-icon.canceled {
+  background-color: #dc3545;
+}
+
+.notification-icon i {
+  font-size: 20px;
+  color: #ffffff;
+}
+
+.notification-item:hover .notification-icon {
+  transform: scale(1.05);
+  transition: transform 0.2s ease;
+}
+
+/* Add smooth transitions for theme switching */
+.main-header,
+.search-section,
+.dropdown-content,
+.mega-menu,
+.notification-dropdown,
+.search-bar,
+.icons i,
+body,
+a {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Update notification icon specific colors */
+[data-theme="light"] .notification-icon.confirmed {
+  background-color: #2d7cff;
+  color: white;
+}
+
+[data-theme="light"] .notification-icon.in-progress {
+  background-color: #ff6b2c;
+  color: white;
+}
+
+[data-theme="light"] .notification-icon.delivered {
+  background-color: #1eb96a;
+  color: white;
+}
+
+[data-theme="light"] .notification-icon.canceled {
+  background-color: #dc3545;
+  color: white;
+}
+
+[data-theme="light"] .notification-icon.pending {
+  background-color: #ffc107;
+  color: white;
+}
+
+/* Update count badge for light theme */
+[data-theme="light"] .count-badge {
+  background-color: var(--accent-color);
+  color: white;
+  box-shadow: 0 0 0 2px var(--primary-bg);
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+/* Count badge hover effects */
+.notification-toggle:hover .count-badge,
+.icon-heart:hover .count-badge,
+.icon-cart:hover .count-badge,
+[data-theme="light"] .notification-toggle:hover .count-badge,
+[data-theme="light"] .icon-heart:hover .count-badge,
+[data-theme="light"] .icon-cart:hover .count-badge {
+  transform: scale(1.1);
+  background-color: var(--accent-color);
+  box-shadow: 0 0 0 2px var(--primary-bg),
+              0 0 10px rgba(234, 17, 53, 0.5);
+}
+
+/* Zero count badge styles */
+.count-badge[data-count="0"],
+[data-theme="light"] .count-badge[data-count="0"] {
+  background-color: var(--text-muted);
+}
+
+/* Update dropdown hover effects for light theme */
+[data-theme="light"] .mega-column a:hover::before {
+  background: linear-gradient(to bottom, #ff1f1f, #ff8080);
+}
+
+[data-theme="light"] .dropbtn::after {
+  background: linear-gradient(90deg, #ff1f1f, #ff8080);
+}
+
+/* Update search bar focus state for light theme */
+[data-theme="light"] .search-bar:focus-within {
+  box-shadow: 0 0 0 2px var(--accent-color),
+              inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Update scrolled header for light theme */
+[data-theme="light"] .main-header.scrolled {
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+/* Update scrolled search section for light theme */
+[data-theme="light"] .search-section.scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Update username highlight for light theme */
+[data-theme="light"] .username-highlight {
+  color: var(--accent-color);
+  text-shadow: none;
+}
+
+/* Update flash messages for light theme */
+[data-theme="light"] .flash-message.success {
+  background: linear-gradient(135deg, rgba(40, 167, 69, 0.95), rgba(32, 201, 151, 0.95));
+  color: white;
+}
+
+[data-theme="light"] .flash-message.error {
+  background: linear-gradient(135deg, rgba(229, 25, 55, 0.95), rgba(255, 45, 85, 0.95));
+  color: white;
+}
+
+/* Update main header elements for light theme */
+[data-theme="light"] .main-header {
+  background-color: var(--secondary-bg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .brand-name {
+  color: var(--text-color);
+}
+
+[data-theme="light"] .nav-links a {
+  color: var(--text-color);
+}
+
+[data-theme="light"] .auth-links a {
+  color: var(--text-color);
+}
+
+/* Update search section elements for light theme */
+[data-theme="light"] .search-section {
+  background-color: var(--primary-bg);
+}
+
+[data-theme="light"] .search-bar {
+  background-color: var(--search-bg);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .search-bar input[type="text"] {
+  color: var(--text-color);
+  background-color: var(--search-bg);
+}
+
+[data-theme="light"] .search-bar input[type="text"]::placeholder {
+  color: #888;
+}
+
+/* Update dropdown elements for light theme */
+[data-theme="light"] .dropbtn {
+  background-color: var(--primary-bg);
+  color: var(--text-color);
+}
+
+[data-theme="light"] .dropdown-content {
+  background-color: var(--dropdown-bg);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .mega-menu {
+  background-color: var(--dropdown-bg);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Update notification dropdown for light theme */
+[data-theme="light"] .notification-dropdown {
+  background-color: var(--secondary-bg);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .notification-item:hover {
+  background-color: var(--hover-bg);
+}
+
+/* Update footer elements for light theme */
+[data-theme="light"] footer {
+  background-color: var(--primary-bg);
+  color: var(--text-muted);
+}
+
+[data-theme="light"] .footer-links a {
+  color: var(--text-color);
+}
+
+[data-theme="light"] .products a {
+  color: var(--text-color);
+}
+
+[data-theme="light"] .categories a {
+  color: var(--text-color);
+}
+
+[data-theme="light"] .comment-text h4 {
+  color: var(--text-color);
+}
+
+/* Update hover states for light theme */
+[data-theme="light"] .nav-links a:hover,
+[data-theme="light"] .auth-links a:hover,
+[data-theme="light"] .left-links a:hover,
+[data-theme="light"] .footer-links a:hover {
+  color: var(--accent-color);
+}
+
+[data-theme="light"] .icons a:hover,
+[data-theme="light"] .social-icons a:hover {
+  transform: translateY(-2px);
+}
+
+[data-theme="light"] .icons a:hover i,
+[data-theme="light"] .social-icons a:hover i {
+  color: var(--accent-color);
+}
+
+.icons a:hover .count-badge,
+[data-theme="light"] .icons a:hover .count-badge {
+  background-color: var(--accent-color);
+  transform: scale(1.1);
+}
+
+/* Contact icon hover effects */
+[data-theme="light"] .contact p:hover .contact-icon i,
+[data-theme="light"] .product-details:hover {
+  transform: translateX(5px);
+  color: var(--accent-color);
+}
+
+[data-theme="light"] .comment:hover {
+  background-color: var(--hover-bg);
+  transform: translateX(5px);
+}
+
+/* Consistent hover effects for both themes */
+.footer-links a,
+.products a,
+.categories a,
+.social-icons a,
+.icons a,
+.left-links a,
+.nav-links a,
+.auth-links a,
+.dropdown-content-new a,
+.contact-icon i,
+.product-details,
+.comment,
+.view-all {
+  transition: all 0.3s ease;
+}
+
+/* Footer hover effects */
+.footer-links a:hover,
+[data-theme="light"] .footer-links a:hover {
+  color: var(--accent-color);
+  transform: translateX(5px);
+}
+
+.products a:hover,
+[data-theme="light"] .products a:hover {
+  color: var(--accent-color);
+  transform: translateX(5px);
+}
+
+.categories a:hover,
+[data-theme="light"] .categories a:hover {
+  color: var(--accent-color);
+  transform: translateX(5px);
+}
+
+/* Icon hover effects */
+.icons a:hover,
+[data-theme="light"] .icons a:hover {
+  transform: translateY(-2px);
+}
+
+.icons a:hover i,
+[data-theme="light"] .icons a:hover i {
+  color: var(--accent-color);
+}
+
+.icons a:hover .count-badge,
+[data-theme="light"] .icons a:hover .count-badge {
+  background-color: var(--accent-color);
+  transform: scale(1.1);
+}
+
+/* Contact icon hover effects */
+[data-theme="light"] .contact p:hover .contact-icon i,
+[data-theme="light"] .product-details:hover {
+  transform: translateX(5px);
+  color: var(--accent-color);
+}
+
+/* Social icons hover effects */
+[data-theme="light"] .social-icons a:hover,
+[data-theme="light"] .social-icons a:hover {
+  transform: translateY(-3px);
+  opacity: 0.8;
+}
+
+/* Navigation hover effects */
+.nav-links a:hover::after,
+[data-theme="light"] .nav-links a:hover::after {
+  width: 100%;
+  background-color: var(--accent-color);
+}
+
+/* Dropdown hover effects */
+.dropdown-content-new a:hover,
+[data-theme="light"] .dropdown-content-new a:hover {
+  background-color: var(--hover-bg);
+  color: var(--accent-color);
+  padding-left: 25px;
+}
+
+.dropdown-content-new a:hover i,
+[data-theme="light"] .dropdown-content-new a:hover i {
+  color: var(--accent-color);
+  transform: translateX(5px);
+}
+
+/* View all button hover effect */
+.view-all:hover,
+[data-theme="light"] .view-all:hover {
+  background-color: var(--accent-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(234, 17, 53, 0.2);
+}
+
+/* Notification icon pulse animation */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.notification-toggle:hover i,
+[data-theme="light"] .notification-toggle:hover i {
+  animation: pulse 1s infinite;
+  color: var(--accent-color);
+}
+
+/* Dropdown styles for both themes */
+.dropbtn,
+[data-theme="light"] .dropbtn {
+  background-color: var(--primary-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.dropbtn:hover,
+[data-theme="light"] .dropbtn:hover {
+  background-color: var(--hover-bg);
+  border-color: var(--accent-color);
+}
+
+.dropbtn i,
+[data-theme="light"] .dropbtn i {
+  color: var(--text-color);
+  transition: transform 0.3s ease;
+}
+
+.dropbtn:hover i,
+[data-theme="light"] .dropbtn:hover i {
+  transform: rotate(180deg);
+  color: var(--accent-color);
+}
+
+/* Dropdown content for both themes */
+.dropdown-content,
+[data-theme="light"] .dropdown-content {
+  background-color: var(--dropdown-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Submenu for both themes */
+.submenu > a,
+[data-theme="light"] .submenu > a {
+  color: var(--text-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.submenu > a:hover,
+[data-theme="light"] .submenu > a:hover {
+  background-color: var(--hover-bg);
+  color: var(--accent-color);
+}
+
+.submenu > a i,
+[data-theme="light"] .submenu > a i {
+  color: var(--text-muted);
+  transition: transform 0.3s ease;
+}
+
+.submenu > a:hover i,
+[data-theme="light"] .submenu > a:hover i {
+  transform: translateX(5px);
+  color: var(--accent-color);
+}
+
+/* Mega menu for both themes */
+.mega-menu,
+[data-theme="light"] .mega-menu {
+  background-color: var(--dropdown-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.mega-column ul,
+[data-theme="light"] .mega-column ul {
+  border-right: 1px solid var(--border-color);
+}
+
+.mega-column:last-child ul,
+[data-theme="light"] .mega-column:last-child ul {
+  border-right: none;
+}
+
+.category-heading,
+[data-theme="light"] .category-heading {
+  color: var(--accent-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.mega-column li a,
+[data-theme="light"] .mega-column li a {
+  color: var(--text-color);
+  transition: all 0.3s ease;
+}
+
+.mega-column li a:hover,
+[data-theme="light"] .mega-column li a:hover {
+  color: var(--accent-color);
+  background-color: var(--hover-bg);
+  padding-left: 25px;
+}
+
+/* Dropdown hover states for both themes */
+.dropdown:hover .dropbtn,
+[data-theme="light"] .dropdown:hover .dropbtn {
+  background-color: var(--hover-bg);
+  border-color: var(--accent-color);
+}
+
+.submenu:hover > a,
+[data-theme="light"] .submenu:hover > a {
+  background-color: var(--hover-bg);
+  color: var(--accent-color);
+}
+
+/* Animation for both themes */
+.dropdown-content,
+.mega-menu,
+[data-theme="light"] .dropdown-content,
+[data-theme="light"] .mega-menu {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Comment hover effects for both themes */
+.comment,
+[data-theme="light"] .comment {
+    transition: all 0.3s ease;
+}
+
+.comment:hover,
+[data-theme="light"] .comment:hover {
+    background-color: var(--hover-bg);
+    transform: translateX(5px);
+}
+
+.comment-text h4,
+[data-theme="light"] .comment-text h4 {
+    transition: color 0.3s ease;
+}
+
+.comment:hover .comment-text h4,
+[data-theme="light"] .comment:hover .comment-text h4 {
+    color: var(--accent-color);
+}
+
+.comment img,
+[data-theme="light"] .comment img {
+    transition: transform 0.3s ease;
+}
+
+.comment:hover img,
+[data-theme="light"] .comment:hover img {
+    transform: scale(1.05);
+}
+
+.comment-time,
+[data-theme="light"] .comment-time {
+    transition: color 0.3s ease;
+}
+
+.comment:hover .comment-time,
+[data-theme="light"] .comment:hover .comment-time {
+    color: var(--accent-color);
+}
+
+.comment-message,
+[data-theme="light"] .comment-message {
+    transition: color 0.3s ease;
+}
+
+.comment:hover .comment-message,
+[data-theme="light"] .comment:hover .comment-message {
+    color: var(--text-color);
+}
+
+/* Footer section headings for both themes */
+.products h2,
+.contact h2,
+.categories h2,
+.comments h2,
+[data-theme="light"] .products h2,
+[data-theme="light"] .contact h2,
+[data-theme="light"] .categories h2,
+[data-theme="light"] .comments h2 {
+    color: var(--text-color);
+    transition: color 0.3s ease;
+    font-size: 20px;
+}
+
+/* Product section styles for both themes */
+.product-details,
+[data-theme="light"] .product-details {
+    background-color: var(--primary-bg);
+    transition: all 0.3s ease;
+}
+
+.product-details span,
+[data-theme="light"] .product-details span {
+    color: var(--text-color);
+}
+
+.product-details .price,
+[data-theme="light"] .product-details .price {
+    color: var(--accent-color);
+}
+
+/* Keep In Touch section styles for both themes */
+.contact p,
+[data-theme="light"] .contact p {
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+}
+
+.contact-icon,
+[data-theme="light"] .contact-icon {
+    color: var(--accent-color);
+}
+
+.contact p:hover,
+[data-theme="light"] .contact p:hover {
+    color: var(--text-color);
+}
+
+.contact p:hover .contact-icon,
+[data-theme="light"] .contact p:hover .contact-icon {
+    transform: translateX(5px);
+    color: var(--accent-color);
+}
+
+/* Social icons in footer for both themes */
+.social-icons img,
+[data-theme="light"] .social-icons img {
+    opacity: 0.8;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover img,
+[data-theme="light"] .social-icons a:hover img {
+    opacity: 1;
+    transform: translateY(-3px);
+}
+
+/* Product details hover effects for both themes */
+.product-details,
+[data-theme="light"] .product-details {
+    transition: all 0.3s ease;
+}
+
+.product-details:hover,
+[data-theme="light"] .product-details:hover {
+    transform: translateY(-3px);
+}
+
+.product-details:hover span,
+[data-theme="light"] .product-details:hover span {
+    color: var(--accent-color);
+}
+
+/* Contact icon hover effects for both themes */
+.contact p,
+[data-theme="light"] .contact p {
+    transition: all 0.3s ease;
+}
+
+.contact p:hover,
+[data-theme="light"] .contact p:hover {
+    color: var(--text-color);
+}
+
+.contact p:hover .contact-icon,
+[data-theme="light"] .contact p:hover .contact-icon {
+    transform: translateX(5px);
+    color: var(--accent-color);
+}
+
+/* Social icons hover effects for both themes */
+.social-icons a,
+[data-theme="light"] .social-icons a {
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover,
+[data-theme="light"] .social-icons a:hover {
+    transform: translateY(-3px);
+}
+
+.social-icons img,
+[data-theme="light"] .social-icons img {
+    transition: opacity 0.3s ease;
+}
+
+.social-icons a:hover img,
+[data-theme="light"] .social-icons a:hover img {
+    opacity: 1;
+}
+
+/* Icon and badge styles for both themes */
+.notification-toggle i,
+.icon-heart i,
+.icon-cart i,
+[data-theme="light"] .notification-toggle i,
+[data-theme="light"] .icon-heart i,
+[data-theme="light"] .icon-cart i {
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+.count-badge,
+[data-theme="light"] .count-badge {
+    background-color: var(--accent-color);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+/* Hover effects for icons and badges */
+.notification-toggle:hover i,
+.icon-heart:hover i,
+.icon-cart:hover i,
+[data-theme="light"] .notification-toggle:hover i,
+[data-theme="light"] .icon-heart:hover i,
+[data-theme="light"] .icon-cart:hover i {
+    color: var(--accent-color);
+    transform: scale(1.1);
+}
+
+.notification-toggle:hover .count-badge,
+.icon-heart:hover .count-badge,
+.icon-cart:hover .count-badge,
+[data-theme="light"] .notification-toggle:hover .count-badge,
+[data-theme="light"] .icon-heart:hover .count-badge,
+[data-theme="light"] .icon-cart:hover .count-badge {
+    transform: scale(1.1);
+    background-color: var(--accent-color);
+}
+
+.comment-text {
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+.comment-text:hover {
+    text-decoration: none;
+}
+
+/* If the text is inside a link */
+.comment a {
+    text-decoration: none;
+}
+
+.comment a:hover {
+    text-decoration: none;
+}
+
+/* Messages Feature Styles */
+.messages-wrapper {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+}
+
+/* Messages Toggle Button */
+.messages-toggle {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.messages-toggle:hover {
+  transform: translateY(-2px);
+  background: var(--button-hover);
+}
+
+/* Messages Popup Container */
+.messages-popup {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 800px;
+  height: 600px;
+  background: var(--primary-bg);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Messages Header */
+.messages-header {
+  padding: 15px 20px;
+  background: var(--accent-color);
+  color: white;
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.messages-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.close-messages {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.close-messages:hover {
+  opacity: 1;
+}
+
+/* Messages Content Layout */
+.messages-content {
+  flex: 1;
+  overflow: hidden;
+}
+
+.messages-container {
+  display: flex;
+  height: 100%;
+  background: var(--primary-bg);
+}
+
+/* Message List (Left Side) */
+.message-list {
+  width: 280px;
+  border-right: 1px solid var(--border-color);
+  overflow-y: auto;
+  background: var(--secondary-bg);
+}
+
+.message-item {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.message-item:hover {
+  background: var(--hover-bg);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.message-details {
+  flex: 1;
+}
+
+.sender {
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.preview {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Chat Area (Right Side) */
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chat-header {
+  padding: 15px 20px;
+  background: var(--secondary-bg);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.chat-user-name {
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+/* Messages History */
+.messages-history {
+  flex: 1;
+  padding: 20px;
+  height: 120%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Message Bubbles */
+.message-bubble {
+  max-width: 70%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  margin: 4px 0;
+  line-height: 1.4;
+  position: relative;
+}
+
+.message-sent {
+  background: var(--accent-color);
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.message-received {
+  background: var(--secondary-bg);
+  color: var(--text-color);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.message-time {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 4px;
+  text-align: right;
+}
+
+/* Input Area */
+.messages-footer {
+  padding: 15px 20px;
+  background: var(--secondary-bg);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.message-input {
+  flex: 1;
+  padding: 12px 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  background: var(--primary-bg);
+  color: var(--text-color);
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.message-input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px rgba(234, 17, 53, 0.1);
+  outline: none;
+}
+
+.send-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.send-button:hover {
+  transform: scale(1.05);
+  background: var(--button-hover);
+}
+
+/* Custom Scrollbar */
+.message-list::-webkit-scrollbar,
+.messages-history::-webkit-scrollbar {
+  width: 6px;
+}
+
+.message-list::-webkit-scrollbar-track,
+.messages-history::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.message-list::-webkit-scrollbar-thumb,
+.messages-history::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.3);
+  border-radius: 3px;
+}
+
+.message-list::-webkit-scrollbar-thumb:hover,
+.messages-history::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.5);
+}
+
+/* No Messages State */
+.no-messages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 20px;
+}
+
+.no-messages img {
+  width: 120px;
+  margin-bottom: 20px;
+  opacity: 0.7;
+}
+
+.no-messages p {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-color);
+}
+
+.no-messages span {
+  font-size: 13px;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .messages-popup {
+      width: 90vw;
+      height: 80vh;
+      bottom: 100px;
+  }
+}
+
+/* LeanTech - Copy/LeanTech/static/css/base.css */
+
+/* Chat area styles */
+.chat-area {
+    position: relative;
+    height: 400px; /* Adjust height as needed */
+    overflow: hidden; /* Hide default scrollbar */
+}
+
+/* Messages history */
+.messages-history {
+    height: 100%;
+    overflow-y: auto; /* Enable vertical scrolling */
+    padding: 10px; /* Padding for messages */
+}
+
+/* Custom scrollbar styles */
+.messages-history::-webkit-scrollbar {
+    width: 8px; /* Width of the scrollbar */
+}
+
+.messages-history::-webkit-scrollbar-track {
+    background: #2f3542; /* Background of the scrollbar track */
+}
+
+.messages-history::-webkit-scrollbar-thumb {
+    background: #EA1135; /* Color of the scrollbar thumb */
+    border-radius: 10px; /* Rounded corners */
+}
+
+.messages-history::-webkit-scrollbar-thumb:hover {
+    background: #c50e2d; /* Darker color on hover */
+}
+
+/* No messages styles */
+.no-messages {
+    text-align: center; /* Center the no messages text */
+    color: #ccc; /* Light color for no messages text */
+}
+
+/* Chat header styles */
+.chat-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px; /* Space below header */
+}
+
+.chat-avatar {
+    width: 40px; /* Avatar size */
+    height: 40px; /* Avatar size */
+    border-radius: 50%; /* Circular avatar */
+    margin-right: 10px; /* Space between avatar and name */
+}
+
+.chat-user-name {
+    font-weight: bold; /* Bold user name */
+    color: #fff; /* User name color */
+}
+
+/* Add these to your existing notification styles */
+
+.notification.seller_registration_approve {
+    border-left: 4px solid #4CAF50;
+}
+
+.notification.seller_registration_approve i {
+    color: #4CAF50;
+}
+
+.notification.seller_registration_reject {
+    border-left: 4px solid #f44336;
+}
+
+.notification.seller_registration_reject i {
+    color: #f44336;
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lone Tech</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/billing.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="{{ url_for('static', filename='js/cities.js')}}"></script>
+    <script src="{{ url_for('static', filename='js/checkbox.js')}}"></script>
+
+    <script>
+        // Pass saved address data as a global variable
+        const savedAddressData = {
+            first_name: "{{ saved_address.first_name if saved_address else '' }}",
+            last_name: "{{ saved_address.last_name if saved_address else '' }}",
+            province: "{{ saved_address.province if saved_address else '' }}",
+            city: "{{ saved_address.city if saved_address else '' }}",
+            postcode: "{{ saved_address.postcode if saved_address else '' }}",
+            barangay: "{{ saved_address.barangay if saved_address else '' }}",
+            street: "{{ saved_address.street if saved_address else '' }}",
+            phone: "{{ saved_address.phone if saved_address else '' }}",
+            email: "{{ saved_address.email if saved_address else '' }}"
+        };
+    </script>
+</head>
+<body>
+
+    <div class="breadcrumb-container">
+        <h1>Checkout</h1> 
+    </div> 
+
+    <div class="form-container">
+        <form class="billing-form" action="{{ url_for('views.place_order') }}" method="POST">
+            <h2>Billing Details</h2>
+
+            {% if saved_address %}
+            <div class="saved-address-option">
+                <input type="checkbox" id="use_saved_address" name="use_saved_address">
+                <label for="use_saved_address">Use saved billing address</label>
+                
+                <div class="saved-address-details" style="display: none;">
+                    <p>{{ saved_address.first_name }} {{ saved_address.last_name }}</p>
+                    <p>{{ saved_address.street }}</p>
+                    <p>{{ saved_address.barangay }}, {{ saved_address.city }}</p>
+                    <p>{{ saved_address.province }}, {{ saved_address.postcode }}</p>
+                    <p>{{ saved_address.phone }}</p>
+                    <p>{{ saved_address.email }}</p>
+                </div>
+            </div>
+            {% endif %}
+        
+            <label for="first-name">First Name </label>
+            <input type="text" id="first-name" name="first_name" required>
+
+            <label for="last-name">Last Name </label>
+            <input type="text" id="last-name" name="last_name" required>
+
+            <label for="province">Province *</label>
+            <select id="province" name="province" required onchange="fetchCities()">
+                <option value="">Please select an option.....</option>
+            </select>
+            
+            <label for="city">City / Municipality *</label>
+            <select id="city" name="city" required onchange="fetchBarangays()">
+                <option value="">Please select an option.....</option>
+            </select>
+            
+            <label for="postcode">Postcode / ZIP *</label>
+            <input type="text" id="postcode" name="postcode" required>
+
+            <label for="barangay">Barangay *</label>
+            <select id="barangay" name="barangay" required>
+                <option value="">Please select an option.....</option>
+            </select>
+            
+            <label for="street">Street *</label>
+            <input type="text" id="street" name="street" required>
+
+            <label for="phone">Phone *</label>
+            <input type="tel" id="phone" name="phone" required>
+
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required>
+            <div class="save-address-option">
+                <input type="checkbox" id="save_address" name="save_address">
+                <label for="save_address">Save this address for future orders</label>
+            </div>
+        
+    <br>
+    </div>
+
+    <div class="outer-container">
+        <div class="nav-buttons">
+        <a href="{{ url_for('views.shopcart') }}"class="back-bbtn">
+            <i class="fas fa-arrow-left"></i> Back 
+        </a>
+        </div>
+
+            <h2>Your Order</h2>
+            <div class="order-wrapper">
+                <div class="your-order-container">
+                    <div class="order-items">
+                        {% for item in cart_items %}
+                        <p>{{ item['product_name'] }} × {{ item['quantity'] }}<span class="item-price">${{ item['current_price'] * item['quantity'] }}</span></p>
+                        {% endfor %}
+                    </div>
+                    <hr>
+                    <div class="order-summary">
+                        <p>Subtotal<span>${{ total_price }}</span></p>
+                        <hr>
+                        <p>Shipping<span>Free Shipping</span></p>
+                        <hr>
+                        <p class="total-amount">TOTAL<span class="total-price">${{ total_price }}</span></p>
+                    </div>
+                    <hr>
+                    <div class="payment-method">
+                        <div class="payment-options">
+                            <div class="radio-option">
+                                <input type="radio" id="bank" name="payment_method" value="Direct Bank Transfer">
+                                <label for="bank">Direct Bank Transfer</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="check" name="payment_method" value="Check Payments">
+                                <label for="check">Check Payments</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="cod" name="payment_method" value="Cash on Delivery">
+                                <label for="cod">Cash on Delivery</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="paypal" name="payment_method" value="PayPal">
+                                <label for="paypal">PayPal</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="terms">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">I've read and accept the <a href="#">terms & conditions</a> *</label>
+            </div>
+
+            <button type="submit" class="place-order-btn">
+                PLACE ORDER <i class="fas fa-arrow-right"></i>
+            </button>
+        </form>
+    </div>
+
+    <script>
+        (function () {
+            const theme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+ <script src="{{ url_for('static', filename='js/theme.js')}}"></script>
+</body>
+</html>

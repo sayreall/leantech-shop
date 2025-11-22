@@ -1,0 +1,919 @@
+/* Home layout */
+.home-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5px;
+}
+
+.carousel-wrapper {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  max-height: 500px;
+  top: 40px;
+  max-width: 1500px;
+  margin: 40px auto;  
+  overflow: hidden;
+  border-radius: 0px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.slide-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide {
+  min-width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.clone {
+  min-width: 100%;
+  height: 100%;
+}
+
+.slide::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(to top, rgba(0,0,0,0.2), transparent);
+  pointer-events: none;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  
+}
+
+.slide.active img {
+  transform: scale(1.05);
+}
+
+.nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 38px;
+  background-color: rgba(0,0,0,0.8);
+  border-radius: 5%;
+  cursor: pointer;
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  opacity: 0;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.carousel-wrapper:hover .nav-button {
+  opacity: 1;
+}
+
+.nav-button:hover {
+  background-color: rgba(21, 19, 19, 0.8);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.nav-button:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.prev-button {
+  left: 20px;
+  padding-right: 3px;
+}
+
+.next-button {
+  right: 20px;
+  padding-left: 3px;
+}
+
+.dots-container {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  z-index: 1;
+  padding: 8px 16px;
+  background: transparent;
+}
+
+.dot {
+  width: 50px;
+  height: 3px;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  position: relative;
+  overflow: hidden; /* Contains the loading bar */
+}
+
+.dot:hover {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.dot.active {
+  transform: none;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Sliding line animation */
+.dot.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  animation: slideIn 5s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: left center;
+}
+
+/* Loading animation */
+.dot.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  background: #fff;
+  animation: loading 5s linear;
+  transform-origin: left;
+}
+
+@keyframes slideIn {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes loading {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* Optional: Add responsive design */
+@media (max-width: 768px) {
+  .carousel-wrapper {
+      margin: 15px auto;
+      border-radius: 8px;
+  }
+
+  .slide-container {
+      height: 300px;
+  }
+
+  .nav-button {
+      width: 40px;
+      height: 40px;
+      font-size: 18px;
+  }
+
+  .dots-container {
+      bottom: 15px;
+      padding: 6px 12px;
+  }
+
+  .dot {
+      width: 8px;
+      height: 8px;
+  }
+}
+
+/* Container that holds all the slider items */
+.slider-container {
+display: flex;
+overflow: hidden;
+width: 100%; /* Ensure it takes up the full width */
+position: relative;
+}
+
+/* Each slider item (i.e., each background image) */
+.slider-item {
+min-width: 100%; /* Ensure each slide takes up 100% of the container width */
+transition: transform 0.5s ease-in-out; /* Smooth transition when sliding */
+}
+
+/* Image inside the slider-item */
+.slider-item img {
+width: 100%;
+height: auto;
+}
+
+/* Benefits Section Styling */
+.benefits-section {
+  background-color: #E51937;
+  color: #fff;
+  display: flex;
+  position: relative;
+  top: 50px;
+  justify-content: space-between;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.benefit-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Vertically aligns the image and text */
+  justify-content: flex-start; /* Aligns items to the left */
+  margin-bottom: 20px; /* Adds some space between items */
+}
+
+.benefit-item img {
+  width: 30px; /* Make the image smaller */
+  height: auto;
+  
+}
+
+.benefit-item p {
+  
+  margin: 0;
+  color: #fff;
+}
+.benefit-item p:first-of-type {
+  margin-top: 10px;
+}
+
+.benefit-item p:last-of-type {
+  margin-top: auto; /* Pushes the Lorem Ipsum to the bottom */
+  font-size: 12px; /* Optional: Adjust the font size */
+  text-align: center;
+  color: #fff;
+}
+
+.benefit-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/* Extra styling for icons */
+.fas {
+  margin-left: 5px;
+}
+
+.view-now .fas, 
+.view-now .icon {
+  width: 16px; /* Adjust as needed */
+  height: 16px; /* For image icons */
+  margin-left: 5px; /* Adds space between text and icon */
+  vertical-align: middle; /* Ensures vertical alignment */
+}
+
+/* Previous button styling */
+.prev1, .next1 {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  padding: 16px;
+  margin-top: -22px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.6s ease;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+}
+
+/* Next button (right) */
+.next1 {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+/* Previous button (left) */
+.prev1 {
+  left: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+/* Hover effect for navigation buttons */
+.prev1:hover, .next1:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+
+/* For the slideshow images */
+.slideshow-container img {
+  width: 100%;
+  display: none;
+}
+
+
+
+
+.fade {
+  animation: fade 1.5s ease-in-out;
+}
+
+/* Shop Style */
+  /* Tabs Navigation */
+
+  #best-products{
+    padding: 50px;
+  }
+  .shop-section {
+    margin-top: 100px;
+   
+  }
+  
+  .tabs {
+    list-style-type: none;
+    padding: 0;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    position: relative; /* To position the hover effect */
+}
+.tabs li {
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: color 0.3s;
+    position: relative; /* For positioning pseudo-element */
+}
+
+.tabs li.active {
+    color: #E51937; /* Active tab text color */
+}
+
+.tabs li:hover {
+    color: #E51937; /* Change text color on hover */
+}
+
+.tabs li::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px; /* Height of the hover line */
+    background: #E51937; /* Color of the hover line */
+    bottom: 0; /* Position it at the bottom of the tab */
+    left: 0;
+    transform: scaleX(0); /* Initially hide it */
+    transition: transform 0.3s ease; /* Animation for the hover line */
+}
+
+.tabs li:hover::after, .tabs li.active::after {
+    transform: scaleX(1); /* Show the line on hover and for active tab */
+}
+
+/* Show line on hover */
+.tabs li:hover::after {
+    transform: scaleX(1); /* Show the line on hover */
+}
+
+/* Tab content styles */
+.tab-content {
+    display: none; /* Hide all content by default */
+}
+.tab-content.active {
+    display: block; /* Show active content */
+}
+
+.carousel-container {
+  position: relative;
+  padding: 0px;
+  width: 100%; /* Full width of the parent */
+  max-width: 1080px; /* Limit the total width */
+  margin: auto; /* Center the container */
+  overflow: hidden; /* Hides the sides when sliding */
+  aspect-ratio: 21 / 9; /* Set the aspect ratio (adjust as needed) */
+  z-index: 1;
+  
+}
+
+.product-carousel {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  position: absolute; /* Fill the square */
+  width: 200px; /* Allow the carousel to expand based on the number of slides */
+}
+
+.product-container.active {
+    display: block; /* Show the active container */
+}
+
+.product-container {
+  display: none; /* Hide all by default */
+}
+
+.product-card {
+  background-color: #2d2d3b;
+  border-radius: 10px;
+  width: 250px; /* Fixed width for each card */
+  height: 250px; /* Fixed height for square */
+  flex-shrink: 0; /* Prevents shrinking */
+  margin-right: 20px; /* Space between cards */
+  position: relative; /* Needed for positioning child elements */
+  transition: transform 0.3s ease-in-out;
+}
+
+.product-image {
+  position: relative; /* Needed for positioning actions */
+  width: 100%; /* Full width of the card */
+  height: 100%; /* Full height of the card */
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%; /* Ensures the image fills the card */
+  object-fit: cover; /* Ensures the image fits well */
+}
+
+
+.product-actions {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 1;
+  width: 90%;
+  justify-content: center;
+}
+
+.product-actions button,
+.product-actions .add-to-cart,
+.product-actions .quick-view,
+.product-actions .wishlist-btn,
+.product-actions .out-of-stock {
+  background-color: rgba(255, 71, 71, 0.7);
+  border: none;
+  color: white;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 6px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  width: 70px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.product-actions button i,
+.product-actions .add-to-cart i,
+.product-actions .quick-view i,
+.product-actions .wishlist-btn i {
+  margin-right: 5px;
+  font-size: 14px;
+}
+
+.product-actions button:hover,
+.product-actions .add-to-cart:hover,
+.product-actions .quick-view:hover,
+.product-actions .wishlist-btn:hover {
+  background-color: rgba(255, 50, 50, 0.9);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+}
+
+.product-actions .out-of-stock {
+  background-color: rgba(128, 128, 128, 0.7);
+  cursor: not-allowed;
+}
+
+.product-actions .out-of-stock:hover {
+  transform: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.product-info {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.rating {
+  margin-bottom: 10px;
+  
+}
+
+.rating .star {
+  background: none;
+  border: none;
+  color: gold;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+
+.category {
+  color: #999;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.description {
+  font-size: 14px;
+  color: white;
+  line-height: 1.5;
+}
+
+.shop-button {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.shop-button a {
+  background-color: #E51937;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.prev, .next {
+  position: absolute;
+  top: 120px; /* Center vertically */
+  transform: translateY(-50%); /* Center alignment */
+  background-color: transparent;
+  color: white;
+  border: none;
+  padding: 10px; /* Padding for better click area */
+  cursor: pointer;
+  z-index: 1; /* Ensure buttons are above the carousel */
+  border-radius: 5px; /* Rounded corners for buttons */
+}
+
+.prev {
+  left:0 ; /* Position on the left */
+}
+
+.next {
+  right: 20px; /* Position on the right */
+}
+
+.prev, .next {
+  z-index: 1; /* Increase to a high value for testing */
+}
+
+
+/* Optional: Add hover effect for buttons */
+.prev:hover, .next:hover {
+  background-color: rgba(0, 0, 0, 0.7); /* Darker background on hover */
+}
+
+.prev:hover{
+  transition: transform 1.3s ease-in-out;
+}
+
+.rating {
+  user-select: none;
+}
+.star {
+  font-size: 3rem;
+  color: #ff9800;
+  background-color: unset;
+  border: none;
+  text-align: center;
+}
+.star:hover {
+  cursor: pointer;
+}
+
+h2 {
+  color: #fff;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 28px;
+}
+
+
+.category-grid {
+  
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 columns */
+  gap: 20px; /* Space between items */
+  width: 80%; /* Adjust the width of the grid */
+  margin-top: 100px;
+  margin-left: 10%;
+  justify-items: center; /* Ensure the items are centered in the grid */
+}
+
+.category-item {
+  background-color: #3A3F47; /* Dark gray background */
+  text-align: center;
+  padding: 20px; /* Reduced padding to fit image */
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  transition: background 0.3s ease;
+  overflow: hidden; /* Ensure content doesn't overflow */
+  width: 200px; /* Ensure consistent width */
+  height: 250px; /* Set a fixed height for the category item */
+}
+
+.category-item img {
+  width: 100%;
+  height: 150px; /* Set image height */
+  object-fit: cover; /* Ensure images fit nicely */
+  border-radius: 6px;
+  margin-bottom: 10px; /* Space between image and text */
+}
+
+.category-item span {
+  display: block;
+  margin-top: 10px;
+  color: white;
+  text-decoration: none;
+}
+
+.category-grid a {
+  text-decoration: none;
+}
+
+/* Hover effect similar to the selected item */
+.category-item:hover {
+  background: linear-gradient(to top, #D32F2F, #3A3F47); /* Gradient on hover */
+  color: white; /* Ensure the text remains white */
+}
+
+.category-item.selected {
+  background: linear-gradient(to top, #D32F2F, #3A3F47); /* Gradient for selected item */
+}
+
+.shopping-button {
+  width: 100%;
+  text-align: center; /* Center align the button */
+  display: flex;
+  justify-content: center; /* Center the button horizontally */
+  margin-top: 20px; /* Add some space above the button */
+}
+
+.shopping-button button {
+  background-color: #E51937; /* Red background */
+  color: white;
+  border: none;
+  padding: 15px 485px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+  transition: background-color 0.3s ease;
+}
+
+.shopping-button button i {
+  margin-right: 10px;
+}
+
+.shopping-button button:hover {
+  background-color: #C1272D; /* Darker red on hover */
+}
+
+/* Light mode adaptations */
+[data-theme="light"] .product-card {
+    background-color: var(--primary-bg);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .product-actions button {
+    background-color: var(--accent-color);
+}
+
+[data-theme="light"] .product-actions button:hover {
+    background-color: var(--hover-bg);
+}
+
+[data-theme="light"] .description {
+    color: var(--text-color);
+}
+
+[data-theme="light"] .category {
+    color: var(--text-muted);
+}
+
+[data-theme="light"] h2 {
+    color: var(--text-color);
+}
+
+[data-theme="light"] .tabs li {
+    color: var(--text-color);
+}
+
+[data-theme="light"] .category-item {
+    background-color: var(--primary-bg);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .category-item span {
+    color: var(--text-color);
+}
+
+[data-theme="light"] .category-item:hover {
+    background: linear-gradient(to top, var(--accent-color), var(--primary-bg));
+}
+
+[data-theme="light"] .category-item.selected {
+    background: linear-gradient(to top, var(--accent-color), var(--primary-bg));
+}
+
+/* Benefits section light mode */
+[data-theme="light"] .benefits-section {
+    background-color: var(--accent-color);
+}
+
+[data-theme="light"] .benefit-item p {
+    color: white;
+}
+
+/* Navigation buttons light mode */
+[data-theme="light"] .nav-button {
+    background-color: rgba(255, 255, 255, 0.8);
+    color: var(--text-color);
+}
+
+[data-theme="light"] .nav-button:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Carousel dots light mode */
+[data-theme="light"] .dot {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="light"] .dot:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] .dot.active::after {
+    background-color: var(--accent-color);
+}
+
+/* Shop button light mode */
+[data-theme="light"] .shop-button a,
+[data-theme="light"] .shopping-button button {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+[data-theme="light"] .shop-button a:hover,
+[data-theme="light"] .shopping-button button:hover {
+    background-color: #C1272D;
+}
+
+/* Carousel navigation light mode */
+[data-theme="light"] .prev,
+[data-theme="light"] .next {
+    color: var(--text-color);
+}
+
+[data-theme="light"] .prev:hover,
+[data-theme="light"] .next:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Product tabs light mode */
+[data-theme="light"] .tabs li {
+    color: var(--text-color);
+    border-bottom: 2px solid transparent;
+}
+
+[data-theme="light"] .tabs li:hover,
+[data-theme="light"] .tabs li.active {
+    color: var(--accent-color);
+    border-bottom-color: var(--accent-color);
+}
+
+/* Rating stars light mode */
+[data-theme="light"] .rating .star {
+    color: #ffd700;
+}
+
+/* Product info light mode */
+[data-theme="light"] .product-info {
+    background-color: var(--primary-bg);
+    padding: 15px;
+    border-radius: 0 0 10px 10px;
+}
+
+/* Benefit description light mode */
+[data-theme="light"] .benefit-description {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Shopping button icon light mode */
+[data-theme="light"] .shopping-button button i {
+    color: white;
+}
+
+/* Consistent hover effects for both themes */
+.product-card,
+[data-theme="light"] .product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover,
+[data-theme="light"] .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Product actions hover effects */
+.product-actions button,
+[data-theme="light"] .product-actions button {
+    transition: all 0.3s ease;
+}
+
+.product-actions button:hover,
+[data-theme="light"] .product-actions button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Category items hover effects */
+.category-item,
+[data-theme="light"] .category-item {
+    transition: all 0.3s ease;
+}
+
+.category-item:hover,
+[data-theme="light"] .category-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Shop button hover effects */
+.shop-button a,
+.shopping-button button,
+[data-theme="light"] .shop-button a,
+[data-theme="light"] .shopping-button button {
+    transition: all 0.3s ease;
+}
+
+.shop-button a:hover,
+.shopping-button button:hover,
+[data-theme="light"] .shop-button a:hover,
+[data-theme="light"] .shopping-button button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(229, 25, 55, 0.3);
+}
+
+/* Tab hover effects */
+.tabs li,
+[data-theme="light"] .tabs li {
+    transition: all 0.3s ease;
+}
+
+.tabs li:hover,
+[data-theme="light"] .tabs li:hover {
+    color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+/* Navigation buttons hover effects */
+.nav-button,
+[data-theme="light"] .nav-button,
+.prev,
+.next,
+[data-theme="light"] .prev,
+[data-theme="light"] .next {
+    transition: all 0.3s ease;
+}
+
+.nav-button:hover,
+[data-theme="light"] .nav-button:hover,
+.prev:hover,
+.next:hover,
+[data-theme="light"] .prev:hover,
+[data-theme="light"] .next:hover {
+    transform: scale(1.1);
+}
+

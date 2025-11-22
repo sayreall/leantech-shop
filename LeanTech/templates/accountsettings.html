@@ -1,0 +1,869 @@
+{% extends 'base.html' %}
+
+{% block title %} My Account {% endblock %}
+
+{% block body %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for ('static', filename='css/acoountsettings.css')}}">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="{{ url_for('static', filename='js/cities.js')}}"></script>
+    <script src="{{ url_for('static', filename='js/password-strength.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/notifications.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/password-validation.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/order-history.js')}}"></script>
+    <script src="{{ url_for('static', filename='js/seller-registration.js')}}"></script>
+    <script src="https://unpkg.com/@popperjs/core@2"></script>
+
+</head>
+<body>
+    <div class="header">
+        <div class="user-options">
+            <h1>My Account</h1>
+        </div>
+    </div>
+
+    <div class="dashboard-container">
+        <div class="dashboard-sidebar">
+            <ul>
+                <li class="tab-link {% if active_tab == 'account-details' %}active{% endif %}">
+                    <a href="{{ url_for('views.account_details') }}">
+                        <i class="fas fa-user"></i> Account Details
+                    </a>
+                </li>
+                <li class="tab-link {% if active_tab == 'billing-address' %}active{% endif %}">
+                    <a href="{{ url_for('views.billing_address') }}">
+                        <i class="fas fa-map-marker-alt"></i> Billing Address
+                    </a>
+                </li>
+                <li class="tab-link {% if active_tab == 'order-history' %}active{% endif %}">
+                    <a href="{{ url_for('views.order_history') }}">
+                        <i class="fas fa-history"></i> Order History
+                    </a>
+                </li>
+                <li class="tab-link {% if active_tab == 'become-seller' %}active{% endif %}">
+                    <a href="{{ url_for('views.become_seller') }}">
+                        <i class="fas fa-store"></i> Become a Seller
+                    </a>
+                </li>
+                <div class="logout-footer">
+                    <li class="logout">
+                        <a href="{{ url_for('auth.logout') }}">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </li>
+                </div>
+            </ul>
+        </div>
+
+        <div class="dashboard-content">
+            <!-- Account Details Tab -->
+            <div id="account-details" class="tab-content {% if active_tab == 'account-details' %}active{% endif %}">
+                 <div class="profile-container">
+                    <div class="page-title">
+                        
+                    </div>
+                
+                    <form method="POST" action="{{ url_for('views.account_details') }}">
+                        <div class="main-content">
+                            <div class="details-section">
+                                <div class="form-group">
+                                    <label class="form-label" for="userName">Username</label>
+                                    <input class="form-input" type="text" id="userNameNew" name="userName" value="{{ current_user.username }}" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="email">Email address</label>
+                                    <input class="form-input" type="email" id="emailNew" name="email" value="{{ current_user.email }}" readonly>
+                                </div>
+                            </div>
+                
+                            <div class="password-section">
+                                <h2>PASSWORD CHANGE</h2>
+                                <form id="passwordChangeForm">
+                                    <div class="form-group">
+                                        <label class="form-label" for="currentPassword">Current password <span class="required">*</span></label>
+                                        <input class="form-input" type="password" id="currentPasswordNew" name="currentPassword" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="newPassword">New Password <span class="required">*</span></label>
+                                        <input class="form-input" type="password" id="newPasswordNew" name="newPassword" required onkeyup="checkPasswordStrength(this.value)">
+                                        <div class="password-strength-meter">
+                                            <div class="strength-bar"></div>
+                                        </div>
+                                        <span class="password-strength-text"></span>
+                                        <div class="password-requirements">
+                                            <p>Password must contain:</p>
+                                            <ul>
+                                                <li id="length">At least 8 characters</li>
+                                                <li id="uppercase">At least one uppercase letter</li>
+                                                <li id="lowercase">At least one lowercase letter</li>
+                                                <li id="number">At least one number</li>
+                                                <li id="special">At least one special character</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="confirmPassword">Confirm new password <span class="required">*</span></label>
+                                        <input class="form-input" type="password" id="confirmPasswordNew" name="confirmPassword" required onkeyup="checkPasswordMatch()">
+                                        <span class="password-match-text"></span>
+                                    </div>
+                                    <button type="submit" class="save-button">Change Password</button>
+                                </form>
+                            </div>
+                
+                            <button type="submit11" class="save-button">SAVE CHANGES</button>
+                        </div>
+                    
+                
+                
+            
+                        <div class="profile-image">
+                            <div class="page-title-text">
+                                Update Profile
+                                <span class="subtitle">profile of at least 300x300</span>
+                            </div>
+                            <div class="profile-image-circle" id="profileImageCircle" style="background-image: url('{{ url_for('static', filename='uploads/profile_image/' + (profile_image or '')) or ('https://ui-avatars.com/api/?name=' ~ current_user.username) }}')">
+                            </div>
+                            <div class="edit-button" onclick="document.getElementById('fileUpload').click();">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                </svg>
+                            </div>
+                            <form method="POST" action="{{ url_for('views.upload_profile_image') }}" enctype="multipart/form-data">
+                                <input type="file" id="fileUpload" name="file" accept="image/*" style="display: none;" onchange="this.form.submit()">
+                            </form>
+                            <div id="notification" style="display: none; color: green; margin-top: 10px;">Profile image updated</div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Billing Address Tab -->
+            <div id="billing-address" class="tab-content {% if active_tab == 'billing-address' %}active{% endif %}">
+                <h2>Billing Address</h2>
+                <p class="description">The following address will be used on the billing page by default.</p>
+            
+                <div class="address-section">
+                    <!-- Billing Address Section -->
+                    <div class="address-container">
+                        <div class="edit-section" id="billing-edit">
+                            <div class="addr-wrapper">
+                                <form class="addr-form" action="{{ url_for('views.update_billing_address') }}" method="POST">
+                                    <div class="addr-field">
+                                        <label class="addr-label addr-required">Email Address</label>
+                                        <input type="email" name="email" class="addr-input" required value="{{ billing_address.email if billing_address else '' }}">
+                                        
+                                    </div>
+
+                                    <div class="addr-field">
+                                        <label class="addr-label addr-required">Phone Number</label>
+                                        <input type="text" name="phone" class="addr-input" required value="{{ billing_address.phone if billing_address else '' }}">
+                                    </div>
+                        
+                                    <div class="addr-grid">
+                                        <div class="addr-field">
+                                            <label class="addr-label addr-required">First Name</label>
+                                            <input type="text" name="first_name" class="addr-input" required value="{{ billing_address.first_name if billing_address else '' }}">
+                                        </div>
+                                        <div class="addr-field">
+                                            <label class="addr-label addr-required">Last Name</label>
+                                            <input type="text" name="last_name"class="addr-input" required value="{{ billing_address.last_name if billing_address else '' }}">
+                                        </div>
+                                    </div>
+                        
+                                    <div class="addr-grid">
+                                        <div class="addr-field">
+                                            <label for="province" class="addr-label addr-required">Province</label>
+                                            <select id="province" name="province" class="addr-select" required onchange="fetchCities()">
+                                                <option value="">Please select an option.....</option>
+                                                {% if billing_address and billing_address.province %}
+                                                    <option value="{{ billing_address.province }}" selected>{{ billing_address.province }}</option>
+                                                {% endif %}
+                                            </select>
+                                        </div>
+                                        <div class="addr-field">
+                                            <label for="city" class="addr-label addr-required">City / Municipality</label>
+                                            <select id="city" name="city" class="addr-select" required onchange="fetchBarangays()">
+                                                <option value="">Please select an option.....</option>
+                                                {% if billing_address and billing_address.city %}
+                                                    <option value="{{ billing_address.city }}" selected>{{ billing_address.city }}</option>
+                                                {% endif %}
+                                            </select>
+                                        </div>
+                                    </div>
+                        
+                                    <div class="addr-grid">
+                                        <div class="addr-field">
+                                            <label class="addr-label addr-required">Postcode/ZIP</label>
+                                            <input type="text" name="postcode" class="addr-input" required  value="{{ billing_address.postcode if billing_address else '' }}">
+                                        </div>
+                                        <div class="addr-field">
+                                            <label for="barangay" class="addr-label addr-required">Barangay</label>
+                                            <select id="barangay" name="barangay" class="addr-select" required>
+                                                <option value="">Please select an option.....</option>
+                                                {% if billing_address and billing_address.barangay %}
+                                                    <option value="{{ billing_address.barangay }}" selected>{{ billing_address.barangay }}</option>
+                                                {% endif %}
+                                            </select>
+                                        </div>
+                                    </div>
+                        
+                                    <div class="addr-grid">
+                                        <div class="addr-field">
+                                            <label class="addr-label">Street</label>
+                                            <input type="text" name="street" class="addr-input" required value="{{ billing_address.street if billing_address else '' }}">
+                                        </div>
+                                        <div class="addr-actions">
+                                            <button type="submit" class="addr-btn" value="update">UPDATE</button>
+                                            <button type="sumbit" class="addr-btn" value="save" >SAVE ADDRESS</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+            
+                        <div class="address-display" id="billing-view">
+                            <div class="address-title">
+                                <i class="fas fa-address-card"></i>
+                                Billing Address
+                            </div>
+                            <div class="address-content">
+                                {% if billing_address %}
+                                {{ billing_address.first_name }} {{ billing_address.last_name }}<br>
+                                {{ billing_address.street }}<br>
+                                {{ billing_address.barangay }}, {{ billing_address.city }}<br>
+                                {{ billing_address.province }}, {{ billing_address.postcode }}<br>
+                                Philippines <br>
+                                {{ billing_address.phone }}<br>
+                                {{ billing_address.email }}
+                                
+                            {% else %}
+                                No billing address set
+                            {% endif %}
+                                
+                            </div>
+                            <a class="edit-link" onclick="toggleEdit('billing')">
+                                <i class="fas fa-edit"></i>
+                                Edit your billing address
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                function toggleEdit(type) {
+                    const editSection = document.getElementById(`${type}-edit`);
+                    const viewSection = document.getElementById(`${type}-view`);
+                    const shippingContainer = document.getElementById('shipping-container');
+                    if (editSection.classList.contains('show')) {
+                        editSection.classList.remove('show');
+                        viewSection.classList.remove('hide');
+                        if (shippingContainer) {
+                            shippingContainer.classList.remove('hide');
+                        }
+                    } else {
+                        viewSection.classList.add('hide');
+                        editSection.classList.add('show');
+                        if (shippingContainer) {
+                            shippingContainer.classList.add('hide');
+                        }
+                    }
+                }
+                // Add form submission handling
+                document.addEventListener('DOMContentLoaded', function() {
+                    const form = document.querySelector('.addr-form');
+                    form.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        
+                        const formData = new FormData(form);
+                        const action = e.submitter.value; // Gets which button was clicked
+
+                        // Choose the appropriate endpoint based on the button clicked
+                        const endpoint = action === 'update' 
+                            ? '{{ url_for("views.update_billing_address") }}'
+                            : '{{ url_for("views.save_billing_address") }}';
+
+                        fetch(endpoint, {
+                            method: 'POST',
+                            body: formData
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                alert(action === 'update' ? 'Address updated successfully' : 'Address saved successfully');
+                                location.reload();
+                            } else {
+                                alert(data.message || 'Error processing address');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            alert('Error processing address');
+                        });
+                    });
+                });
+                </script>
+
+                <script>
+                    function markAsReceived(orderId) {
+    fetch(`/order/receive/${orderId}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Update UI to show order is received
+            location.reload(); // Or update the UI without reload
+        } else {
+            alert(data.message || 'Failed to update order status');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while updating the order status');
+    });
+}
+                </script>
+
+           <!-- Order History Tab -->
+           <div id="order-history" class="tab-content {% if active_tab == 'order-history' %}active{% endif %}">
+            <h2>Order History</h2>
+            <table class="order-table">
+                <thead>
+                    <tr>
+                        <th>ORDER NR.</th>
+                        <th>Product ID</th>
+                        <th>ITEMS</th>
+                        <th>AMOUNT</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr data-order-id="{{ order.order_id }}">
+                        <td>#{{ order.order_id }}</td>
+                        <td>#{{ order.product_id }}</td>
+                        <td>{{ order.product_name }}</td>
+                        <td>${{ "%.2f"|format(order.total) }}</td>
+                        <td class="order-status {% if order.status == 'Cancelled' %}cancelled{% elif order.status == 'Cancellation Declined' %}declined{% endif %}">
+                            {{ order.status }}
+                            {% if order.status == 'Cancelled' %}
+                                <span class="cancellation-reason">({{ order.cancellation_reason }})</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="/my-account/orders/{{ order.order_id }}/{{ order.product_name|replace(' ', '-')|lower }}" 
+                               data-order='{{ order|tojson|safe }}' 
+                               onclick="openOrderModal(JSON.parse(this.dataset.order)); return false;">
+                                View
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        
+            <div class="modal-overlay" id="modalOverlay">
+                <div class="modal">
+                    <div class="product-section">
+                        <div class="product-image">
+                            <img id="modalProductImage" 
+                                 src="" 
+                                 alt="Product Image" 
+                                 onerror="this.classList.add('no-image'); this.onerror=null;">
+                        </div>
+                        <div class="product-info">
+                            <h2 class="product-title" id="modalProductName"></h2>
+                            <div class="info-details">
+                                <div class="info-item">
+                                    <span class="info-label">Order ID</span>
+                                    <span class="info-value" id="modalOrderId"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Brand: </span>
+                                    <span class="info-value" id="modalBrandname"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Payment Method: </span>
+                                    <span class="info-value" id="modalPaymentMethod"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Order Placed: </span>
+                                    <span class="info-value" id="modalPlacedOrder"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Shipping Address: </span>
+                                    <span class="info-value" id="modalShippingAddress"></span>
+                                </div>
+                            </div>
+                            <div class="button-group">
+                                <button class="btn btn-red">View Shop</button>
+                                <button class="btn btn-light">View Product</button>
+                            </div>
+                        </div>
+                        <div class="order-summary">
+                            <h3 class="summary-title">Order Summary</h3>
+                            <div class="summary-details">
+                                <div>Price: ₱ <span id="modalPrice"></span></div>
+                                <div>Quantity: <span id="modalQuantity"></span></div>
+                                <div class="total-price">Total price: ₱ <span id="modalTotal"></span></div>
+                            </div>
+                        </div>
+                    </div>
+        
+                    <div class="tracking-section">
+                        <div class="detail-header">
+                            <h3>Detail</h3>
+                            <p id="modalStatus"></p>
+                        </div>
+                    </div>
+                    <div class="progress-track">
+                        <div class="track-line">
+                            <div class="track-line-filled" id="trackLineFilled"></div>
+                        </div>
+                        <div class="track-step" id="stepPending">
+                            <div class="step-dot"></div>
+                            <div class="step-title">Pending</div>
+                            <div class="step-time"> </div>
+                            <div class="popup" role="tooltip" onclick="confirmCancel(this)" data-order-id="">
+                                Cancel Order?
+                                <div class="arrow" data-popper-arrow></div>
+                            </div>
+                        </div>
+                        <div class="track-step" id="stepToShip">
+                            <div class="step-dot"></div>
+                            <div class="step-title">To Ship</div>
+                            <div class="step-time"> </div>
+                        </div>
+                        <div class="track-step" id="stepShipped">
+                            <div class="step-dot"></div>
+                            <div class="step-title">Shipped</div>
+                            <div class="step-time">Processing</div>
+                        </div>
+                        <div class="track-step" id="stepForDelivery">
+                            <div class="step-dot"></div>
+                            <div class="step-title">For Delivery</div>
+                            <div class="step-time">Pending</div>
+                        </div>
+                        <div class="track-step" id="stepDelivered" onclick="confirmDelivery(this)" data-order-id="">
+                            <div class="step-dot"></div>
+                            <div class="step-title">Delivered</div>
+                            <div class="step-time">Pending</div>
+                            <div class="popup" role="tooltip">
+                                Have you received it?
+                                <div class="arrow" data-popper-arrow></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Add this after your existing progress-track div -->
+                    <div class="cancellation-progress-track">
+                        <div class="cancellation-track-line">
+                            <div class="cancellation-track-line-filled" id="cancellationTrackLineFilled"></div>
+                        </div>
+                        
+                        <div class="cancellation-track-step" id="stepCancellationRequested">
+                            <div class="cancellation-step-dot"></div>
+                            <div class="cancellation-step-title">Cancellation Requested</div>
+                            <div class="cancellation-step-time" id="cancellationRequestedTime">Pending</div>
+                        </div>
+                        
+                        <div class="cancellation-track-step" id="stepCancellationProcessing">
+                            <div class="cancellation-step-dot"></div>
+                            <div class="cancellation-step-title">Processing</div>
+                            <div class="cancellation-step-time" id="cancellationProcessingTime">Pending</div>
+                        </div>
+                        
+                        <div class="cancellation-track-step" id="stepCancellationComplete">
+                            <div class="cancellation-step-dot"></div>
+                            <div class="cancellation-step-title">Cancellation Complete</div>
+                            <div class="cancellation-step-time" id="cancellationCompleteTime">Pending</div>
+                        </div>
+                    </div>
+                    <div class="updates-table-container">
+                        <table class="updates-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td> </td>
+                                    <td> </td>
+                                    <td> </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+            <!-- Become a Seller Tab -->
+            <div id="become-seller" class="tab-content {% if active_tab == 'become-seller' %}active{% endif %}">
+                <div class="form__wrapper">
+                    <div class="progress">
+                      <div class="progress__bar"></div>
+                      <div class="progress__line"></div>
+                      <div class="progress__item progress__item--active">1</div>
+                      <div class="progress__item">2</div>
+                      <div class="progress__item">3</div>
+                      <div class="progress__item">4</div>
+                      <div class="progress__item">5</div>
+                    </div>
+                
+                    <div id="step1" class="form__content">
+                      <div class="form__field">
+                        <label class="form__label" for="email">Email Address</label>
+                        <input type="email" id="email" class="form__input" placeholder="Enter your email">
+                      </div>
+                
+                      <p class="form__text">An OTP has been sent to your email<br>address please verify it below</p>              
+                
+                      <button class="btn" id="sendOtpBtn" >Send OTP</button>
+                    </div>
+                
+                    <div id="step2" class="form__content form__content--hidden">
+                        <h1 class="h1">Verification</h1>
+                        <div class="otp">
+                            
+                            <input type="number" maxlength="1" class="otp__input" onkeypress="if(this.value.length==1) return false;">
+                            <input type="number" maxlength="1" class="otp__input" onkeypress="if(this.value.length==1) return false;">
+                            <input type="number" maxlength="1" class="otp__input" onkeypress="if(this.value.length==1) return false;">
+                            <input type="number" maxlength="1" class="otp__input" onkeypress="if(this.value.length==1) return false;">
+                            <input type="number" maxlength="1" class="otp__input" onkeypress="if(this.value.length==1) return false;">
+                            <input type="number" maxlength="1" class="otp__input" onkeypress="if(this.value.length==1) return false;">
+                        </div> 
+                                <button class="btn" id="verifyOtpBtn" >Verify OTP</button>
+                            </form>
+                        </div>
+                        
+                    </div>
+
+                    <div id="step3" class="form__content form__content--hidden">
+                        <div class="registration-form-wrapper">
+                            <form class="registration-form" id="step3-form">
+                                <div class="form-row">
+                                    <div class="form-field">
+                                        <label>First Name</label>
+                                        <input type="text" placeholder="Enter your first name" required>
+                                        <span class="error-message">Please fill out this field.</span>
+                                    </div>
+                                    <div class="form-field">
+                                        <label>Last Name</label>
+                                        <input type="text" placeholder="Enter your last name" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <label>Phone Number</label>
+                                    <input type="tel" placeholder="Phone No." required>
+                                </div>
+
+                                <div class="form-field">
+                                    <label>Address Details</label>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-field">
+                                        <label>Province</label>
+                                        <select required id="seller-province" required onchange="fetchSellerCities()">
+                                            <option value="" disabled selected>Select Province</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-field">
+                                        <label>City/Municipality</label>
+                                        <select id="seller-city" required onchange="fetchSellerBarangays()">
+                                            <option value="" disabled selected>Select City</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-field">
+                                        <label>Postcode</label>
+                                        <input type="text" placeholder="Enter Postcode" required>
+                                    </div>
+                                    <div class="form-field">
+                                        <label>Barangay</label>
+                                        <select id="seller-barangay" required>
+                                            <option value="" disabled selected>Select Barangay</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <label>Street</label>
+                                    <input type="text" placeholder="Enter Street Address" required>
+                                </div>
+
+                               
+
+                                <button type="submit" class="confirm-button" >CONFIRM </button>
+                            </form>
+                        </div>
+                        
+                    </div>
+                
+                
+                    <div id="step4" class="form__content form__content--hidden">
+                        <div class="preferences">
+                            <h1 class="h1">Account Preferences</h1>
+                            <h1 class="preferences__title"></h1>
+                            <form class="preferences__form">
+                                <div class="form-field">
+                                    <label class="form-field__label">Shop Name</label>
+                                    <input type="text" class="form-field__input" placeholder="Enter your shop name" required>
+                                </div>
+                    
+                                <div class="form-field">
+                                    <label class="form-field__label">Password</label>
+                                    <div class="password-input-wrapper">
+                                        <input type="password" class="form-field__input" id="password" placeholder="Enter your password" required required>
+                                        <span class="password-toggle"><i class="far fa-eye"></i></span>
+                                    </div>
+                                    <div class="password-strength">
+                                        <div class="strength-bar">
+                                            <div class="strength-bar__fill"></div>
+                                        </div>
+                                        <span class="strength-text"></span>
+                                    </div>
+                                    
+                                </div>
+
+                                <div class="form-field">
+                                    <label class="form-field__label">Confirm Password</label>
+                                    <div class="password-input-wrapper">
+                                        <input type="password" class="form-field__input" id="confirmPassword" placeholder="Confirm your password" required>
+                                        <span class="password-toggle"><i class="far fa-eye"></i></span>
+                                    </div>
+                                    <span class="password-match-message"></span>
+                                </div>
+                    
+                                <div class="form-field">
+                                    <label class="form-field__label required">Upload Logo</label>
+                                    <label for="file-upload" class="upload-box">
+                                        <div class="upload-box__icon">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                        </div>
+                                        <div class="upload-box__text">Upload Image</div>
+                                    </label>
+                                    <input type="file" id="file-upload" class="upload-box__input" accept="image/*">
+                                </div>
+                    
+                                <div class="terms">
+                                    <input type="checkbox" id="terms" class="terms__checkbox">
+                                    <label for="terms" class="terms__label">
+                                        I agree all terms and condition in <span class="terms__link">LeanTech</span>
+                                    </label>
+                                </div>
+                    
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn--previous" onclick="nextStep(3)">
+                                        PREVIOUS
+                                    </button>
+                                    <button type="submit" class="btn btn--submit" onclick="nextStep(4)">SUBMIT</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    </div>
+                
+                    <div id="step5" class="form__content form__content--hidden">
+                        <div class="glass-container">
+                            <div class="notification-card">
+                                <div class="notification-header">
+                                    <div class="user-avatar"></div>
+                                    <div class="text-container">
+                                        <h2 class="main-title">LONE</h2>
+                                        <p class="sub-title">TECHMART</p>
+                                    </div>
+                                </div>
+                                <p class="approval-message">Seller registration approved!</p>
+                                <p class="notification-message">You now have access to your seller dashboard</p>
+                                <button class="action-button" onclick="resetForm()">DONE</button>
+                                <div class="progress"></div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                  </div>
+                
+                  <script>
+
+                </script>
+
+            </div> 
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Check if we have order parameters in the URL
+        const pathParts = window.location.pathname.split('/');
+        const orderIndex = pathParts.indexOf('orders');
+        
+        if (orderIndex !== -1 && pathParts.length > orderIndex + 2) {
+            const orderId = pathParts[orderIndex + 1];
+            // Find the order in the orders array
+            const orderRow = document.querySelector(`tr[data-order-id="${orderId}"]`);
+            if (orderRow) {
+                const orderData = JSON.parse(orderRow.querySelector('a').dataset.order);
+                openOrderModal(orderData);
+                
+                // Ensure the order history tab is active
+                document.querySelectorAll('.tab-content').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                document.getElementById('order-history').classList.add('active');
+                
+                // Update the sidebar active state
+                document.querySelectorAll('.tab-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                document.querySelector('.tab-link[href*="order-history"]').classList.add('active');
+            }
+        }
+    });
+    </script>
+
+    <script>
+    function previewImage(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const profileImageCircle = document.getElementById('profileImageCircle');
+                profileImageCircle.style.backgroundImage = `url(${e.target.result})`;
+                profileImageCircle.style.backgroundSize = 'cover';
+                profileImageCircle.style.backgroundPosition = 'center';
+
+                // Show notification
+                const notification = document.getElementById('notification');
+                notification.style.display = 'block';
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, 3000); // Hide after 3 seconds
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+    </script>
+
+
+    <div class="confirm-dialog-overlay" id="confirmDialog" style="display: none;">
+        <div class="confirm-dialog">
+            <div class="confirm-dialog-content">
+                <div class="dialog-icon">
+                    <i class="fas fa-exclamation-circle"></i>
+                </div>
+                <h3>Cancel Order</h3>
+                <p id="confirmMessage">Are you sure you want to cancel this order? This action cannot be undone.</p>
+                <div class="confirm-dialog-buttons">
+                    <button class="cancel-btn" id="cancelBtn">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button class="confirm-btn" id="confirmBtn">
+                        <i class="fas fa-check"></i> Confirm
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="confirm-dialog-overlay" id="reasonDialog" style="display: none;">
+        <div class="confirm-dialog">
+            <div class="confirm-dialog-content">
+                <div class="dialog-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h3>Select Reason for Cancellation</h3>
+                <div class="reason-options">
+                    <div class="reason-option">
+                        <input type="radio" id="reason1" name="cancelReason" value="Changed my mind">
+                        <label for="reason1">
+                            <span class="radio-custom"></span>
+                            <span class="reason-text">Changed my mind</span>
+                        </label>
+                    </div>
+                    <div class="reason-option">
+                        <input type="radio" id="reason2" name="cancelReason" value="Found a better price elsewhere">
+                        <label for="reason2">
+                            <span class="radio-custom"></span>
+                            <span class="reason-text">Found a better price elsewhere</span>
+                        </label>
+                    </div>
+                    <div class="reason-option">
+                        <input type="radio" id="reason3" name="cancelReason" value="Ordered by mistake">
+                        <label for="reason3">
+                            <span class="radio-custom"></span>
+                            <span class="reason-text">Ordered by mistake</span>
+                        </label>
+                    </div>
+                    <div class="reason-option">
+                        <input type="radio" id="reason4" name="cancelReason" value="Duplicate order">
+                        <label for="reason4">
+                            <span class="radio-custom"></span>
+                            <span class="reason-text">Duplicate order</span>
+                        </label>
+                    </div>
+                    <div class="reason-option">
+                        <input type="radio" id="reason5" name="cancelReason" value="Payment issues">
+                        <label for="reason5">
+                            <span class="radio-custom"></span>
+                            <span class="reason-text">Payment issues</span>
+                        </label>
+                    </div>
+                    <div class="reason-option">
+                        <input type="radio" id="reason6" name="cancelReason" value="Other">
+                        <label for="reason6">
+                            <span class="radio-custom"></span>
+                            <span class="reason-text">Other</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="confirm-dialog-buttons">
+                    <button class="cancel-btn" id="cancelReasonBtn">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button class="confirm-btn" id="submitReasonBtn">
+                        <i class="fas fa-paper-plane"></i> Submit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="confirm-dialog-overlay" id="deliveryDialog" style="display: none;">
+        <div class="confirm-dialog">
+            <div class="confirm-dialog-content">
+                <div class="dialog-icon success">
+                    <i class="fas fa-box-open"></i>
+                </div>
+                <h3>Delivery Confirmation</h3>
+                <p>Confirm that you have received this order? This action cannot be undone.</p>
+                <div class="confirm-dialog-buttons">
+                    <button class="cancel-btn" id="cancelDeliveryBtn">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button class="confirm-btn" id="confirmDeliveryBtn">
+                        <i class="fas fa-check"></i> Confirm
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+{% endblock %}

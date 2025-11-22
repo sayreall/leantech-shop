@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %} My Account {% endblock %}
+
+{% block body %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="{{ url_for('static', filename='js/showpass.js')}}" defer></script>
+    <script src="{{ url_for('static', filename='js/form-toggle.js') }}"></script>
+    <title>Lone Tech</title>
+</head>
+<body>
+
+    <div class="header">
+        <div class="user-options">
+            <h1>My Account</h1>
+        </div>
+    </div>
+
+    <div class="containerz">
+        <!-- Sign In Form -->
+        <div class="form-box sign-in-box" id="signInForm">
+            <div class="form-header">
+                <i class="fas fa-lock header-icon"></i>
+                <h2>Sign in to your Account</h2>
+            </div>
+            <p class="description">Log in to your account to discover all awesome products.</p>
+            <div class="form-content">
+                <form method="POST" id="Login">
+                    <input type="hidden" name="form_id" value="Login">
+                    <div class="input-wrapper">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="email" class="input-field" name="email" placeholder="Email address" required>
+                    </div>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" class="input-field" name="password" id="password" placeholder="Password" required>
+                        <span class="toggle-password" id="toggle-password">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
+                    <div class="options">
+                        <label><input type="checkbox"> Remember me?</label>
+                        <a href="{{ url_for('auth.forgot_password') }}" class="forgot-password">Forgot your password?</a>
+                    </div>
+                    <button class="submit-btn">Sign in</button>
+                    <div class="social-section">
+                        <p class="social-text">or login with:</p>
+                        <div class="social-icons">
+                            <a href="{{ url_for('auth.google_login') }}" class="social-btn google-btn">
+                                <i class="fab fa-google"></i>
+                            </a>
+                        </div>
+                    </div>
+                </form>
+                <div class="switch-form">
+                    <p>Don't have an account? <a href="#" id="showRegister">Create Account</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Form -->
+        <div class="form-box register-box" id="registerForm">
+            <div class="form-header">
+                <i class="fas fa-user-plus header-icon"></i>
+                <h2>Not registered? Create now!</h2>
+            </div>
+            <p class="description">Log in to your account to discover all awesome products. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <div class="form-content">
+                <form method="POST" id="Register">
+                    <input type="hidden" name="form_id" value="Register">
+                    <div class="input-wrapper">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" class="input-field1" name="username" placeholder="Username" required>
+                    </div>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" class="input-field1" name="email" placeholder="Email" required>
+                    </div>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" class="input-field1" name="password" id="register-password" placeholder="Password" required>
+                        <span class="toggle-password" id="toggle-register-password">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
+                    <button class="submit-btn">Sign up</button>
+                    <div class="social-section">
+                        <p class="social-text">or sign up with:</p>
+                        <div class="social-icons">
+                            <a href="{{ url_for('auth.google_login') }}" class="social-btn1">
+                                <i class="fab fa-google"></i>
+                            </a>
+                        </div>
+                    </div>
+                </form>
+                <div class="switch-form">
+                    <p>Already have an account? <a href="#" id="showLogin">Sign In</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+{% endblock %}

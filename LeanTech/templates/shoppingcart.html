@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lone Tech</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shoppingcart.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="{{ url_for('static', filename='js/addminus.js')}}"></script>
+</head>
+<body>
+    <div class="breadcrumb-container">
+        <h1>Shopping Cart</h1>
+    </div>
+
+    {% if cart_items and cart_items|length > 0 %}
+    <table class="cart-items">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td>
+                    <div class="product-info">
+                        <div class="product-image">
+                            {% if ',' in item['product_picture'] %}
+                                <img src="{{ url_for('static', filename='product_pic/' + item['product_picture'].split(',')[0].strip()) }}" 
+                                     alt="{{ item['product_name'] }}">
+                            {% else %}
+                                <img src="{{ url_for('static', filename='product_pic/' + item['product_picture']) }}" 
+                                     alt="{{ item['product_name'] }}">
+                            {% endif %}
+                        </div>
+                        <div class="product-name">{{ item['product_name'] }}</div>
+                    </div>
+                </td>
+                <td class="price">${{ item['current_price'] }}</td>
+                <td>
+                    <div class="quantity-add-to-cart">
+                        <form action="{{ url_for('views.update_cart', product_id=item['product_link']) }}" method="POST">
+                            <div class="quantity">
+                                <button type="submit" name="action" value="decrease" class="quantity-btn decrease">-</button>
+                                <input type="number" name="quantity" class="quantity-input" value="{{ item['quantity'] }}" min="1" readonly>
+                                <button type="submit" name="action" value="increase" class="quantity-btn increase">+</button>
+                            </div>
+                        </form>
+                    </div>
+                </td>
+                <td class="total">${{ item['current_price'] * item['quantity'] }}</td>
+                <td>
+                    <form action="{{ url_for('views.remove_from_cart', product_id=item['product_link']) }}" method="POST">
+                        <button type="submit" class="remove-btn"><i class="fas fa-times"></i></button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>        
+    </table>
+
+    <div class="cart-actions">
+        <button class="update-cart" onclick="reloadCart()"><i class="fas fa-sync-alt"></i> Update Cart</button>
+        <a href="{{ url_for('views.shop') }}" class="continue-shopping"><i class="fas fa-arrow-left"></i> Continue Shopping</a>
+    </div>
+
+    <div class="checkout-wrapper">
+        <div class="checkout-left">
+            <div class="coupon">
+                <h3><i class="fas fa-scissors"></i> Coupon discount</h3>
+                <input type="text" placeholder="Coupon code">
+                <button>APPLY COUPON</button>
+            </div>
+
+            <div class="shipping">
+                <h3><i class="fas fa-truck"></i> Shipping</h3>
+                <select>
+                    <option selected disabled>Choose an option...</option>
+                    <option>Standard Shipping</option>
+                    <option>Express Shipping</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="checkout-summary">
+            <h3><i class="fas fa-shopping-cart"></i> Checkout</h3>
+            <div class="summary-item">
+                <p>SUBTOTAL</p>
+                <p>${{ total_price }}</p>
+            </div>
+            <div class="summary-item total">
+                <p>TOTAL</p>
+                <p>$<span class="total-amount">{{ total_price }}</span></p>
+            </div>
+            <a href="{{ url_for('views.billing') }}">
+                <button class="checkout-btn"><i class="fas fa-arrow-right"></i> Proceed to Checkout </button>
+            </a>            
+        </div>        
+    </div>
+
+    {% else %}
+    <div class="empty-cart-message">
+        <h2>No Products in the Cart</h2>
+        <p>Your cart is currently empty. Add items to your cart to proceed to checkout.</p>
+    </div>
+    
+    <div class="cart-actions">
+        <button class="update-cart" onclick="reloadCart()"><i class="fas fa-sync-alt"></i> Update Cart</button>
+        <a href="{{ url_for('views.shop') }}" class="continue-shopping"><i class="fas fa-arrow-left"></i> Continue Shopping</a>
+    </div>
+    {% endif %}
+    <script>
+        function reloadCart() {
+            location.reload();
+        }
+    </script>    
+
+<script>
+    (function () {
+        const theme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+    })();
+</script>
+</body>
+</html>
